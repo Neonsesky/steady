@@ -1,0 +1,6 @@
+/* ---------- Letter on paper ---------- */
+.letter__paper { padding: var(--sp-2) 0 var(--sp-3); max-width: 46ch; margin: 0 auto; }
+.letter__from { font-size: var(--fs-1); color: var(--ink-2); }
+.letter__title { font-size: var(--fs-5); line-height: 1.15; margin: var(--sp-3) 0 var(--sp-4); text-wrap: balance; }
+.letter__p { margin: 0 0 var(--sp-4); line-height: 1.65; text-wrap: pretty; }
+.letter__close { margin-top: var(--sp-5); }

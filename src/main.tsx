@@ -1,9 +1,8 @@
 import { render } from 'preact';
-import { BRAND } from './brand';
+import { App } from 'src/app/App';
+import { startStore } from 'src/app/store';
+import 'src/styles/tokens.css';
+import 'src/styles/base.css';
 
-// Temporary mount: W2a replaces this with the real <App />.
-function Placeholder() {
-  return <div id="app-root">{BRAND.name}</div>;
-}
-
-render(<Placeholder />, document.getElementById('app')!);
+render(<App />, document.getElementById('app')!);
+void startStore();

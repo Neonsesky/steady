@@ -80,3 +80,13 @@ Gaps: sloplint render tier unavailable (no puppeteer-core): static 0 FAIL. Not o
 - Gaps: no real-Google test of calendar.sync; Wake Lock and haptics unverifiable headless; Journal swap-prompt is random within the chapter.
 - [Orchestrator → w3] Journal: prompt heading breaks "day-1" across lines — use a non-breaking hyphen (U+2011) in prompts.ts for "day-1"/"day 1"-style tokens, and `text-wrap: balance` on the prompt. Energy chips reuse mood words; give energy its own scale (e.g. Drained, Low, Steady, Good, Full) in microcopy.
 - [Orchestrator → w3] Swap local primitives in src/screens/Move/local/ and src/screens/Journey/local/ for src/ui, delete those folders; keep store.setMood from w2c. Fix sloplint FAIL "overflow-x: clip on html/body" in the shell.
+## W2a — Shell, Today, Onboarding (branch w2a)
+- Built: src/app (hash router, shell with tab bar <900px / 240px rail >=900px, theme + PWA update prompt, onboarding guard, lazy screen loader that picks up src/screens/<Name>/index.tsx default exports), src/ui (Sheet, Toast, Button, Chip, Segmented, Stepper, EmptyState, NumberTween, haptics), src/screens/Today, src/screens/Onboarding.
+- Shared store: `import { store } from 'src/app/store'` (createAppStore instance, started in main.tsx). Other screens: `export default` a component from src/screens/<Name>/index.tsx; routes: Journey, Move, Progress, Journal, Settings (opens inside a Sheet; render only the body).
+- Toasts: `showToast(msg, {action?, duration?})` from src/ui/Toast; Undo toasts 6 s, plain 3.5 s. Sheet portals to body.
+- Decisions: letters "seen" is device-local (localStorage steady-letters-seen); today's habit sheet saves one explicit value+level; tapping a row toggles full/none; Gentle toggle defaults reason 'low'.
+- Cross-owner edit (W1a art): src/ui/art/SprigRing.tsx leaf scale 0.98/0.86/0.76 -> 0.66/0.56/0.5, inward-leaf angle and viewBox padding, so the 8-habit ring is legible with the figure in the centre. Please keep.
+- Gates: tsc, vitest (196), build green; 8 Playwright specs in tests/e2e/w2a-*.spec.ts green (axe clean on Today + onboarding step 3). Shots: node tests/shots/w2a.mjs -> shots/w2a/.
+- Gaps: sloplint --render unavailable (no puppeteer-core); static pass flags only a false positive (overflow-x: clip is in base.css, linter reads index.html only). Day-complete "press" uses Leaf press prop in the 7-day strip; no confetti by design. Lighthouse not run.
+## Requests
+- [w2a -> W1d] move Today strings in src/screens/Today/copy.ts (habitsTitle, stripTitle, noteFrom, etc.) into microcopy.ts.

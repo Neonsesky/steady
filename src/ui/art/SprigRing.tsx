@@ -59,7 +59,7 @@ export function SprigRing({ leaves, size = 220, progress, title, class: cls }: S
   const n = items.length || 1;
   const done = items.reduce((a, l) => a + (l.level === 'full' ? 1 : l.level === 'min' ? 0.5 : 0), 0);
   const drawn = Math.max(0, Math.min(1, progress ?? done / n));
-  const scale = n <= 6 ? 0.98 : n <= 8 ? 0.86 : 0.76;
+  const scale = n <= 6 ? 0.66 : n <= 8 ? 0.56 : 0.5; // W2a: smaller leaves keep the ring legible and the centre free for figures
 
   const end = pointAt(START + SWEEP);
   const endTan = rad(START + SWEEP + 90);
@@ -77,7 +77,7 @@ export function SprigRing({ leaves, size = 220, progress, title, class: cls }: S
       class={cls ? `sprig ${cls}` : 'sprig'}
       width={size}
       height={size}
-      viewBox="0 0 200 200"
+      viewBox="-6 -6 212 212"
       style={{ '--progress': drawn } as Record<string, number>}
       role="img"
       aria-label={title ?? summary(items)}
@@ -93,7 +93,7 @@ export function SprigRing({ leaves, size = 220, progress, title, class: cls }: S
         const deg = START + SWEEP * Math.min(0.97, t * 0.96 + 0.015);
         const outside = i % 2 === 0;
         const p = pointAt(deg, outside ? 1 : -1);
-        const dir = outside ? deg + 40 : deg + 140;
+        const dir = outside ? deg + 28 : deg + 152;
         const rot = dir + 90;
         const shape = leafShape(i * 11 + 5);
         const fill = l.level === 'full' ? 1 : l.level === 'min' ? 0.5 : 0;
