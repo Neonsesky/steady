@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'preact/hooks';
+import { EmptyNote } from 'src/ui/EmptyState';
 import { fmtLong, fmtShort } from 'src/core/dates';
 import { planFor } from 'src/core/plan';
 import type { Workout } from 'src/core/types';
@@ -7,7 +8,10 @@ import { guaSha } from 'src/content/guasha';
 import { microcopy } from 'src/content/microcopy';
 import { routines, type Routine } from 'src/content/routines';
 import { Icon } from 'src/ui/icons';
-import { Button, ChipGroup, ScreenHead, ToastHost, showToast } from './local/LocalUi';
+import { Button } from 'src/ui/Button';
+import { ChipGroup } from 'src/ui/Chip';
+import { toastUndo } from 'src/app/undo';
+import { ScreenHead } from 'src/ui/kit';
 import { LogWorkoutSheet, type WorkoutDraft } from './LogWorkoutSheet';
 import { Player, type PlayerSpec } from './Player';
 import { effortWord, guaShaSteps, levelLabel, routineSteps, suggestRoutine, typeIcon, typeLabel } from './helpers';
@@ -64,14 +68,14 @@ export function MoveScreen({ store }: { store: Store }) {
     await store.saveWorkout({ id: d.id ?? crypto.randomUUID(), date, type: d.type, routineId: d.routineId, minutes: d.minutes, effort: d.effort, note: d.note.trim() });
     setSheet(null);
     setPlaying(null);
-    showToast(microcopy.toast.workoutSaved, () => void store.undo());
+    toastUndo(microcopy.toast.workoutSaved);
   }
 
   async function removeWorkout(d: WorkoutDraft) {
     if (!d.id) return;
     await store.saveWorkout({ id: d.id, date: d.date ?? today, type: d.type, routineId: d.routineId, minutes: d.minutes, effort: d.effort, note: d.note, deleted: true });
     setSheet(null);
-    showToast('Workout removed', () => void store.undo());
+    toastUndo(microcopy.toast.workoutRemoved);
   }
 
   async function finishGuaSha(mode: 'full' | 'min') {
@@ -79,7 +83,7 @@ export function MoveScreen({ store }: { store: Store }) {
     setPlaying(null);
     if (!h) return;
     await store.logHabit(today, 'guasha', mode === 'full' ? h.fullTarget : h.minTarget, mode);
-    showToast(mode === 'full' ? 'Gua sha logged' : 'Gua sha logged, minimum version', () => void store.undo());
+    toastUndo(mode === 'full' ? microcopy.toast.guaShaLogged : microcopy.toast.guaShaLoggedMin);
   }
 
   const spec: PlayerSpec | null = !playing
@@ -111,16 +115,16 @@ export function MoveScreen({ store }: { store: Store }) {
   const todayDone = todaysWorkouts[0];
 
   return (
-    <main class="lscreen move" id="main">
+    <div class="screen move">
       <ScreenHead title={m.title} sub={fmtLong(today)} />
 
       <div class="move-grid">
         <div class="move-col">
-          <section class="lcard plan" aria-labelledby="plan-h">
+          <section class="card plan" aria-labelledby="plan-h">
             <div class="plan-top">
               <span class={`plan-badge${recoveryNow ? ' is-rec' : ''}`}><Icon name={typeIcon(plan.type)} size={22} /></span>
               <div class="plan-titles">
-                <p class="lmeta" id="plan-h">{recoveryNow ? m.planRecovery : m.planTraining}</p>
+                <p class="meta" id="plan-h">{recoveryNow ? m.planRecovery : m.planTraining}</p>
                 <h2 class="plan-title">{plan.suggestRecovery ? 'Easy stretch' : plan.title}</h2>
               </div>
             </div>
@@ -130,26 +134,26 @@ export function MoveScreen({ store }: { store: Store }) {
               <div class="plan-routine">
                 <div class="plan-routine-info">
                   <p class="plan-routine-name">{suggested.name}</p>
-                  <p class="lmeta">{suggested.minutes} min · {levelLabel(suggested.level)}</p>
+                  <p class="meta">{suggested.minutes} min · {levelLabel(suggested.level)}</p>
                 </div>
                 <Button variant="primary" icon="play" onClick={() => setPlaying({ kind: 'routine', routine: suggested })}>{m.start}</Button>
               </div>
             ) : null}
 
             <div class="plan-actions">
-              <Button variant="quiet" icon="plus" onClick={() => openLog()}>Log your own</Button>
+              <Button variant="ghost" icon="plus" onClick={() => openLog()}>Log your own</Button>
               {todayDone ? (
                 <p class="plan-done"><Icon name="check" size={18} /> {typeLabel(todayDone.type)}, {todayDone.minutes} min logged</p>
               ) : null}
             </div>
           </section>
 
-          <section class="lcard gua" aria-labelledby="gua-h">
+          <section class="card gua" aria-labelledby="gua-h">
             <div class="gua-top">
               <span class="plan-badge"><Icon name="guasha" size={22} /></span>
               <div class="plan-titles">
-                <h2 class="lcard-title" id="gua-h">{guaSha.title}</h2>
-                <p class="lmeta">{guaToday ? (guaToday.level === 'full' ? 'Done today, full routine' : 'Done today, minimum version') : 'Not yet today'}</p>
+                <h2 class="card__title" id="gua-h">{guaSha.title}</h2>
+                <p class="meta">{guaToday ? (guaToday.level === 'full' ? 'Done today, full routine' : 'Done today, minimum version') : 'Not yet today'}</p>
               </div>
               {guaToday ? <span class="gua-check"><Icon name="check" size={20} title="Done today" /></span> : null}
             </div>
@@ -160,9 +164,9 @@ export function MoveScreen({ store }: { store: Store }) {
           </section>
 
           <section class="recent" aria-labelledby="recent-h">
-            <h2 class="lsection-title" id="recent-h">Recent workouts</h2>
+            <h2 class="section-title" id="recent-h">Recent workouts</h2>
             {recent.length === 0 ? (
-              <p class="empty-note">{microcopy.empty.workouts}</p>
+              <EmptyNote>{microcopy.empty.workouts}</EmptyNote>
             ) : (
               <ul class="recent-list">
                 {recent.map((w) => {
@@ -177,7 +181,7 @@ export function MoveScreen({ store }: { store: Store }) {
                         <span class="recent-ic"><Icon name={typeIcon(w.type)} size={20} /></span>
                         <span class="recent-main">
                           <span class="recent-name">{r?.name ?? typeLabel(w.type)}</span>
-                          <span class="lmeta">{w.date === today ? 'Today' : fmtShort(w.date)}{w.effort ? ` · ${effortWord(w.effort)}` : ''}</span>
+                          <span class="meta">{w.date === today ? 'Today' : fmtShort(w.date)}{w.effort ? ` · ${effortWord(w.effort)}` : ''}</span>
                         </span>
                         <span class="recent-min num">{w.minutes}<small> min</small></span>
                       </button>
@@ -190,7 +194,7 @@ export function MoveScreen({ store }: { store: Store }) {
         </div>
 
         <section class="move-col library" aria-labelledby="lib-h">
-          <h2 class="lsection-title" id="lib-h">{m.library}</h2>
+          <h2 class="section-title" id="lib-h">{m.library}</h2>
           <ChipGroup
             class="lib-filter"
             label="Filter routines by type"
@@ -205,7 +209,7 @@ export function MoveScreen({ store }: { store: Store }) {
                   <span class="lib-ic"><Icon name={typeIcon(r.type)} size={22} /></span>
                   <span class="lib-main">
                     <span class="lib-name">{r.name}</span>
-                    <span class="lmeta">{typeLabel(r.type)} · {levelLabel(r.level)}</span>
+                    <span class="meta">{typeLabel(r.type)} · {levelLabel(r.level)}</span>
                   </span>
                   <span class="lib-min num">{r.minutes}<small> min</small></span>
                 </button>
@@ -234,7 +238,6 @@ export function MoveScreen({ store }: { store: Store }) {
         onSave={(d) => void saveWorkout(d)}
         onDelete={sheet?.editing ? () => void removeWorkout(sheet.draft) : undefined}
       />
-      <ToastHost />
-    </main>
+    </div>
   );
 }

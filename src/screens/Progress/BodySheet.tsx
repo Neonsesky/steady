@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { Button } from 'src/ui/Button';
 import { microcopy } from 'src/content/microcopy';
 import type { BodyEntry, Settings } from 'src/core/types';
 import { fmtLong } from 'src/core/dates';
@@ -70,8 +71,8 @@ export function BodySheet({ today, units, existing, onSave, onCancel }: BodyShee
         })}
       </div>
       <div class="bsheet__actions">
-        <button type="button" class="pg-btn pg-btn--quiet" onClick={onCancel}>Cancel</button>
-        <button type="submit" class="pg-btn" disabled={!any || anyBad || busy}>Save</button>
+        <Button variant="ghost" onClick={onCancel}>Cancel</Button>
+        <Button type="submit" disabled={!any || anyBad || busy}>Save</Button>
       </div>
     </form>
   );

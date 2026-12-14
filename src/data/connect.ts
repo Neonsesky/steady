@@ -4,10 +4,11 @@ export type ConnectResult =
   | { ok: true; serverTime: string; version: string }
   | { ok: false; kind: 'offline' | 'unauthorized' | 'locked' | 'error' | 'invalid'; message: string };
 
-/** Accepts only a Google Apps Script web-app URL (the only place the CSP lets us talk to). */
+/** Accepts a Google Apps Script web-app URL, or the loopback mock (the only places the CSP lets us talk to). */
 export function isScriptUrl(url: string): boolean {
   try {
     const u = new URL(url.trim());
+    if (u.protocol === 'http:' && u.hostname === '127.0.0.1') return true; // the local mock server used in tests
     return u.protocol === 'https:' && (u.hostname === 'script.google.com' || u.hostname.endsWith('.googleusercontent.com'));
   } catch { return false; }
 }

@@ -64,6 +64,10 @@ export const microcopy = {
     gentleOn: 'Gentle day on',
     gentleOff: 'Gentle day off',
     workoutSaved: 'Workout saved',
+    workoutRemoved: 'Workout removed',
+    guaShaLogged: 'Gua sha logged',
+    guaShaLoggedMin: 'Gua sha logged, minimum version',
+    erased: 'Erased',
     journalSaved: 'Journal saved',
     bodySaved: 'Measurement saved',
     settingsSaved: 'Settings saved',
@@ -110,6 +114,7 @@ export const microcopy = {
     body: 'You came back, and that counts for more than a spotless week. Today is light.',
     cta: 'Read the letter',
     xpLine: '+25 XP for coming back',
+    later: 'Back to today',
   },
 
   weekReview: {
@@ -134,6 +139,11 @@ export const microcopy = {
     cta: 'Write your review',
     next: 'Open chapter {n}',
     saved: 'Review saved',
+  },
+
+  sealMoment: {
+    kicker: 'New seal',
+    cta: 'Keep going',
   },
 
   levelUp: {
@@ -310,6 +320,7 @@ export const microcopy = {
     error: 'Could not sync. Your data is safe on this phone.',
     retry: 'Try again',
     syncNow: 'Sync now',
+    attention: 'Sync needs attention',
     demo: 'Demo mode. Nothing here is saved or synced.',
   },
 
@@ -349,6 +360,8 @@ export const microcopy = {
         'Confirm. The icon appears with your other apps.',
       ],
     },
+    how: 'Show me how',
+    later: 'Not now',
     done: 'Installed',
     footnote: 'Reminders on a phone work best when the app is installed.',
   },

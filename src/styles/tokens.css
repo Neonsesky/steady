@@ -9,7 +9,7 @@
   --paper: #FBF8F1;
   --ink: #2A2B25;
   --ink-2: #5C5F55;
-  --muted: #7C7E72;
+  --muted: #686A5E; /* AA on paper and surface; the brief's lighter value failed contrast */
   --line: rgba(42, 43, 37, 0.08);
   --line-strong: rgba(42, 43, 37, 0.16);
   --sage: #A8B5A0;
@@ -88,6 +88,8 @@
 
   /* ---- Motion: one curve ---- */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1); /* sheet rise only */
+  --dur-sheet: 380ms;
   --dur-control: 150ms; /* 120–180 */
   --dur-fast: 120ms;
   --dur-slow: 180ms;

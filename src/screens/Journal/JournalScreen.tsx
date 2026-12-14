@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { EmptyNote } from 'src/ui/EmptyState';
 import { chapterOf } from 'src/core/levels';
 import { dayIndexFor, fmtLong, fmtShort } from 'src/core/dates';
 import type { Day, JournalEntry } from 'src/core/types';
@@ -7,8 +8,11 @@ import { chapters } from 'src/content/chapters';
 import { microcopy } from 'src/content/microcopy';
 import { prompts, type JournalPrompt } from 'src/content/prompts';
 import { Icon } from 'src/ui/icons';
-import { Button, ChipGroup, ScreenHead, Segmented, Sheet, ToastHost, useDebouncedCallback } from '../Move/local/LocalUi';
-import '../Move/local/local-ui.css';
+import { Button } from 'src/ui/Button';
+import { ChipGroup } from 'src/ui/Chip';
+import { Segmented } from 'src/ui/Segmented';
+import { Sheet } from 'src/ui/Sheet';
+import { ScreenHead, useDebouncedCallback } from 'src/ui/kit';
 import './journal.css';
 
 const j = microcopy.journal;
@@ -60,7 +64,7 @@ function Composer({ store, date, promptId }: { store: Store; date: string; promp
         <label class="j-label" for="j-answer">Your answer</label>
         <textarea
           id="j-answer"
-          class="ltextarea j-answer"
+          class="input input--area j-answer"
           rows={6}
           value={answer}
           placeholder={j.answerPlaceholder}
@@ -76,7 +80,7 @@ function Composer({ store, date, promptId }: { store: Store; date: string; promp
           <div class="grat-row" key={i}>
             <span class="grat-n num" aria-hidden="true">{i + 1}</span>
             <input
-              class="linput"
+              class="input"
               type="text"
               maxLength={160}
               aria-label={`Good thing ${i + 1}`}
@@ -133,14 +137,14 @@ function Detail({ store, entry, onClose }: { store: Store; entry: JournalEntry; 
       {p ? <p class="detail-prompt">{p.text}</p> : null}
       {editing ? (
         <>
-          <textarea class="ltextarea j-answer" rows={7} aria-label="Your answer" value={answer} onInput={(e) => setAnswer((e.target as HTMLTextAreaElement).value)} />
+          <textarea class="input input--area j-answer" rows={7} aria-label="Your answer" value={answer} onInput={(e) => setAnswer((e.target as HTMLTextAreaElement).value)} />
           {[0, 1, 2].map((i) => (
-            <input key={i} class="linput" aria-label={`Good thing ${i + 1}`} placeholder={j.gratitudePlaceholders[i]} value={grat[i]} onInput={(e) => { const g = [...grat] as Gratitude; g[i] = (e.target as HTMLInputElement).value; setGrat(g); }} />
+            <input key={i} class="input" aria-label={`Good thing ${i + 1}`} placeholder={j.gratitudePlaceholders[i]} value={grat[i]} onInput={(e) => { const g = [...grat] as Gratitude; g[i] = (e.target as HTMLInputElement).value; setGrat(g); }} />
           ))}
         </>
       ) : (
         <>
-          {entry.answer.trim() ? <p class="detail-answer">{entry.answer}</p> : <p class="lmeta">No written answer.</p>}
+          {entry.answer.trim() ? <p class="detail-answer">{entry.answer}</p> : <p class="meta">No written answer.</p>}
           {lines.length ? (
             <div>
               <h3 class="detail-h">{j.gratitudeLabel}</h3>
@@ -148,7 +152,7 @@ function Detail({ store, entry, onClose }: { store: Store; entry: JournalEntry; 
             </div>
           ) : null}
           {day?.mood || day?.energy ? (
-            <p class="lmeta">
+            <p class="meta">
               {day.mood ? `${j.mood}: ${j.moodScale[day.mood - 1]}` : ''}{day.mood && day.energy ? ' · ' : ''}{day.energy ? `${j.energy}: ${j.moodScale[day.energy - 1]}` : ''}
             </p>
           ) : null}
@@ -175,7 +179,7 @@ function Archive({ store }: { store: Store }) {
   const groups = chapters.map((c) => ({ c, items: rows.filter((e) => entryChapter(e, start) === c.n) })).filter((g) => g.items.length).reverse();
   const entry = open ? store.journal.value.find((e) => e.date === open && !e.deleted) : null;
 
-  if (!all.length) return <p class="empty-note">{microcopy.empty.journal}</p>;
+  if (!all.length) return <EmptyNote>{microcopy.empty.journal}</EmptyNote>;
   return (
     <div class="archive">
       <div class="archive-tools">
@@ -192,11 +196,11 @@ function Archive({ store }: { store: Store }) {
         />
       </div>
       {groups.length === 0 ? (
-        <p class="empty-note">{microcopy.empty.journalSearch.replace('{q}', q.trim())}</p>
+        <EmptyNote>{microcopy.empty.journalSearch.replace('{q}', q.trim())}</EmptyNote>
       ) : (
         groups.map(({ c, items }) => (
           <section key={c.n} class="chapter-group" aria-label={`Chapter ${c.n}, ${c.name}`}>
-            <h2 class="chapter-h">{c.name}<span class="lmeta"> · Chapter {c.n}</span></h2>
+            <h2 class="chapter-h">{c.name}<span class="meta"> · Chapter {c.n}</span></h2>
             <ul class="entry-list">
               {items.map((e) => {
                 const p = promptById(e.promptId);
@@ -204,7 +208,7 @@ function Archive({ store }: { store: Store }) {
                 return (
                   <li key={e.date}>
                     <button type="button" class="entry-row" onClick={() => setOpen(e.date)}>
-                      <span class="entry-date lmeta">{fmtShort(e.date)}</span>
+                      <span class="entry-date meta">{fmtShort(e.date)}</span>
                       <span class="entry-prompt">{p?.text ?? 'Free page'}</span>
                       <span class="entry-snip">{snippet}</span>
                     </button>
@@ -237,7 +241,7 @@ export function JournalScreen({ store }: { store: Store }) {
   };
 
   return (
-    <main class="lscreen journal" id="main">
+    <div class="screen journal">
       <ScreenHead title={j.title} sub={fmtLong(today)} />
       <Segmented
         label="Journal view"
@@ -249,9 +253,9 @@ export function JournalScreen({ store }: { store: Store }) {
         {view === 'today' ? (
           <>
             <section class="prompt" aria-label={j.promptLabel}>
-              <p class="prompt-meta lmeta">{j.promptLabel} · Day {prompt.day}</p>
+              <p class="prompt-meta meta">{j.promptLabel} · Day {prompt.day}</p>
               <h2 class="prompt-text" key={prompt.id}>{prompt.text}</h2>
-              <Button variant="quiet" onClick={swap}>{j.swapPrompt}</Button>
+              <Button variant="ghost" onClick={swap}>{j.swapPrompt}</Button>
             </section>
             <Composer store={store} date={today} promptId={prompt.id} />
           </>
@@ -259,7 +263,6 @@ export function JournalScreen({ store }: { store: Store }) {
           <Archive store={store} />
         )}
       </div>
-      <ToastHost />
-    </main>
+    </div>
   );
 }

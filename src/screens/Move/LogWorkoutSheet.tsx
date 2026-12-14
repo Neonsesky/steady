@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Workout } from 'src/core/types';
 import { microcopy } from 'src/content/microcopy';
-import { Button, ChipGroup, Field, Sheet, Stepper } from './local/LocalUi';
+import { Button } from 'src/ui/Button';
+import { ChipGroup } from 'src/ui/Chip';
+import { Sheet } from 'src/ui/Sheet';
+import { Stepper } from 'src/ui/Stepper';
+import { Field } from 'src/ui/kit';
 import { WORKOUT_TYPES, typeLabel } from './helpers';
 
 export interface WorkoutDraft {
@@ -46,7 +50,7 @@ export function LogWorkoutSheet({ open, draft, editing, onClose, onSave, onDelet
 
       <Field label={m.minutes}>
         <ChipGroup label={m.minutes} value={d.minutes} onChange={(minutes) => setD({ ...d, minutes })} options={MINUTE_CHIPS.map((n) => ({ value: n, label: String(n) }))} />
-        <div class="log-stepper"><Stepper label="Minutes" value={d.minutes} min={1} max={240} step={5} unit="min" onChange={(minutes) => setD({ ...d, minutes })} /></div>
+        <div class="log-stepper"><Stepper label="Minutes" value={d.minutes} min={1} max={240} step={5} format={(n) => `${n} min`} onChange={(minutes) => setD({ ...d, minutes })} /></div>
       </Field>
 
       <Field label={m.effortLabel}>
@@ -59,7 +63,7 @@ export function LogWorkoutSheet({ open, draft, editing, onClose, onSave, onDelet
       </Field>
 
       <Field label={m.note} id="w-note">
-        <textarea id="w-note" class="ltextarea" rows={2} maxLength={400} value={d.note} onInput={(e) => setD({ ...d, note: (e.target as HTMLTextAreaElement).value })} placeholder="Anything worth remembering" />
+        <textarea id="w-note" class="input input--area" rows={2} maxLength={400} value={d.note} onInput={(e) => setD({ ...d, note: (e.target as HTMLTextAreaElement).value })} placeholder="Anything worth remembering" />
       </Field>
     </Sheet>
   );

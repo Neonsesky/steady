@@ -1,4 +1,5 @@
 import { LineChart, type Dot, type LinePoint } from 'src/ui/charts';
+import { EmptyNote } from 'src/ui/EmptyState';
 import { microcopy } from 'src/content/microcopy';
 import { weightTrend } from 'src/core/analytics';
 import { diffDays, monthName, parts } from 'src/core/dates';
@@ -65,7 +66,7 @@ export function BodySection({ body, units, today, onAdd }: BodySectionProps) {
         <button type="button" class="pg-link" onClick={onAdd}>{P.addMeasurement}</button>
       </div>
       {!hasWeight && rowsData.length === 0 ? (
-        <p class="pg-empty">{microcopy.empty.body}</p>
+        <EmptyNote>{microcopy.empty.body}</EmptyNote>
       ) : (
         <>
           {chart ? (

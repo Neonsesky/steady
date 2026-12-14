@@ -1,4 +1,5 @@
 import { Icon } from 'src/ui/icons';
+import { EmptyNote } from 'src/ui/EmptyState';
 import { microcopy } from 'src/content/microcopy';
 import type { Letter } from 'src/core/types';
 import { fill } from './labels';
@@ -13,7 +14,7 @@ export function LettersArchive({ rows, onOpen }: { rows: LetterRow[]; onOpen: (l
         <h2 id="letters-h">{microcopy.journey.letters}</h2>
         <span class="section-head__meta num">{open} of {rows.length}</span>
       </div>
-      {open === 0 ? <p class="seals__empty">{microcopy.empty.letters}</p> : null}
+      {open === 0 ? <EmptyNote>{microcopy.empty.letters}</EmptyNote> : null}
       <ul class="letters__list">
         {rows.map(({ letter, unlocked, fresh }) =>
           unlocked ? (

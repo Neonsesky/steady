@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Icon } from 'src/ui/icons';
-import { haptic, Sheet } from './local/LocalUi';
+import { Sheet } from 'src/ui/Sheet';
+import { haptic } from 'src/ui/haptics';
 import { clock, type PlayerStep } from './helpers';
 
 export interface PlayerSpec {
@@ -54,7 +55,7 @@ export function Player({ spec, onClose, onFinish }: {
     st.current.at = Date.now();
     setIdx(k);
     setLeft(st.current.left);
-    if (buzz) haptic(10);
+    if (buzz) haptic.tick();
   };
 
   const finish = () => {
@@ -62,7 +63,7 @@ export function Player({ spec, onClose, onFinish }: {
     const sec = Math.min(totalSec, Math.round(st.current.done + (steps[st.current.idx].seconds * 1000 - st.current.left) / 1000));
     setElapsed(sec);
     setPhase('done');
-    haptic([12, 40, 12]);
+    haptic.steady();
   };
 
   // Ticker
@@ -75,13 +76,13 @@ export function Player({ spec, onClose, onFinish }: {
       st.current.at = now;
       let rem = st.current.left - dt;
       while (rem <= 0) {
-        if (st.current.idx >= steps.length - 1) { st.current.left = 0; setLeft(0); window.clearInterval(id); st.current.done = totalSec; setElapsed(totalSec); setRunning(false); setPhase('done'); haptic([12, 40, 12]); return; }
+        if (st.current.idx >= steps.length - 1) { st.current.left = 0; setLeft(0); window.clearInterval(id); st.current.done = totalSec; setElapsed(totalSec); setRunning(false); setPhase('done'); haptic.steady(); return; }
         const carry = -rem;
         st.current.done += steps[st.current.idx].seconds;
         st.current.idx += 1;
         rem = steps[st.current.idx].seconds * 1000 - carry;
         setIdx(st.current.idx);
-        haptic(10);
+        haptic.tick();
       }
       st.current.left = rem;
       setLeft(rem);
@@ -117,7 +118,7 @@ export function Player({ spec, onClose, onFinish }: {
   const secLeft = Math.ceil(left / 1000);
   const stepFrac = 1 - left / (step.seconds * 1000);
 
-  const start = () => { st.current.at = Date.now(); setPhase('run'); setRunning(true); haptic(10); };
+  const start = () => { st.current.at = Date.now(); setPhase('run'); setRunning(true); haptic.tick(); };
   const elapsedNow = Math.round(st.current.done + (step.seconds * 1000 - left) / 1000);
 
   const askEnd = () => { setRunning(false); setConfirmEnd(true); };
@@ -194,13 +195,13 @@ export function Player({ spec, onClose, onFinish }: {
                   <h3>End this session?</h3>
                   <p>{earlyAvailable ? 'You have done enough for the minimum version.' : `${clock(elapsedNow)} done so far.`}</p>
                   <div class="player-confirm-actions">
-                    <button type="button" class="lbtn lbtn-primary" data-autofocus onClick={() => { setConfirmEnd(false); setRunning(true); }}>Keep going</button>
+                    <button type="button" class="btn btn--md btn--primary pressable" data-autofocus onClick={() => { setConfirmEnd(false); setRunning(true); }}>Keep going</button>
                     {earlyAvailable ? (
-                      <button type="button" class="lbtn lbtn-secondary" onClick={() => { setConfirmEnd(false); setEarly(true); finish(); }}>{spec.earlyOption!.label}</button>
+                      <button type="button" class="btn btn--md btn--secondary pressable" onClick={() => { setConfirmEnd(false); setEarly(true); finish(); }}>{spec.earlyOption!.label}</button>
                     ) : elapsedNow >= 60 && !spec.earlyOption ? (
-                      <button type="button" class="lbtn lbtn-secondary" onClick={() => { setConfirmEnd(false); setEarly(false); finish(); }}>Save what I did</button>
+                      <button type="button" class="btn btn--md btn--secondary pressable" onClick={() => { setConfirmEnd(false); setEarly(false); finish(); }}>Save what I did</button>
                     ) : null}
-                    <button type="button" class="lbtn lbtn-quiet" onClick={onClose}>Discard</button>
+                    <button type="button" class="btn btn--md btn--ghost pressable" onClick={onClose}>Discard</button>
                   </div>
                 </div>
               </div>
@@ -217,7 +218,7 @@ export function Player({ spec, onClose, onFinish }: {
             </div>
             <div class="player-ready-cta">
               <button type="button" class="player-go" data-autofocus onClick={() => onFinish(elapsed, early)}><span>{spec.doneLabel}</span></button>
-              <button type="button" class="lbtn lbtn-quiet" onClick={onClose}>Not now</button>
+              <button type="button" class="btn btn--md btn--ghost pressable" onClick={onClose}>Not now</button>
             </div>
           </div>
         ) : null}

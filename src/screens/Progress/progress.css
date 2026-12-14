@@ -24,7 +24,6 @@
 .pg-sec h2 { font-size: var(--fs-4); }
 .pg-sec__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-3); }
 .pg-sec__help { color: var(--muted); font-size: var(--fs-1); margin: var(--sp-1) 0 var(--sp-4); }
-.pg-empty { color: var(--ink-2); max-width: var(--measure); padding: var(--sp-3) 0; }
 
 /* headline */
 .pg-head { margin-bottom: var(--sp-4); }
@@ -58,16 +57,6 @@
 .pg-link:hover { background: var(--surface-2); }
 .pg-link--file:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
 .pg-link--quiet { color: var(--ink-2); margin-top: var(--sp-2); font-weight: var(--fw-regular); }
-.pg-btn {
-  min-height: var(--tap); padding: 0 var(--sp-5);
-  border-radius: var(--r-control); background: var(--sage-deep); color: var(--on-sage);
-  font-weight: var(--fw-medium);
-  transition: background-color var(--dur-control) var(--ease), opacity var(--dur-control) var(--ease);
-}
-.pg-btn:hover { background: var(--sage-ink); }
-.pg-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.pg-btn--quiet { background: transparent; color: var(--ink-2); }
-.pg-btn--quiet:hover { background: var(--surface-2); color: var(--ink); }
 
 /* week banner */
 .pg-banner {

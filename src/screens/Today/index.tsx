@@ -5,6 +5,7 @@ import { BRAND } from 'src/brand';
 import { fmtLong } from 'src/core/dates';
 import type { Habit, Level } from 'src/core/types';
 import { store } from 'src/app/store';
+import { undoAction } from 'src/app/undo';
 import { href } from 'src/app/router';
 import { LevelPlant } from 'src/ui/art';
 import { Button } from 'src/ui/Button';
@@ -13,6 +14,7 @@ import { haptic } from 'src/ui/haptics';
 import { showToast } from 'src/ui/Toast';
 import { FocusCard, GentleCard, LetterCard, NoteCard, PromptCard } from './Cards';
 import { HabitRow } from './HabitRow';
+import { InstallCard } from './InstallCard';
 import { HabitSheet } from './HabitSheet';
 import { Hero } from './Hero';
 import { LetterSheet } from './LetterSheet';
@@ -23,10 +25,6 @@ import { markSeen, pendingLetter } from './letters';
 import './today.css';
 
 const t = microcopy;
-
-function undoAction() {
-  return { label: t.toast.undo, run: () => { void store.undo().then(() => showToast(t.toast.undone, { duration: 1800 })); } };
-}
 
 /** Message under the ring: what happened today, else a gentle line about the days before it. */
 function messageFor(m: ReturnType<typeof readToday>, justDone: boolean): string {
@@ -190,6 +188,7 @@ export default function Today() {
           onReason={(r) => void store.setGentle(date, true, r)}
         />
 
+        <InstallCard dayIndex={m.dayIndex} force={new URLSearchParams(location.search).get('install') === '1'} />
         {note && <NoteCard note={note} onDismiss={() => void store.dismissNote(note.id)} />}
         {pending && <LetterCard letter={pending} onOpen={() => setLetterId(pending.id)} onDismiss={() => markSeen(pending.id)} />}
         <FocusCard

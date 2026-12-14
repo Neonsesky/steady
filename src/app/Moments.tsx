@@ -1,0 +1,59 @@
+import { lazy, Suspense } from 'preact/compat';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import type { Progress } from 'src/core/types';
+import { store } from './store';
+import { route } from './router';
+import { baseline, loadSeen, markShown, pendingMoments, saveSeen, type Moment, type Seen } from './momentLogic';
+
+const MomentSheet = lazy(() => import('./MomentSheet'));
+
+/** `?demo=1&moment=seal|level|chapter|comeback` stages one moment for screenshots. Demo only. */
+function staged(p: Progress): Moment | null {
+  const q = new URLSearchParams(location.search);
+  if (q.get('demo') !== '1') return null;
+  const k = q.get('moment');
+  if (k === 'seal') return { kind: 'seal', id: p.seals.find((s) => s.earned)?.id ?? 'first-steady' };
+  if (k === 'level') return { kind: 'level', level: Math.max(1, p.level) };
+  if (k === 'chapter') return { kind: 'chapter', n: 1 };
+  if (k === 'comeback') return { kind: 'comeback', number: 1 };
+  return null;
+}
+
+/**
+ * Watches progress and, one at a time, shows what is new: comeback, chapter done, level up, seal earned.
+ * The first run on a device records a baseline instead, so old progress is never replayed.
+ */
+export function Moments() {
+  const seen = useRef<Seen | null>(loadSeen());
+  const [current, setCurrent] = useState<Moment | null>(null);
+  const shown = useRef(false);
+  const ready = store.ready.value;
+  const p = store.progress.value;
+  const onboarding = route.value === 'onboarding';
+
+  useEffect(() => {
+    if (!ready || onboarding || current) return;
+    if (!shown.current) {
+      const s = staged(p);
+      if (s) { shown.current = true; const t = setTimeout(() => setCurrent(s), 600); return () => clearTimeout(t); }
+    }
+    if (!seen.current) { seen.current = baseline(p); saveSeen(seen.current); return; }
+    const next = pendingMoments(p, seen.current)[0];
+    if (!next) return;
+    // Let the toast and the leaf press land first.
+    const t = setTimeout(() => setCurrent(next), 1100);
+    return () => clearTimeout(t);
+  }, [ready, onboarding, current, p]);
+
+  const close = () => {
+    if (current && seen.current) { seen.current = markShown(seen.current, current, p); saveSeen(seen.current); }
+    setCurrent(null);
+  };
+
+  if (!current) return null;
+  return (
+    <Suspense fallback={null}>
+      <MomentSheet moment={current} progress={p} onClose={close} />
+    </Suspense>
+  );
+}

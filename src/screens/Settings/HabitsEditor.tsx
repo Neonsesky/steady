@@ -1,9 +1,13 @@
 import { useState } from 'preact/hooks';
+import { EmptyNote } from 'src/ui/EmptyState';
 import type { Habit, HabitKind } from 'src/core/types';
 import type { Store } from 'src/data/store';
 import { microcopy } from 'src/content/microcopy';
 import { Icon } from 'src/ui/icons';
-import { Button, ChipGroup, Field, Sheet, Switch } from '../Move/local/LocalUi';
+import { Button } from 'src/ui/Button';
+import { ChipGroup } from 'src/ui/Chip';
+import { Sheet } from 'src/ui/Sheet';
+import { Field, Switch } from 'src/ui/kit';
 
 const s = microcopy.settings;
 const KINDS: { value: HabitKind; label: string }[] = [
@@ -43,7 +47,7 @@ function HabitSheet({ habit, isNew, onClose, onSave, onArchive }: { habit: Habit
       }
     >
       <Field label="Name" id="h-name">
-        <input id="h-name" class="linput" data-autofocus maxLength={40} value={h.name} onInput={(e) => setH({ ...h, name: (e.target as HTMLInputElement).value })} />
+        <input id="h-name" class="input" data-autofocus maxLength={40} value={h.name} onInput={(e) => setH({ ...h, name: (e.target as HTMLInputElement).value })} />
       </Field>
 
       {isNew ? (
@@ -54,32 +58,32 @@ function HabitSheet({ habit, isNew, onClose, onSave, onArchive }: { habit: Habit
 
       {isNew && h.kind === 'count' ? (
         <Field label="Unit" id="h-unit" hint="For example pages, reps or glasses.">
-          <input id="h-unit" class="linput" maxLength={14} value={h.unit} onInput={(e) => setH({ ...h, unit: (e.target as HTMLInputElement).value })} />
+          <input id="h-unit" class="input" maxLength={14} value={h.unit} onInput={(e) => setH({ ...h, unit: (e.target as HTMLInputElement).value })} />
         </Field>
       ) : null}
 
       {!check ? (
         <div class="two-col">
           <Field label={`Full target${h.unit ? ` (${h.unit})` : ''}`} id="h-full">
-            <input id="h-full" class="linput" inputMode="numeric" value={String(h.fullTarget)} onInput={(e) => setH({ ...h, fullTarget: num((e.target as HTMLInputElement).value, h.fullTarget) })} />
+            <input id="h-full" class="input" inputMode="numeric" value={String(h.fullTarget)} onInput={(e) => setH({ ...h, fullTarget: num((e.target as HTMLInputElement).value, h.fullTarget) })} />
           </Field>
           <Field label={`Minimum${h.unit ? ` (${h.unit})` : ''}`} id="h-min" hint={h.minTarget > h.fullTarget ? 'The minimum has to be at or below the full target.' : undefined}>
-            <input id="h-min" class="linput" inputMode="numeric" value={String(h.minTarget)} onInput={(e) => setH({ ...h, minTarget: num((e.target as HTMLInputElement).value, h.minTarget) })} />
+            <input id="h-min" class="input" inputMode="numeric" value={String(h.minTarget)} onInput={(e) => setH({ ...h, minTarget: num((e.target as HTMLInputElement).value, h.minTarget) })} />
           </Field>
         </div>
       ) : null}
 
       <Field label="Full label" id="h-fl" hint="What a full day looks like.">
-        <input id="h-fl" class="linput" maxLength={60} value={h.fullLabel} onInput={(e) => setH({ ...h, fullLabel: (e.target as HTMLInputElement).value })} />
+        <input id="h-fl" class="input" maxLength={60} value={h.fullLabel} onInput={(e) => setH({ ...h, fullLabel: (e.target as HTMLInputElement).value })} />
       </Field>
       <Field label="Minimum label" id="h-ml" hint="The smallest version that still counts.">
-        <input id="h-ml" class="linput" maxLength={60} value={h.minLabel} onInput={(e) => setH({ ...h, minLabel: (e.target as HTMLInputElement).value })} />
+        <input id="h-ml" class="input" maxLength={60} value={h.minLabel} onInput={(e) => setH({ ...h, minLabel: (e.target as HTMLInputElement).value })} />
       </Field>
 
       <div class="switch-row">
         <div class="switch-text">
           <p class="row-title">{s.gentleKeep}</p>
-          <p class="lmeta">{s.gentleKeepHelp}</p>
+          <p class="meta">{s.gentleKeepHelp}</p>
         </div>
         <Switch label={s.gentleKeep} checked={h.gentleKeep} onChange={(gentleKeep) => setH({ ...h, gentleKeep })} />
       </div>
@@ -115,15 +119,15 @@ export function HabitsEditor({ store }: { store: Store }) {
 
   return (
     <div class="habits-ed">
-      {active.length === 0 ? <p class="empty-note">{microcopy.empty.habits}</p> : null}
+      {active.length === 0 ? <EmptyNote>{microcopy.empty.habits}</EmptyNote> : null}
       <ul class="hrows">
         {active.map((h, i) => (
           <li key={h.id} class="hrow">
-            <button type="button" class="hrow-main" onClick={() => setEdit({ habit: h, isNew: false })} aria-label={`Edit ${h.name}`}>
+            <button type="button" class="hrow-main" onClick={() => setEdit({ habit: h, isNew: false })}>
               <span class="hrow-ic"><Icon name={h.icon} size={20} /></span>
               <span class="hrow-text">
                 <span class="row-title">{h.name}</span>
-                <span class="lmeta">{h.fullLabel}{h.minLabel ? ` · min: ${h.minLabel}` : ''}</span>
+                <span class="meta">{h.fullLabel}{h.minLabel ? ` · min: ${h.minLabel}` : ''}</span>
               </span>
             </button>
             <div class="hrow-tools">
@@ -145,7 +149,7 @@ export function HabitsEditor({ store }: { store: Store }) {
                   <span class="hrow-ic"><Icon name={h.icon} size={20} /></span>
                   <span class="hrow-text"><span class="row-title">{h.name}</span></span>
                 </span>
-                <Button variant="quiet" onClick={() => void store.saveHabit({ ...h, archived: false })}>{s.restore}</Button>
+                <Button variant="ghost" onClick={() => void store.saveHabit({ ...h, archived: false })}>{s.restore}</Button>
               </li>
             ))}
           </ul>

@@ -2,11 +2,11 @@
 .journal-body { display: flex; flex-direction: column; gap: var(--sp-6); margin-top: var(--sp-5); max-width: 680px; }
 .prompt { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2); }
 .prompt-text {
-  font-size: var(--fs-5); line-height: 1.25; max-width: 24ch;
+  font-size: var(--fs-4); line-height: 1.3; max-width: 26ch;
   animation: j-in var(--dur-enter) var(--ease) both;
 }
 @media (min-width: 700px) { .prompt-text { max-width: 30ch; } }
-.prompt .lbtn-quiet { margin-left: -12px; }
+.prompt .btn--ghost { margin-left: -12px; }
 @keyframes j-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 .composer { display: flex; flex-direction: column; gap: var(--sp-5); }
@@ -38,7 +38,7 @@
 .search-in { flex: 1; min-width: 0; min-height: 40px; border: 0; background: none; color: var(--ink); outline: none; }
 .chapter-filter { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
 .chapter-filter::-webkit-scrollbar { display: none; }
-.chapter-filter .lchip { flex: none; }
+.chapter-filter .chip { flex: none; }
 @media (min-width: 700px) { .chapter-filter { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; } }
 
 .chapter-h { font-size: var(--fs-3); margin-bottom: var(--sp-2); }

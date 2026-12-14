@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { EmptyNote } from 'src/ui/EmptyState';
 import { CompareSlider } from 'src/ui/charts';
 import { Icon } from 'src/ui/icons';
 import { microcopy } from 'src/content/microcopy';
 import { monthName, parts } from 'src/core/dates';
 import type { Photo } from 'src/core/types';
-import { LocalSegmented } from '../Journey/local';
+import { Segmented } from 'src/ui/Segmented';
 import { addPhoto, listPhotos, removePhoto, type Pose } from './photos';
 
 const P = microcopy.progress;
@@ -64,12 +65,12 @@ export function PhotosSection({ today, onNote }: { today: string; onNote: (msg: 
         </label>
       </div>
       <p class="pg-privacy"><Icon name="lock" size={16} /> {P.photosPrivate}</p>
-      <LocalSegmented<Pose> label="Pose" value={pose} options={POSES} onChange={setPose} />
+      <Segmented<Pose> label="Pose" value={pose} options={POSES} onChange={setPose} />
       <div class="pg-photos">
         {photos === null ? null : failed ? (
-          <p class="pg-empty">Photos could not be opened on this device.</p>
+          <EmptyNote>Photos could not be opened on this device.</EmptyNote>
         ) : !urls || !first || !latest ? (
-          <p class="pg-empty">No {pose} photos yet. Add one and it stays on this phone.</p>
+          <EmptyNote>No {pose} photos yet. Add one and it stays on this phone.</EmptyNote>
         ) : urls.b ? (
           <>
             <CompareSlider

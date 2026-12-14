@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { Button } from 'src/ui/Button';
 import { focuses } from 'src/content/focuses';
 import { microcopy } from 'src/content/microcopy';
 import type { Completion, HabitConsistency } from 'src/core/analytics';
@@ -74,7 +75,7 @@ export function WeekReview({ data, current, onSave }: WeekReviewProps) {
           <span class="wr__opt-title">{W.skipFocus}</span>
         </button>
       </div>
-      <button type="button" class="pg-btn wr__save" onClick={() => void onSave(sel)}>{W.done}</button>
+      <Button class="wr__save" onClick={() => void onSave(sel)}>{W.done}</Button>
     </div>
   );
 }

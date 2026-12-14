@@ -1,4 +1,5 @@
 import { Seal } from 'src/ui/art';
+import { EmptyNote } from 'src/ui/EmptyState';
 import { seals as sealCopy } from 'src/content/seals';
 import { microcopy } from 'src/content/microcopy';
 import { parts } from 'src/core/dates';
@@ -20,7 +21,7 @@ export function SealCabinet({ states }: { states: SealState[] }) {
         <h2 id="seals-h">{microcopy.journey.seals}</h2>
         <span class="section-head__meta num">{earned} of {sealCopy.length}</span>
       </div>
-      {earned === 0 ? <p class="seals__empty">{microcopy.empty.seals}</p> : null}
+      {earned === 0 ? <EmptyNote>{microcopy.empty.seals}</EmptyNote> : null}
       <ul class="seals__grid">
         {sealCopy.map((c) => {
           const s = byId.get(c.id);

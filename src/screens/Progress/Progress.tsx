@@ -1,10 +1,14 @@
 import { useMemo, useState } from 'preact/hooks';
+import { EmptyNote } from 'src/ui/EmptyState';
 import { RankedBars } from 'src/ui/charts';
 import { microcopy } from 'src/content/microcopy';
 import { bestAndWeakest, habitConsistency, periodCompletion, totals } from 'src/core/analytics';
 import { addDays, datesBetween, fmtNumber } from 'src/core/dates';
 import type { Store } from 'src/data/store';
-import { LocalSegmented, LocalSheet, useLocalToast } from '../Journey/local';
+import { Segmented } from 'src/ui/Segmented';
+import { Sheet } from 'src/ui/Sheet';
+import { showToast } from 'src/ui/Toast';
+import { toastUndo } from 'src/app/undo';
 import { Headline } from './Headline';
 import { MainChart } from './MainChart';
 import { Totals } from './Totals';
@@ -20,7 +24,6 @@ const P = microcopy.progress;
 export function Progress({ store }: { store: Store }) {
   const [period, setPeriod] = useState<Period>('week');
   const [sheet, setSheet] = useState<'body' | 'review' | null>(null);
-  const toast = useLocalToast(microcopy.toast.undo);
 
   const prog = store.progress.value;
   const settings = store.settings.value;
@@ -55,7 +58,7 @@ export function Progress({ store }: { store: Store }) {
   const empty = prog.dayIndex < 1 || datesBetween(range.start, range.end).every((d) => !scores.some((s) => s.date === d && s.state !== 'future'));
 
   return (
-    <main class="screen progress">
+    <div class="screen progress">
       <header class="screen__head">
         <h1>{P.title}</h1>
       </header>
@@ -63,7 +66,7 @@ export function Progress({ store }: { store: Store }) {
       {review ? <WeekBanner week={week} picked={!!pickedFor} onOpen={() => setSheet('review')} /> : null}
 
       <div class="pg-seg">
-        <LocalSegmented<Period>
+        <Segmented<Period>
           label="Period"
           value={period}
           onChange={setPeriod}
@@ -81,7 +84,7 @@ export function Progress({ store }: { store: Store }) {
           <h2 id="habits-h">{P.habitsTitle}</h2>
           <p class="pg-sec__help">{P.habitsHelp}</p>
           {rows.length === 0 || empty ? (
-            <p class="pg-empty">{microcopy.empty.progress}</p>
+            <EmptyNote>{microcopy.empty.progress}</EmptyNote>
           ) : (
             <RankedBars
               label={P.habitsTitle}
@@ -98,10 +101,10 @@ export function Progress({ store }: { store: Store }) {
 
       <div class="pg-grid pg-grid--lower">
         <BodySection body={store.body.value} units={settings.units} today={today} onAdd={() => setSheet('body')} />
-        <PhotosSection today={today} onNote={(m) => toast.show(m)} />
+        <PhotosSection today={today} onNote={(m) => showToast(m)} />
       </div>
 
-      <LocalSheet open={sheet === 'body'} onClose={() => setSheet(null)} title={P.addMeasurement}>
+      <Sheet open={sheet === 'body'} onClose={() => setSheet(null)} title={P.addMeasurement}>
         {sheet === 'body' ? (
           <BodySheet
             today={today}
@@ -111,13 +114,13 @@ export function Progress({ store }: { store: Store }) {
             onSave={async (e) => {
               await store.saveBody(e);
               setSheet(null);
-              toast.show(microcopy.toast.bodySaved, () => { void store.undo(); });
+              toastUndo(microcopy.toast.bodySaved);
             }}
           />
         ) : null}
-      </LocalSheet>
+      </Sheet>
 
-      <LocalSheet open={sheet === 'review' && !!review} onClose={() => setSheet(null)} title={review ? microcopy.weekReview.title.replace('{n}', String(review.week)) : 'Week review'}>
+      <Sheet open={sheet === 'review' && !!review} onClose={() => setSheet(null)} title={review ? microcopy.weekReview.title.replace('{n}', String(review.week)) : 'Week review'}>
         {sheet === 'review' && review ? (
           <WeekReview
             data={review}
@@ -128,12 +131,11 @@ export function Progress({ store }: { store: Store }) {
               if (id) next[week + 1] = id; else delete next[week + 1];
               await store.updateSettings({ weeklyFocus: next });
               setSheet(null);
-              toast.show(microcopy.toast.settingsSaved);
+              showToast(microcopy.toast.settingsSaved);
             }}
           />
         ) : null}
-      </LocalSheet>
-      {toast.node}
-    </main>
+      </Sheet>
+    </div>
   );
 }

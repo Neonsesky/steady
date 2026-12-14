@@ -9,8 +9,12 @@ import type { Store } from 'src/data/store';
 import { rpc } from 'src/data/sync';
 import type { Settings } from 'src/core/types';
 import { microcopy } from 'src/content/microcopy';
-import { Button, ChipGroup, Field, ScreenHead, Segmented, Sheet, Switch, ToastHost, showToast, useDebouncedCallback } from '../Move/local/LocalUi';
-import '../Move/local/local-ui.css';
+import { Button } from 'src/ui/Button';
+import { ChipGroup } from 'src/ui/Chip';
+import { Segmented } from 'src/ui/Segmented';
+import { Sheet } from 'src/ui/Sheet';
+import { showToast } from 'src/ui/Toast';
+import { Field, Switch, useDebouncedCallback } from 'src/ui/kit';
 import { HabitsEditor } from './HabitsEditor';
 import './settings.css';
 
@@ -45,12 +49,12 @@ function Profile({ store }: { store: Store }) {
   return (
     <Section id="s-profile" title={s.profile}>
       <Field label={s.name} id="s-name">
-        <input id="s-name" class="linput" autoComplete="given-name" maxLength={40} value={name} onInput={(e) => { const v = (e.target as HTMLInputElement).value; setName(v); saveText.call({ name: v.trim() }); }} onBlur={() => saveText.flush({ name: name.trim() })} />
+        <input id="s-name" class="input" autoComplete="given-name" maxLength={40} value={name} onInput={(e) => { const v = (e.target as HTMLInputElement).value; setName(v); saveText.call({ name: v.trim() }); }} onBlur={() => saveText.flush({ name: name.trim() })} />
       </Field>
       <Field label={s.startDate} id="s-start" hint="Changing this reshuffles every day. Your logs stay on the dates you made them, but they land on different days of the 75.">
         <input
           id="s-start"
-          class="linput"
+          class="input"
           type="date"
           value={st.startDate ?? ''}
           onChange={(e) => {
@@ -61,7 +65,7 @@ function Profile({ store }: { store: Store }) {
         />
       </Field>
       <Field label={s.why} id="s-why" hint="Shown on your hard days.">
-        <textarea id="s-why" class="ltextarea" rows={3} maxLength={400} value={why} onInput={(e) => { const v = (e.target as HTMLTextAreaElement).value; setWhy(v); saveText.call({ why: v.trim() }); }} onBlur={() => saveText.flush({ why: why.trim() })} />
+        <textarea id="s-why" class="input input--area" rows={3} maxLength={400} value={why} onInput={(e) => { const v = (e.target as HTMLTextAreaElement).value; setWhy(v); saveText.call({ why: v.trim() }); }} onBlur={() => saveText.flush({ why: why.trim() })} />
       </Field>
       <Sheet
         open={pendingDate !== null}
@@ -132,8 +136,8 @@ function Reminders({ store }: { store: Store }) {
         <Switch label="Remind me" checked={on} onChange={setOn} />
       </div>
       <div class="two-col">
-        <Field label={s.reminderMorning} id="r-m"><input id="r-m" class="linput" type="time" disabled={!on} value={morning} onInput={(e) => setMorning((e.target as HTMLInputElement).value)} /></Field>
-        <Field label={s.reminderEvening} id="r-e"><input id="r-e" class="linput" type="time" disabled={!on} value={evening} onInput={(e) => setEvening((e.target as HTMLInputElement).value)} /></Field>
+        <Field label={s.reminderMorning} id="r-m"><input id="r-m" class="input" type="time" disabled={!on} value={morning} onInput={(e) => setMorning((e.target as HTMLInputElement).value)} /></Field>
+        <Field label={s.reminderEvening} id="r-e"><input id="r-e" class="input" type="time" disabled={!on} value={evening} onInput={(e) => setEvening((e.target as HTMLInputElement).value)} /></Field>
       </div>
       {on && !connected && !store.isDemo ? <p class="set-help">Connect your Sheet below so reminders can reach your calendar.</p> : null}
       <Button variant="primary" disabled={!dirty || busy} onClick={() => void save()}>{busy ? 'Saving' : microcopy.today.sheet.save}</Button>
@@ -172,7 +176,7 @@ function Connection({ store }: { store: Store }) {
       {connected ? (
         <>
           <p class="status-line" role="status"><span class={`dot dot-${state}`} aria-hidden="true" />{statusLine()}</p>
-          <p class="lmeta url-line">{st.syncUrl}</p>
+          <p class="meta url-line">{st.syncUrl}</p>
           <div class="btn-row">
             <Button variant="secondary" icon="sync" disabled={state === 'syncing'} onClick={() => void store.syncNow()}>Sync now</Button>
             <Button variant="danger" onClick={() => setConfirmOff(true)}>{s.disconnect}</Button>
@@ -180,8 +184,8 @@ function Connection({ store }: { store: Store }) {
         </>
       ) : (
         <>
-          <Field label={s.syncUrl} id="c-url"><input id="c-url" class="linput" type="url" inputMode="url" autoCapitalize="off" autoCorrect="off" spellcheck={false} placeholder="https://script.google.com/macros/s/..." value={url} onInput={(e) => { setUrl((e.target as HTMLInputElement).value); setResult(null); }} /></Field>
-          <Field label={s.syncKey} id="c-key"><input id="c-key" class="linput" type="password" autoComplete="off" autoCapitalize="off" spellcheck={false} value={key} onInput={(e) => { setKey((e.target as HTMLInputElement).value); setResult(null); }} /></Field>
+          <Field label={s.syncUrl} id="c-url"><input id="c-url" class="input" type="url" inputMode="url" autoCapitalize="off" autoCorrect="off" spellcheck={false} placeholder="https://script.google.com/macros/s/..." value={url} onInput={(e) => { setUrl((e.target as HTMLInputElement).value); setResult(null); }} /></Field>
+          <Field label={s.syncKey} id="c-key"><input id="c-key" class="input" type="password" autoComplete="off" autoCapitalize="off" spellcheck={false} value={key} onInput={(e) => { setKey((e.target as HTMLInputElement).value); setResult(null); }} /></Field>
           {result ? <p class={`conn-result ${result.ok ? 'is-ok' : 'is-bad'}`} role="status">{result.ok ? `Connected. Script version ${result.version}.` : result.message}</p> : null}
           <div class="btn-row">
             <Button variant="secondary" disabled={testing || !url || !key} onClick={() => void test()}>{testing ? 'Testing' : 'Test connection'}</Button>
@@ -250,7 +254,7 @@ function DataSection({ store }: { store: Store }) {
       </div>
       <input ref={file} type="file" accept=".csv,text/csv" class="visually-hidden" tabIndex={-1} aria-hidden="true" data-testid="import-file" onChange={(e) => void pick(e)} />
       {error ? <p class="conn-result is-bad" role="alert">{error}</p> : null}
-      <Button variant="quiet" class="reset-btn" onClick={() => setConfirmReset(true)}>{s.reset}</Button>
+      <Button variant="ghost" class="reset-btn" onClick={() => setConfirmReset(true)}>{s.reset}</Button>
 
       <Sheet
         open={preview !== null}
@@ -259,7 +263,7 @@ function DataSection({ store }: { store: Store }) {
         footer={
           <>
             <Button variant="secondary" onClick={() => setPreview(null)}>{s.cancel}</Button>
-            <Button variant="primary" onClick={async () => { if (!preview) return; await store.importCSV(preview.text); setPreview(null); showToast(`${total} rows imported`); }}>Import</Button>
+            <Button variant="primary" onClick={async () => { if (!preview) return; await store.importCSV(preview.text); setPreview(null); showToast(microcopy.toast.imported.replace('{n}', String(total))); }}>Import</Button>
           </>
         }
       >
@@ -274,7 +278,7 @@ function DataSection({ store }: { store: Store }) {
         footer={
           <>
             <Button variant="secondary" onClick={() => setConfirmReset(false)}>{s.cancel}</Button>
-            <Button variant="danger" onClick={async () => { await store.resetLocal(); setConfirmReset(false); showToast('Erased'); }}>{s.resetCta}</Button>
+            <Button variant="danger" onClick={async () => { await store.resetLocal(); setConfirmReset(false); showToast(microcopy.toast.erased); }}>{s.resetCta}</Button>
           </>
         }
       >
@@ -314,8 +318,7 @@ function Install() {
 export function SettingsScreen({ store }: { store: Store }) {
   useEffect(() => { if (store.settings.value.theme !== 'auto') applyTheme(store.settings.value.theme); }, []);
   return (
-    <main class="lscreen settings" id="main">
-      <ScreenHead title={s.title} back={{ href: '#/', label: 'Today' }} />
+    <div class="screen settings">
       <div class="settings-grid">
         <div class="set-col">
           <Profile store={store} />
@@ -330,11 +333,10 @@ export function SettingsScreen({ store }: { store: Store }) {
           <section class="set-sec about" aria-labelledby="s-about">
             <h2 class="set-h" id="s-about">{s.about}</h2>
             <p>{s.aboutBody}</p>
-            <p class="lmeta">{BRAND.name} · {s.version.replace('{v}', pkg.version)}</p>
+            <p class="meta">{BRAND.name} · {s.version.replace('{v}', pkg.version)}</p>
           </section>
         </div>
       </div>
-      <ToastHost />
-    </main>
+    </div>
   );
 }

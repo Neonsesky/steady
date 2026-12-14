@@ -8,7 +8,8 @@ import { LevelCard } from './LevelCard';
 import { SealCabinet } from './SealCabinet';
 import { LettersArchive, type LetterRow } from './Letters';
 import { DaySheet } from './DaySheet';
-import { LocalSheet, useLocalToast } from './local';
+import { Sheet } from 'src/ui/Sheet';
+import { toastUndo } from 'src/app/undo';
 import './journey.css';
 
 export interface JourneyProps { store: Store }
@@ -18,7 +19,6 @@ export function Journey({ store }: JourneyProps) {
   const [openDay, setOpenDay] = useState<string | null>(null);
   const [openLetter, setOpenLetter] = useState<Letter | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
-  const toast = useLocalToast(microcopy.toast.undo);
 
   const rows = useMemo<LetterRow[]>(() => {
     const src = store.letters.value.length ? store.letters.value : bundledLetters;
@@ -42,7 +42,7 @@ export function Journey({ store }: JourneyProps) {
   const closeLetter = () => { setOpenLetter(null); trigger.current?.focus(); };
 
   return (
-    <main class="screen journey">
+    <div class="screen journey">
       <header class="screen__head">
         <h1>{microcopy.journey.title}</h1>
         <p class="screen__sub">
@@ -68,25 +68,24 @@ export function Journey({ store }: JourneyProps) {
       <SealCabinet states={progress.seals} />
       <LettersArchive rows={rows} onOpen={(l, el) => { trigger.current = el; setOpenLetter(l); }} />
 
-      <LocalSheet open={!!score} onClose={closeDay} title="Day details">
+      <Sheet open={!!score} onClose={closeDay} title="Day details">
         {score ? (
           <DaySheet
             store={store}
             score={score}
-            onChanged={(msg) => toast.show(msg, () => { void store.undo(); })}
+            onChanged={toastUndo}
           />
         ) : null}
-      </LocalSheet>
+      </Sheet>
 
-      <LocalSheet open={!!openLetter} onClose={closeLetter} title={openLetter?.title ?? 'Letter'}>
+      <Sheet open={!!openLetter} onClose={closeLetter} title={openLetter?.title ?? 'Letter'}>
         {openLetter ? (
           <article class="letter">
             <h2 class="letter__title">{openLetter.title}</h2>
             <div class="letter__body">{openLetter.body}</div>
           </article>
         ) : null}
-      </LocalSheet>
-      {toast.node}
-    </main>
+      </Sheet>
+    </div>
   );
 }

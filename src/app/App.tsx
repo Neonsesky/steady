@@ -1,10 +1,11 @@
-import { effect } from '@preact/signals';
+import { effect, signal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 import { microcopy } from 'src/content/microcopy';
 import { BRAND } from 'src/brand';
 import { Icon } from 'src/ui/icons';
 import { Sheet } from 'src/ui/Sheet';
 import { ToastHost, showToast } from 'src/ui/Toast';
+import { Moments } from './Moments';
 import { store } from './store';
 import { closeSettings, href, lastTab, redirect, route, TABS, type Tab } from './router';
 import { Screen } from './screens';
@@ -17,12 +18,33 @@ function initial(name: string): string {
   return c ? c.toLocaleUpperCase() : BRAND.shortName.charAt(0);
 }
 
+/** Only an error or a rejected key shows a dot; syncing, idle and off stay silent. */
 function Avatar() {
   const name = store.settings.value.name;
+  const ss = store.syncState.value;
+  const attention = ss === 'error' || ss === 'unauthorized';
   return (
-    <a class="avatar pressable" href={href('settings')} aria-label={t.today.settingsLabel}>
+    <a class="avatar pressable" href={href('settings')} aria-label={attention ? `${t.today.settingsLabel}. ${t.sync.attention}` : t.today.settingsLabel} style={{ position: 'relative' }}>
       <span aria-hidden="true">{initial(name)}</span>
+      {attention ? <i class="avatar__dot" aria-hidden="true" /> : null}
     </a>
+  );
+}
+
+const online = signal(typeof navigator === 'undefined' ? true : navigator.onLine);
+if (typeof window !== 'undefined') {
+  window.addEventListener('online', () => { online.value = true; });
+  window.addEventListener('offline', () => { online.value = false; });
+}
+
+/** Quiet, in-flow: she can keep logging, nothing is lost. */
+function OfflineBanner() {
+  if (online.value) return null;
+  return (
+    <p class="banner" role="status">
+      <Icon name="cloud-off" size={18} />
+      <span>{t.sync.offline}</span>
+    </p>
   );
 }
 
@@ -85,6 +107,7 @@ function Shell() {
       </header>
 
       <main class="main" id="main" ref={main} tabIndex={-1}>
+        <OfflineBanner />
         <div class="page" key={tab}>
           <Screen name={tab} />
         </div>
@@ -162,6 +185,7 @@ export function App() {
         <Shell />
       )}
       <ToastHost />
+      {r !== 'onboarding' && <Moments />}
     </>
   );
 }

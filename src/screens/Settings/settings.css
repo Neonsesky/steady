@@ -10,7 +10,7 @@
   padding: var(--sp-4); box-shadow: var(--shadow-1);
 }
 .about p { max-width: var(--measure); }
-.about .lmeta { margin-top: var(--sp-1); }
+.about .meta { margin-top: var(--sp-1); }
 .two-col { display: grid; gap: var(--sp-3); grid-template-columns: 1fr 1fr; }
 .sub-h { font-family: var(--font-sans); font-size: 15px; font-weight: var(--fw-medium); margin-bottom: var(--sp-2); }
 .row-title { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
@@ -24,7 +24,7 @@ button.hrow-main:hover { background: var(--surface-2); }
 .hrow-ic { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--r-full); background: var(--sage-soft); color: var(--sage-ink); }
 .hrow.is-archived .hrow-ic { background: var(--surface-2); color: var(--ink-2); }
 .hrow-text { min-width: 0; display: flex; flex-direction: column; }
-.hrow-text .lmeta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hrow-text .meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hrow-tools { display: flex; flex: none; }
 .icon-btn { width: var(--tap); height: var(--tap); display: grid; place-items: center; border-radius: var(--r-control); color: var(--ink-2); }
 .icon-btn:not(:disabled):hover { background: var(--surface-2); color: var(--ink); }
@@ -49,10 +49,10 @@ button.hrow-main:hover { background: var(--surface-2); }
 .count-list li { display: flex; justify-content: space-between; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
 .install-grid { display: grid; gap: var(--sp-5); }
 .steps { list-style: decimal; padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--sp-2); color: var(--ink-2); }
-.settings .linput:disabled { opacity: 0.5; }
+.settings .input:disabled { opacity: 0.5; }
 
 @media (min-width: 900px) {
-  .settings .lscreen, .lscreen.settings { max-width: 1120px; }
+  .settings .screen, .screen.settings { max-width: 1120px; }
   .settings-grid { grid-template-columns: 1fr 1fr; align-items: start; gap: var(--sp-7); }
 }
 @media (min-width: 700px) { .install-grid { grid-template-columns: 1fr 1fr; } }

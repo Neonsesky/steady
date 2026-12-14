@@ -4,7 +4,7 @@ import { activeHabits } from 'src/core/score';
 import { diffDays, fmtLong } from 'src/core/dates';
 import type { DayScore, Level } from 'src/core/types';
 import type { Store } from 'src/data/store';
-import { LocalSegmented } from './local';
+import { Segmented } from 'src/ui/Segmented';
 import { formatHabitValue, plural, stateLabel } from './labels';
 
 const RECOVERY = ['mobility', 'stretch', 'walk', 'yoga'];
@@ -81,7 +81,7 @@ export function DaySheet({ store, score, onChanged }: DaySheetProps) {
                     <span class="drow__name">{h.name}</span>
                     <span class="drow__val num">{lv === 'none' ? '' : val || (lv === 'min' ? microcopy.today.sheet.min : microcopy.today.sheet.full)}</span>
                   </div>
-                  <LocalSegmented<Level>
+                  <Segmented<Level>
                     label={`${h.name} on ${fmtLong(date)}`}
                     value={lv}
                     options={[

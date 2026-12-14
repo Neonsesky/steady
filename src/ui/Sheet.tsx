@@ -11,6 +11,10 @@ export interface SheetProps {
   title?: string;
   label?: string;
   tone?: 'default' | 'paper';
+  /** Full-screen takeover (the routine player). */
+  full?: boolean;
+  /** false blocks Esc, scrim and drag (a session in progress). */
+  dismissible?: boolean;
   footer?: ComponentChildren;
   class?: string;
   children?: ComponentChildren;
@@ -31,14 +35,16 @@ function lock(on: boolean) {
  * Bottom sheet on phones, centred panel on wide screens.
  * Drag the grab area down to close, Esc closes, Tab stays inside, focus returns to the trigger.
  */
-export function Sheet({ open, onClose, title, label, tone = 'default', footer, class: cls, children }: SheetProps) {
+export function Sheet({ open, onClose, title, label, tone = 'default', full, dismissible = true, footer, class: cls, children }: SheetProps) {
   const [present, setPresent] = useState(open);
   const [closing, setClosing] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const returnTo = useRef<HTMLElement | null>(null);
   const id = useRef(Symbol('sheet'));
   const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  onCloseRef.current = () => { if (dismissibleRef.current) onClose(); };
+  const dismissibleRef = useRef(dismissible);
+  dismissibleRef.current = dismissible;
   const titleId = useRef(`sheet-t-${Math.random().toString(36).slice(2, 8)}`);
 
   // Mount / unmount with an exit animation.
@@ -103,7 +109,7 @@ export function Sheet({ open, onClose, title, label, tone = 'default', footer, c
   // Drag the grab area down to dismiss.
   const drag = useRef<{ y0: number; t0: number; dy: number; id: number } | null>(null);
   const onDown = (e: PointerEvent) => {
-    if ((e.target as HTMLElement).closest('button')) return;
+    if (full || !dismissible || (e.target as HTMLElement).closest('button')) return;
     const el = e.currentTarget as HTMLElement;
     el.setPointerCapture(e.pointerId);
     drag.current = { y0: e.clientY, t0: performance.now(), dy: 0, id: e.pointerId };
@@ -122,7 +128,7 @@ export function Sheet({ open, onClose, title, label, tone = 'default', footer, c
     if (!d || !p) return;
     p.classList.remove('sheet--dragging');
     const v = d.dy / Math.max(1, performance.now() - d.t0);
-    if (d.dy > 110 || (d.dy > 36 && v > 0.55)) onClose();
+    if (d.dy > 110 || (d.dy > 36 && v > 0.55)) onCloseRef.current();
     else p.style.setProperty('--drag', '0px');
   };
 
@@ -130,8 +136,8 @@ export function Sheet({ open, onClose, title, label, tone = 'default', footer, c
   const labelled = title ? { 'aria-labelledby': titleId.current } : { 'aria-label': label ?? 'Dialog' };
   // Portal to <body> so a page's own stacking context can never trap the sheet under the tab bar.
   return createPortal(
-    <div class={`sheet-root${closing ? ' sheet-root--closing' : ''}`}>
-      <div class="sheet-scrim" onClick={onClose} />
+    <div class={`sheet-root${full ? ' sheet-root--full' : ''}${closing ? ' sheet-root--closing' : ''}`}>
+      <div class="sheet-scrim" onClick={() => onCloseRef.current()} />
       <div
         ref={panel}
         class={`sheet${tone === 'paper' ? ' sheet--paper' : ''}${cls ? ` ${cls}` : ''}`}
@@ -143,10 +149,12 @@ export function Sheet({ open, onClose, title, label, tone = 'default', footer, c
         <div class="sheet__grab" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
           <span class="sheet__handle" aria-hidden="true" />
           <div class="sheet__head">
-            {title ? <h2 class="sheet__title" id={titleId.current}>{title}</h2> : <span />}
-            <button type="button" class="sheet__close" aria-label="Close" onClick={onClose}>
-              <Icon name="close" size={22} />
-            </button>
+            {title ? <h2 class={`sheet__title${full ? ' visually-hidden' : ''}`} id={titleId.current}>{title}</h2> : <span />}
+            {dismissible ? (
+              <button type="button" class="sheet__close" aria-label="Close" onClick={() => onCloseRef.current()}>
+                <Icon name="close" size={22} />
+              </button>
+            ) : null}
           </div>
         </div>
         <div class="sheet__body scroll-contain">{children}</div>

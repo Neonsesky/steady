@@ -20,3 +20,13 @@ export function EmptyState({ title, body, action, class: cls }: EmptyStateProps)
     </div>
   );
 }
+
+/** The inline version for a list inside a screen: one unfilled leaf and a line. */
+export function EmptyNote({ children }: { children: ComponentChildren }) {
+  return (
+    <div class="empty-note">
+      <Leaf state="future" size={30} day={5} />
+      <p>{children}</p>
+    </div>
+  );
+}

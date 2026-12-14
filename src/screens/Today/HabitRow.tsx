@@ -36,7 +36,6 @@ export function HabitRow({ habit: h, log, level, auto, onToggle, onOpen }: Habit
         type="button"
         class="habit__main"
         aria-pressed={level === 'full'}
-        aria-label={`${h.name}${status ? `, ${status.toLowerCase()}` : ''}`}
         disabled={auto}
         onClick={onToggle}
         data-habit={h.id}
@@ -45,6 +44,7 @@ export function HabitRow({ habit: h, log, level, auto, onToggle, onOpen }: Habit
         <span class="habit__text">
           <span class="habit__name">{h.name}</span>
           <span class="habit__sub">{subline(h, log, level)}</span>
+          {status ? <span class="visually-hidden">, {status.toLowerCase()}</span> : null}
         </span>
         <span class="habit__tick" aria-hidden="true">
           <Leaf state={leafState} size={26} day={h.order + 3} />
