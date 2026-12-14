@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6t16WxJKjIsxj3hff1t7fyiWAJ645khnMda5bHsd54U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com http://127.0.0.1:*; base-uri 'self'; form-action 'none'; object-src 'none'" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F0E6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161A15" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="75 Steady" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="description" content="A gentle 75-day habit journey." />
+    <link rel="icon" type="image/svg+xml" href="/steady/icons/favicon.svg" />
+    <link rel="apple-touch-icon" href="/steady/icons/apple-touch-icon.png" />
+    <title>75 Steady</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('steady-theme');
+          var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

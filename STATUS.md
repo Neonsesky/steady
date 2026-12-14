@@ -25,3 +25,13 @@ Test: `node --test 'apps-script/tests/*.test.mjs'` → 71 pass, 0 fail (mock ove
 Decisions: settings go in a key/value Settings tab; lockout/key rules copied from Ketchup; calendar rotation avoids last 4 lines.
 Gaps: never run on real Google (selfTest covers it on first deploy); calendar timezone follows appsscript.json (Asia/Dubai).
 Requests: W1d, overwrite apps-script/letters.seed.json with real letters ({id, unlock_day, kind, title, body}; comeback letters use unlock_day 0), then run `node apps-script/inline-letters.mjs` and commit both files.
+
+## W1c — scaffold, core, data (done)
+Built: Vite/Preact/PWA scaffold (base /steady/, prompt SW, manifest, CSP + no-flash theme script), src/core (types, dates, score, seals ×24, levels, analytics, plan, defaults), src/data (db, outbox, sync, connect, csv, demo, store), src/brand.ts, placeholder main.tsx.
+Test: `npx vitest run` → 14 files, 196 tests pass (stable over 3 runs); `npx tsc --noEmit` clean; `npm run build` ok (initial JS 5.06 KB gz, 19 precache entries).
+API for UI: `createAppStore()` → `await store.init()`; signals habits/logs/days/workouts/body/journal/notes/letters/settings/progress/syncState/pending/today/canUndo; actions logHabit, setGentle, setFocusDone, saveWorkout/Body/Journal/Habit, dismissNote, updateSettings, undo, exportCSV/importCSV, syncNow, startAutoSync() (call once; returns cleanup), resetLocal. `core/analytics` + `core/plan` are pure helpers for Progress/Move.
+Decisions: levels are by value (check habits are full when ticked; min only by explicit tap). Streak: steady ≥60% of expected habits (min counts), grace leaf per 7-streak (cap 3) is spent by a missed/partial day, gentle days with ≥2 logged keep the streak. Today never breaks a streak while open. Comeback (+25 XP) is the first qualifying day after a broken day, including after a late start. Archiving a habit drops it from every day. Water is stored in ml, sleep in minutes.
+Settings sync as strings (arrays JSON); syncUrl/syncKey/lastSyncAt never leave the device. Pull never overwrites a row with an unsent local edit. Photos are not in the store yet (local-only, W2c can use store.db directly).
+Demo: `createAppStore('?demo=1&day=N')`, in-memory, deterministic, day 38 lands on the real today.
+Gaps: Playwright e2e not run (no UI yet); sync tested against fetch mocks only (W1b mock-server not wired in); no Lighthouse run.
+Requests: none.
