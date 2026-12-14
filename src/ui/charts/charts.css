@@ -1,0 +1,125 @@
+/* Hand-rolled SVG charts. Tokens only. Quiet grid, muted labels, one accent. */
+
+.lc, .bars { position: relative; min-width: 0; }
+.lc__svg { display: block; overflow: visible; touch-action: pan-y; }
+.lc__grid { stroke: var(--line); stroke-width: 1; shape-rendering: crispEdges; }
+.lc__label {
+  fill: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.lc__hair { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 4; }
+.lc__line {
+  fill: none;
+  stroke: var(--sage-deep);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: lc-draw var(--dur-enter-long) var(--ease) both;
+}
+@keyframes lc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.lc__dot { fill: var(--surface); stroke: var(--sage-deep); stroke-width: 1.5; }
+.lc__dot--solo, .lc__dot--hover { fill: var(--sage-deep); }
+.lc__dot-faded { fill: var(--sage); opacity: 0.45; }
+.lc__accent { fill: var(--sage-ink); stroke: var(--surface); stroke-width: 2.5; }
+
+.lc__readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-height: 24px;
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-1);
+  color: var(--ink-2);
+}
+.lc__readout-label { min-width: 0; overflow-wrap: anywhere; }
+.lc__readout-value { font-size: var(--fs-3); color: var(--ink); white-space: nowrap; }
+
+.bars svg { display: block; overflow: visible; }
+.bars__bar { fill: var(--sage); }
+.bars__bar--accent { fill: var(--sage-ink); }
+.bars__bar--none { fill: var(--line-strong); }
+
+/* ---- Ranked bars ---- */
+.rb { display: grid; gap: var(--sp-4); }
+.rb__row { min-width: 0; }
+.rb__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
+.rb__name { min-width: 0; overflow-wrap: anywhere; font-weight: var(--fw-medium); }
+.rb__pct { color: var(--ink-2); font-size: var(--fs-2); white-space: nowrap; }
+.rb__track { height: 6px; margin-top: var(--sp-2); border-radius: var(--r-full); background: var(--surface-2); overflow: hidden; }
+.rb__fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: var(--r-full);
+  background: var(--sage);
+  transform-origin: left center;
+  transform: scaleX(var(--w, 0));
+  animation: rb-grow var(--dur-enter-long) var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+.rb__fill--lead { background: var(--sage-ink); }
+@keyframes rb-grow { from { transform: scaleX(0); } to { transform: scaleX(var(--w, 0)); } }
+.rb__detail { margin-top: var(--sp-1); font-size: var(--fs-1); color: var(--muted); }
+
+/* ---- Compare slider ---- */
+.cs {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  max-height: 70dvh;
+  width: 100%;
+  margin-inline: auto;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: var(--surface-2);
+  --pos: 50%;
+}
+.cs__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.cs__img--after { clip-path: inset(0 0 0 var(--pos)); }
+.cs__tag {
+  position: absolute;
+  top: var(--sp-3);
+  padding: 2px var(--sp-3);
+  border-radius: var(--r-tag);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-1);
+  pointer-events: none;
+}
+.cs__tag--l { left: var(--sp-3); }
+.cs__tag--r { right: var(--sp-3); }
+.cs__bar { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--surface); pointer-events: none; }
+.cs__knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-full);
+  background: var(--surface);
+  color: var(--sage-ink);
+  box-shadow: var(--shadow-2);
+}
+.cs__range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.cs:has(.cs__range:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lc__line, .rb__fill { animation-name: charts-fade; }
+  @keyframes charts-fade { from { opacity: 0; } to { opacity: 1; } }
+}

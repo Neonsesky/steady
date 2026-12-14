@@ -52,3 +52,17 @@ Gaps: no automated a11y/Lighthouse run on the sheet; mobile 390 dark second pass
 - [Orchestrator → all] Light-mode --sage fill is 1.89:1 on cream: never rely on sage fill alone to convey state; pair with outline/sage-deep or text.
 - [Orchestrator → all] Seal hints for hydrated-week / early-riser / perfect-week mean "7 in a row" (core uses longest consecutive run).
 - [Orchestrator → all] Comeback letters: unlock_day 0, ordered by id letter-comeback-1..3; finished letter unlock_day 76.
+
+## W2b: Journey + Progress (branch w2b)
+Built: src/screens/Journey (herbarium 75 leaves/5 chapters, level card, 24-seal cabinet, letters archive, day sheet with level edits via store.logHabit/setGentle), src/screens/Progress (Week/Month/All, headline + vs last, one completion chart, ranked habit bars, totals, body chart + table + add sheet, local photos + compare slider, week review), src/ui/charts (LineChart, Bars, RankedBars, CompareSlider).
+Exports: `Journey({store})` from src/screens/Journey, `Progress({store})` from src/screens/Progress. W3 mounts them on #/journey and #/progress; they import their own CSS.
+Decisions:
+- Week tab = last 7 days (not calendar week) so Monday is never empty. Month = last 30 days. periodRange in Progress/useRange.ts.
+- Photos: src/screens/Progress/photos.ts, own IndexedDB db "steady-photos" via idb-keyval; never in store/outbox/sync.
+- Week review banner shows from day 7 on, every day until day 75; focus saved as settings.weeklyFocus[week+1]. UNVERIFIED: weeklyFocus key shape matches what W2c/Today reads, check at W3.
+- Letters: unlock rule computed in Journey.tsx from progress (day >= unlock_day, comeback count, finished). Replace with a core helper if W1 adds one.
+- Local primitives for W3 to swap for W2a ones: src/screens/Journey/local (LocalSheet, LocalSegmented, useLocalToast), .pg-btn/.pg-link in progress.css.
+- Body sheet saves via store.saveBody; units converted in Progress/units.ts (stored metric).
+Dev harness: src/screens/Progress/harness (not in build graph) mounts both screens for shots/e2e: `npx vite --host 127.0.0.1 --port 4322`.
+Tests: tests/e2e/w2b-journey.spec.ts, w2b-progress.spec.ts (config tests/e2e/w2b.config.ts, needs the 4322 server): 11 pass, incl. axe + 320px overflow. Shots: node tests/shots/w2b.mjs -> shots/w2b/.
+Gaps: sloplint render tier unavailable (no puppeteer-core): static 0 FAIL. Not on the default e2e config (screens not routed until W3). Lighthouse and JS budget not measured here (screens not in the entry bundle yet).
