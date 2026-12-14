@@ -67,3 +67,14 @@ Dev harness: src/screens/Progress/harness (not in build graph) mounts both scree
 Tests: tests/e2e/w2b-journey.spec.ts, w2b-progress.spec.ts (config tests/e2e/w2b.config.ts, needs the 4322 server): 11 pass, incl. axe + 320px overflow. Shots: node tests/shots/w2b.mjs -> shots/w2b/.
 Gaps: sloplint render tier unavailable (no puppeteer-core): static 0 FAIL. Not on the default e2e config (screens not routed until W3). Lighthouse and JS budget not measured here (screens not in the entry bundle yet).
 - [Orchestrator → w3] Journey seals cabinet is ~6,000px tall on phone (24 two-column story cards). Make it a compact medallion grid (4 cols @390, 3 @320, 6 @1280) showing seal + name only; tap opens a sheet with story/hint/date/progress. Letters list: collapse locked letters into one line "4 more letters unlock on days 45, 60, 75".
+## W2c: Move, Journal, Settings
+- Built: src/screens/Move (MoveScreen, Player, LogWorkoutSheet, helpers, move.css), Journal (JournalScreen, journal.css), Settings (SettingsScreen, HabitsEditor, settings.css). Each folder exports `MoveScreen` / `JournalScreen` / `SettingsScreen` ({ store }) from index.ts. W3 owns routing and the tab bar.
+- Local primitives (W2a's were not on this branch): src/screens/Move/local/LocalUi.tsx + local-ui.css hold Button, ChipGroup, Segmented, Stepper, Switch, Field, Sheet, Toast, ScreenHead. Journal and Settings import them from there. W3: swap for src/ui primitives and delete that folder.
+- Outside owned paths: src/data/store.ts gained `setMood(date, {mood?, energy?})` (journal mood/energy write to the day row). Please keep it when merging.
+- Player is one generic step timer (PlayerSpec) for routines and Gua Sha; wall-clock deadlines, Wake Lock while running, haptic on step change. Routine finish opens the log sheet prefilled; Gua Sha finish calls logHabit(guasha) full or min (stopping after 60 s offers the minimum).
+- Journal: autosave 700 ms debounce plus flush on blur and tab hide; mood and energy are word chips (no face icons exist). Archive grouped by chapter, search, detail sheet with edit.
+- Settings: calendar sync on reminder save goes through rpc 'calendar.sync' only when connected and not demo. Changing start date asks first.
+- Dev harness: tests/shots/harness.html + harness.tsx mount each screen on #/move, #/journal, #/settings (not in the app build). Serve with `npx vite --port 4323 --host 127.0.0.1`; `node tests/shots/w2c.mjs` writes shots/w2c/; `npx playwright test -c playwright.w2c.config.ts` runs the 3 specs.
+- Gates: tsc clean, vitest 196/196, build OK, e2e 6/6 (headless).
+- Sloplint on the harness build: 1 FAIL "overflow-x: clip on html and body" (base.css / index.html, not mine; W3 please add), render tier unavailable (no puppeteer-core).
+- Gaps: no real-Google test of calendar.sync; Wake Lock and haptics unverifiable headless; Journal swap-prompt is random within the chapter.

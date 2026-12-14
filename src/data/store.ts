@@ -159,6 +159,12 @@ export function createStore(opts: StoreOptions = {}) {
     await write<Day>('days', [{ gentle: false, gentleReason: '', mood: null, energy: null, ...(prev ?? {}), date, focusDone: done, updated_at: '', deleted: false } as Day]);
   }
 
+  /** Mood and energy for a day (1..5 or null). Leaves gentle/focus untouched. */
+  async function setMood(date: ISODate, patch: { mood?: Day['mood']; energy?: Day['energy'] }) {
+    const prev = days.value.find((d) => d.date === date && !d.deleted);
+    await write<Day>('days', [{ gentle: false, gentleReason: '', focusDone: false, mood: null, energy: null, ...(prev ?? {}), ...patch, date, updated_at: '', deleted: false } as Day]);
+  }
+
   async function saveWorkout(w: Omit<Workout, 'updated_at' | 'deleted'> & Partial<Pick<Workout, 'deleted'>>) {
     const e = startUndo(w.deleted ? 'Workout removed' : 'Workout saved');
     await write<Workout>('workouts', [{ ...w, deleted: w.deleted ?? false, updated_at: '' }], e);
@@ -324,7 +330,7 @@ export function createStore(opts: StoreOptions = {}) {
   return {
     habits, logs, days, workouts, body, journal, notes, letters, settings, progress, syncState, syncMessage, pending, ready,
     today, todayDay, unreadNotes, canUndo, undoLabel,
-    init, logHabit, setGentle, setFocusDone, saveWorkout, saveBody, saveJournal, saveHabit, dismissNote, updateSettings,
+    init, logHabit, setGentle, setFocusDone, setMood, saveWorkout, saveBody, saveJournal, saveHabit, dismissNote, updateSettings,
     undo, exportCSV, importCSV, syncNow, startAutoSync, resetLocal, db, outbox, isDemo: demo,
   };
 }
