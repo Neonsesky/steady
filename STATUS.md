@@ -52,3 +52,15 @@ Gaps: no automated a11y/Lighthouse run on the sheet; mobile 390 dark second pass
 - [Orchestrator → all] Light-mode --sage fill is 1.89:1 on cream: never rely on sage fill alone to convey state; pair with outline/sage-deep or text.
 - [Orchestrator → all] Seal hints for hydrated-week / early-riser / perfect-week mean "7 in a row" (core uses longest consecutive run).
 - [Orchestrator → all] Comeback letters: unlock_day 0, ordered by id letter-comeback-1..3; finished letter unlock_day 76.
+
+## W2c: Move, Journal, Settings
+- Built: src/screens/Move (MoveScreen, Player, LogWorkoutSheet, helpers, move.css), Journal (JournalScreen, journal.css), Settings (SettingsScreen, HabitsEditor, settings.css). Each folder exports `MoveScreen` / `JournalScreen` / `SettingsScreen` ({ store }) from index.ts. W3 owns routing and the tab bar.
+- Local primitives (W2a's were not on this branch): src/screens/Move/local/LocalUi.tsx + local-ui.css hold Button, ChipGroup, Segmented, Stepper, Switch, Field, Sheet, Toast, ScreenHead. Journal and Settings import them from there. W3: swap for src/ui primitives and delete that folder.
+- Outside owned paths: src/data/store.ts gained `setMood(date, {mood?, energy?})` (journal mood/energy write to the day row). Please keep it when merging.
+- Player is one generic step timer (PlayerSpec) for routines and Gua Sha; wall-clock deadlines, Wake Lock while running, haptic on step change. Routine finish opens the log sheet prefilled; Gua Sha finish calls logHabit(guasha) full or min (stopping after 60 s offers the minimum).
+- Journal: autosave 700 ms debounce plus flush on blur and tab hide; mood and energy are word chips (no face icons exist). Archive grouped by chapter, search, detail sheet with edit.
+- Settings: calendar sync on reminder save goes through rpc 'calendar.sync' only when connected and not demo. Changing start date asks first.
+- Dev harness: tests/shots/harness.html + harness.tsx mount each screen on #/move, #/journal, #/settings (not in the app build). Serve with `npx vite --port 4323 --host 127.0.0.1`; `node tests/shots/w2c.mjs` writes shots/w2c/; `npx playwright test -c playwright.w2c.config.ts` runs the 3 specs.
+- Gates: tsc clean, vitest 196/196, build OK, e2e 6/6 (headless).
+- Sloplint on the harness build: 1 FAIL "overflow-x: clip on html and body" (base.css / index.html, not mine; W3 please add), render tier unavailable (no puppeteer-core).
+- Gaps: no real-Google test of calendar.sync; Wake Lock and haptics unverifiable headless; Journal swap-prompt is random within the chapter.
