@@ -1,0 +1,67 @@
+/* Onboarding: one question per screen, big targets, five small leaves. Tokens only. */
+
+
+.ob {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: calc(var(--safe-top) + var(--sp-3)) calc(var(--gutter) + var(--safe-right)) calc(var(--safe-bottom) + var(--sp-4)) calc(var(--gutter) + var(--safe-left));
+}
+.ob__bar { display: flex; align-items: center; justify-content: space-between; min-height: var(--tap); }
+.ob__back, .ob__skip { display: inline-flex; align-items: center; gap: var(--sp-1); min-height: var(--tap); padding: 0 var(--sp-3); margin: 0 calc(var(--sp-3) * -1); color: var(--ink-2); border-radius: var(--r-control); }
+@media (hover: hover) and (pointer: fine) { .ob__back:hover, .ob__skip:hover { color: var(--ink); background: var(--surface-2); } }
+.ob__progress { list-style: none; margin: var(--sp-3) 0 var(--sp-6); padding: 0; display: flex; gap: var(--sp-3); }
+.ob__progress li { opacity: 0.55; }
+.ob__progress li.is-now { opacity: 1; }
+.ob__step { flex: 1; display: flex; flex-direction: column; gap: var(--sp-4); animation: page-in var(--dur-enter) var(--ease) both; }
+.ob__title { font-size: var(--fs-6); line-height: var(--lh-display); text-wrap: balance; outline: none; }
+.ob__body { color: var(--ink-2); max-width: 44ch; text-wrap: pretty; }
+.ob__fields { display: flex; flex-direction: column; gap: var(--sp-5); margin-top: var(--sp-2); }
+.ob__chips, .ob__days { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.ob__day { min-width: 56px; min-height: 48px; }
+.ob__foot { padding-top: var(--sp-5); position: sticky; bottom: 0; background: var(--bg); }
+
+.field { display: flex; flex-direction: column; gap: var(--sp-3); }
+.field__label { font-weight: var(--fw-medium); font-size: var(--fs-2); }
+.field__input {
+  min-height: 52px;
+  padding: 0 var(--sp-4);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  font-size: 16px;
+  width: 100%;
+}
+.field__input--area { padding: var(--sp-3) var(--sp-4); line-height: 1.5; resize: none; }
+.field__input:focus-visible { outline-offset: 0; border-color: var(--sage-ink); }
+.field__input::placeholder { color: var(--muted); }
+.field__note { font-size: var(--fs-1); color: var(--ink-2); min-height: 1.4em; }
+.field__note--bad { color: var(--rose-ink); }
+.field__note--ok { color: var(--sage-ink); }
+
+.ob__habits { list-style: none; margin: var(--sp-2) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
+.oh { background: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow-1); overflow: hidden; }
+.oh__main { display: flex; align-items: center; gap: var(--sp-4); width: 100%; min-height: 60px; padding: var(--sp-2) var(--sp-4); text-align: left; }
+.oh__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--sage-soft); color: var(--sage-ink); }
+.oh--off .oh__icon { background: var(--surface-2); color: var(--muted); }
+.oh--off .oh__name { color: var(--ink-2); }
+.oh__name { flex: 1; font-weight: var(--fw-medium); }
+.oh__check { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--line-strong); color: var(--on-sage); }
+.oh:not(.oh--off) .oh__check { background: var(--sage-ink); border-color: var(--sage-ink); }
+.oh__targets { display: flex; flex-direction: column; gap: var(--sp-3); padding: 0 var(--sp-4) var(--sp-4); }
+.oh__t { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-1); color: var(--ink-2); }
+.oh__t .stepper__value { color: var(--ink); font-size: var(--fs-3); min-width: 6ch; }
+
+.ob__choices { display: flex; flex-direction: column; gap: var(--sp-3); }
+.choice { display: flex; align-items: center; gap: var(--sp-4); min-height: 64px; padding: var(--sp-3) var(--sp-4); background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-card); text-align: left; font-weight: var(--fw-medium); }
+.choice svg { color: var(--sage-ink); flex: none; }
+.choice--on { border-color: var(--sage-ink); background: var(--sage-soft); }
+.ob__test { display: flex; flex-direction: column; gap: var(--sp-3); align-items: flex-start; }
+
+@media (min-width: 700px) {
+  .ob { justify-content: center; min-height: 100dvh; }
+  .ob__step { flex: 0 1 auto; }
+}

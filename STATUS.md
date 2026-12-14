@@ -52,3 +52,14 @@ Gaps: no automated a11y/Lighthouse run on the sheet; mobile 390 dark second pass
 - [Orchestrator → all] Light-mode --sage fill is 1.89:1 on cream: never rely on sage fill alone to convey state; pair with outline/sage-deep or text.
 - [Orchestrator → all] Seal hints for hydrated-week / early-riser / perfect-week mean "7 in a row" (core uses longest consecutive run).
 - [Orchestrator → all] Comeback letters: unlock_day 0, ordered by id letter-comeback-1..3; finished letter unlock_day 76.
+
+## W2a — Shell, Today, Onboarding (branch w2a)
+- Built: src/app (hash router, shell with tab bar <900px / 240px rail >=900px, theme + PWA update prompt, onboarding guard, lazy screen loader that picks up src/screens/<Name>/index.tsx default exports), src/ui (Sheet, Toast, Button, Chip, Segmented, Stepper, EmptyState, NumberTween, haptics), src/screens/Today, src/screens/Onboarding.
+- Shared store: `import { store } from 'src/app/store'` (createAppStore instance, started in main.tsx). Other screens: `export default` a component from src/screens/<Name>/index.tsx; routes: Journey, Move, Progress, Journal, Settings (opens inside a Sheet; render only the body).
+- Toasts: `showToast(msg, {action?, duration?})` from src/ui/Toast; Undo toasts 6 s, plain 3.5 s. Sheet portals to body.
+- Decisions: letters "seen" is device-local (localStorage steady-letters-seen); today's habit sheet saves one explicit value+level; tapping a row toggles full/none; Gentle toggle defaults reason 'low'.
+- Cross-owner edit (W1a art): src/ui/art/SprigRing.tsx leaf scale 0.98/0.86/0.76 -> 0.66/0.56/0.5, inward-leaf angle and viewBox padding, so the 8-habit ring is legible with the figure in the centre. Please keep.
+- Gates: tsc, vitest (196), build green; 8 Playwright specs in tests/e2e/w2a-*.spec.ts green (axe clean on Today + onboarding step 3). Shots: node tests/shots/w2a.mjs -> shots/w2a/.
+- Gaps: sloplint --render unavailable (no puppeteer-core); static pass flags only a false positive (overflow-x: clip is in base.css, linter reads index.html only). Day-complete "press" uses Leaf press prop in the 7-day strip; no confetti by design. Lighthouse not run.
+## Requests
+- [w2a -> W1d] move Today strings in src/screens/Today/copy.ts (habitsTitle, stripTitle, noteFrom, etc.) into microcopy.ts.
