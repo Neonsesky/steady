@@ -78,3 +78,5 @@ Gaps: sloplint render tier unavailable (no puppeteer-core): static 0 FAIL. Not o
 - Gates: tsc clean, vitest 196/196, build OK, e2e 6/6 (headless).
 - Sloplint on the harness build: 1 FAIL "overflow-x: clip on html and body" (base.css / index.html, not mine; W3 please add), render tier unavailable (no puppeteer-core).
 - Gaps: no real-Google test of calendar.sync; Wake Lock and haptics unverifiable headless; Journal swap-prompt is random within the chapter.
+- [Orchestrator → w3] Journal: prompt heading breaks "day-1" across lines — use a non-breaking hyphen (U+2011) in prompts.ts for "day-1"/"day 1"-style tokens, and `text-wrap: balance` on the prompt. Energy chips reuse mood words; give energy its own scale (e.g. Drained, Low, Steady, Good, Full) in microcopy.
+- [Orchestrator → w3] Swap local primitives in src/screens/Move/local/ and src/screens/Journey/local/ for src/ui, delete those folders; keep store.setMood from w2c. Fix sloplint FAIL "overflow-x: clip on html/body" in the shell.
