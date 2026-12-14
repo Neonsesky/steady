@@ -16,7 +16,7 @@ export const chapters: ChapterCopy[] = [
     days: [1, 15],
     intro: [
       'Fifteen days to plant your habits and find your baseline.',
-      'Aim small. A tiny version done every day beats a big one done twice.',
+      'Aim small. A tiny version every day adds up faster than a big one twice a week.',
     ],
     review: [
       'Which habit felt easiest, and why do you think that is?',
@@ -43,8 +43,8 @@ export const chapters: ChapterCopy[] = [
     name: 'Strength',
     days: [31, 45],
     intro: [
-      'Halfway is where it gets quiet and the slump visits. You planned for that.',
-      'Lean on the minimum versions and the gentle days. They count in full.',
+      'Halfway, the novelty is gone and some days will feel flat.',
+      'The minimum versions and gentle days are there for that.',
     ],
     review: [
       'What can your body do now that it could not on day 1?',
@@ -57,13 +57,13 @@ export const chapters: ChapterCopy[] = [
     name: 'Bloom',
     days: [46, 60],
     intro: [
-      'Fifteen days to enjoy what you have built and to look at yourself kindly.',
-      'Do more of what feels good, not just what is on the list.',
+      'Fifteen days to enjoy what you have built and look at yourself kindly.',
+      'Make room for what feels good, even when it is off the list.',
     ],
     review: [
       'What do you like about yourself now that you did not mention on day 1?',
       'What gave you real joy this chapter?',
-      'Which habit has become part of who you are, not just something you do?',
+      'Which habit has started to feel like part of you?',
     ],
   },
   {

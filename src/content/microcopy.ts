@@ -16,7 +16,9 @@ export const microcopy = {
   today: {
     title: 'Day {n} · {chapter}',
     xpLine: '{xp} XP today',
-    streakLine: '{n} in a row',
+    pressedLine: '{n} days pressed',
+    pressedLineOne: '1 day pressed',
+    rhythmLine: 'Rhythm {n}',
     graceLine: '{n} spare leaves',
     graceLineOne: '1 spare leaf',
     settingsLabel: 'Settings',
@@ -34,7 +36,7 @@ export const microcopy = {
     sheet: {
       full: 'Full',
       min: 'Minimum',
-      none: 'Not today',
+      none: 'Skip',
       save: 'Save',
       note: 'Add a note',
       valueLabel: 'How much',
@@ -45,7 +47,7 @@ export const microcopy = {
     habits: 'No habits yet. Add one to begin.',
     journal: 'Nothing written yet. Your first page is waiting.',
     journalSearch: 'Nothing matches "{q}".',
-    workouts: 'No workouts logged yet. The first one is the hardest to start and the easiest to finish.',
+    workouts: 'No workouts logged yet.',
     body: 'No measurements yet. Add one if you want to track it, or skip it entirely.',
     photos: 'No photos yet. They stay on this phone and never sync.',
     letters: 'No letters yet. The first one arrives when you finish setting up.',
@@ -79,8 +81,8 @@ export const microcopy = {
     comeback: 'Welcome back. That counts as a comeback.',
     sealEarned: 'New seal: {name}',
     levelUp: 'Level up: {name}',
-    graceUsed: 'A spare leaf covered yesterday. Your run keeps going.',
-    graceEarned: 'Seven in a row. You earned a spare leaf.',
+    graceUsed: 'A spare leaf covered yesterday. Your rhythm holds.',
+    graceEarned: 'Your rhythm reached 7. You earned a spare leaf.',
   },
 
   gentleReasons: {
@@ -96,8 +98,8 @@ export const microcopy = {
 
   missed: {
     yesterday: 'Yesterday\'s leaf is still there. Pick up today.',
-    couple: 'A couple of quiet days. Your book is exactly where you left it.',
-    longer: 'It has been a few days. Nothing is lost. Start with the smallest version of one habit.',
+    couple: 'A couple of quiet days. Your book is where you left it.',
+    longer: 'It has been a few days. Your days and seals are all still here. Start with the smallest version of one habit.',
     neverTwice: 'Make today the easy one. One habit at minimum is a good place to start.',
     graceCovered: 'A spare leaf covered this day.',
     dayStateMissed: 'Not pressed',
@@ -111,9 +113,9 @@ export const microcopy = {
 
   comeback: {
     banner: 'Welcome back, {name}',
-    body: 'You came back, and that counts for more than a spotless week. Today is light.',
+    body: 'You came back, and that counts. Today is light.',
     cta: 'Read the letter',
-    xpLine: '+25 XP for coming back',
+    xpLine: '+15 XP for coming back',
     later: 'Back to today',
   },
 
@@ -143,6 +145,7 @@ export const microcopy = {
 
   sealMoment: {
     kicker: 'New seal',
+    kickerMany: '{n} new seals',
     cta: 'Keep going',
   },
 
@@ -178,6 +181,9 @@ export const microcopy = {
 
   move: {
     title: 'Move',
+    planFirst: 'Your first session',
+    planFirstKicker: 'To begin',
+    planFirstHelp: 'A short beginner routine to start with. Log your own if you would rather.',
     planTraining: 'Training day',
     planRecovery: 'Recovery day',
     planTrainingHelp: 'Pick a routine or log your own.',
@@ -278,6 +284,8 @@ export const microcopy = {
         title: 'What should I call you?',
         body: 'Your name and the day you begin. Starting today is fine, and so is next Monday.',
         nameLabel: 'Your name',
+        namePlaceholder: 'Your name',
+        nameHelp: 'Add your name to continue',
         startLabel: 'Start date',
         today: 'Today',
         pick: 'Pick a date',

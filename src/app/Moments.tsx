@@ -7,12 +7,27 @@ import { baseline, loadSeen, markShown, pendingMoments, saveSeen, type Moment, t
 
 const MomentSheet = lazy(() => import('./MomentSheet'));
 
+const COMEBACK_KEY = 'steady-comeback-shown';
+const dayKey = () => new Date().toDateString();
+/** The welcome-back sheet shows at most once per calendar day, even across reloads. */
+function comebackDue(): boolean {
+  try { return localStorage.getItem(COMEBACK_KEY) !== dayKey(); } catch { return true; }
+}
+function markComebackShown() {
+  try { localStorage.setItem(COMEBACK_KEY, dayKey()); } catch { /* private mode */ }
+}
+
 /** `?demo=1&moment=seal|level|chapter|comeback` stages one moment for screenshots. Demo only. */
 function staged(p: Progress): Moment | null {
   const q = new URLSearchParams(location.search);
   if (q.get('demo') !== '1') return null;
   const k = q.get('moment');
-  if (k === 'seal') return { kind: 'seal', id: p.seals.find((s) => s.earned)?.id ?? 'first-steady' };
+  // A staged moment shows once per browser session, so a reload never replays it.
+  try {
+    if (k && sessionStorage.getItem(`steady-staged-${k}`) && q.get('replay') !== '1') return null;
+    if (k) sessionStorage.setItem(`steady-staged-${k}`, '1');
+  } catch { /* private mode */ }
+  if (k === 'seal') return { kind: 'seal', ids: [p.seals.find((s) => s.earned)?.id ?? 'first-steady'] };
   if (k === 'level') return { kind: 'level', level: Math.max(1, p.level) };
   if (k === 'chapter') return { kind: 'chapter', n: 1 };
   if (k === 'comeback') return { kind: 'comeback', number: 1 };
@@ -38,7 +53,9 @@ export function Moments() {
       if (s) { shown.current = true; const t = setTimeout(() => setCurrent(s), 600); return () => clearTimeout(t); }
     }
     if (!seen.current) { seen.current = baseline(p); saveSeen(seen.current); return; }
-    const next = pendingMoments(p, seen.current)[0];
+    // Demo data jumps between days on purpose, so only staged moments show there.
+    if (store.isDemo) return;
+    const next = pendingMoments(p, seen.current).find((m) => m.kind !== 'comeback' || comebackDue());
     if (!next) return;
     // Let the toast and the leaf press land first.
     const t = setTimeout(() => setCurrent(next), 1100);
@@ -46,6 +63,7 @@ export function Moments() {
   }, [ready, onboarding, current, p]);
 
   const close = () => {
+    if (current?.kind === 'comeback') markComebackShown();
     if (current && seen.current) { seen.current = markShown(seen.current, current, p); saveSeen(seen.current); }
     setCurrent(null);
   };

@@ -82,7 +82,7 @@ describe('store: logHabit', () => {
     expect(s.progress.value.days[4].state).toBe('today');
     for (const id of ['sleep', 'water', 'steps', 'move', 'nourish']) await s.logHabit('2026-03-06', id, id === 'sleep' ? 430 : id === 'water' ? 2500 : id === 'steps' ? 10000 : 1);
     expect(s.progress.value.days[4].state).toBe('steady');
-    expect(s.progress.value.xp).toBe(5 * 10 + 20 + 25); // days 1-4 were skipped, so today is a comeback
+    expect(s.progress.value.xp).toBe(5 * 10 + 20 + 15); // days 1-4 were skipped, so today is a comeback
   });
 });
 

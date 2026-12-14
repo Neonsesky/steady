@@ -172,5 +172,6 @@ body { background: var(--bg); color: var(--ink); }
   .rail .nav__item:hover:not(.nav__item--on), .rail__settings:hover { background: var(--surface-2); }
 }
 
-.sheet--settings { max-width: 640px; }
+.sheet--settings { max-width: 640px; background: var(--bg); }
+@media (max-width: 699.98px) { .sheet--settings { height: calc(100dvh - var(--safe-top)); } }
 .onboarding-root { outline: none; }

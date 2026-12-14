@@ -15,8 +15,8 @@ export function logsFor(date: ISODate, levels: Partial<Record<(typeof IDS)[numbe
   return Object.entries(levels).map(([id, lv]) => log(date, id, lv as Level));
 }
 
-export type Preset = 'full' | 'steady' | 'partial' | 'miss' | 'gentle';
-const PRESETS: Record<Exclude<Preset, 'miss' | 'gentle'>, Partial<Record<(typeof IDS)[number], Level>>> = {
+export type Preset = 'full' | 'steady' | 'partial' | 'miss' | 'gentle' | 'gentle1';
+const PRESETS: Record<Exclude<Preset, 'miss' | 'gentle' | 'gentle1'>, Partial<Record<(typeof IDS)[number], Level>>> = {
   full: { sleep: 'full', water: 'full', steps: 'full', move: 'full', nourish: 'full', guasha: 'full', read: 'full', journal: 'full' },
   // SPEC example A: 5 full + 2 min + 1 none
   steady: { sleep: 'full', water: 'full', steps: 'full', move: 'full', nourish: 'full', guasha: 'min', read: 'min', journal: 'none' },
@@ -37,6 +37,11 @@ export function scenario(start: ISODate, plan: Record<number, Preset>) {
     if (preset === 'gentle') {
       days.push(day(date, { gentle: true, gentleReason: 'low' }));
       logs.push(...logsFor(date, { sleep: 'full', water: 'full', read: 'min' }));
+      continue;
+    }
+    if (preset === 'gentle1') {
+      days.push(day(date, { gentle: true, gentleReason: 'low' }));
+      logs.push(...logsFor(date, { sleep: 'full' }));
       continue;
     }
     logs.push(...logsFor(date, PRESETS[preset]));

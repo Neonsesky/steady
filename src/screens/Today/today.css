@@ -93,9 +93,10 @@
   font-size: var(--fs-1);
   color: var(--ink-2);
   line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .habit__tick { flex: none; display: grid; place-items: center; width: 32px; height: 36px; }
 .habit__more {
@@ -176,6 +177,7 @@
   border: 1px solid transparent;
 }
 .hs__field input:focus-visible { outline-offset: 0; border-color: var(--sage-ink); }
+.hs__note { font-size: var(--fs-1); color: var(--muted); }
 .hs__save { margin-top: var(--sp-5); }
 
 /* ---------- Finished ---------- */

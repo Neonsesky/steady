@@ -57,9 +57,10 @@
 .seg__item {
   flex: 1;
   min-height: 44px;
-  padding: 0 var(--sp-3);
+  padding: 0 var(--sp-2);
   border-radius: 10px;
   text-align: center;
+  white-space: nowrap;
   font-weight: var(--fw-medium);
   color: var(--ink-2);
 }

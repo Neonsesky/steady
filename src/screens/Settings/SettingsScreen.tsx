@@ -78,7 +78,7 @@ function Profile({ store }: { store: Store }) {
           </>
         }
       >
-        <p>Every day, streak and seal is worked out from this date, so they will all shift. Nothing you logged is deleted.</p>
+        <p>Every day, rhythm and seal is worked out from this date, so they will all shift. Nothing you logged is deleted.</p>
       </Sheet>
     </Section>
   );

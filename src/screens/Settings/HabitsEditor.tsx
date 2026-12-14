@@ -47,7 +47,8 @@ function HabitSheet({ habit, isNew, onClose, onSave, onArchive }: { habit: Habit
       }
     >
       <Field label="Name" id="h-name">
-        <input id="h-name" class="input" data-autofocus maxLength={40} value={h.name} onInput={(e) => setH({ ...h, name: (e.target as HTMLInputElement).value })} />
+        <input id="h-name" class="input" data-autofocus maxLength={40} value={h.name} aria-describedby="h-name-n" onInput={(e) => setH({ ...h, name: (e.target as HTMLInputElement).value })} />
+        <span class="h-count num" id="h-name-n">{h.name.length}/40</span>
       </Field>
 
       {isNew ? (

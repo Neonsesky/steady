@@ -1,5 +1,6 @@
 /* Celebration sheets: quiet, one gesture each. */
 .sheet--moment { max-width: 480px; }
+.sheet--moment .sheet__grab { padding-top: var(--sp-4); }
 .moment { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--sp-3); padding: var(--sp-4) var(--sp-2) var(--sp-2); }
 .moment__art { display: grid; place-items: center; min-height: 176px; margin-bottom: var(--sp-2); }
 .moment__kicker { color: var(--gold-ink); font-weight: var(--fw-medium); font-size: var(--fs-1); }
@@ -13,3 +14,9 @@
 .moment__qs { display: flex; flex-direction: column; gap: var(--sp-4); margin-top: var(--sp-3); }
 .moment--form .moment__kicker, .moment--form .moment__title { text-align: left; }
 .moment__art--plant .plant { max-width: 100%; }
+
+.moment__seals { list-style: none; padding: 0; margin: var(--sp-2) 0 var(--sp-3); width: 100%; display: flex; flex-direction: column; gap: var(--sp-3); text-align: left; }
+.moment__seals li { display: flex; gap: var(--sp-3); align-items: center; }
+.moment__seals svg { flex: none; }
+.moment__seal-text { display: flex; flex-direction: column; gap: 2px; color: var(--ink-2); font-size: var(--fs-1); min-width: 0; }
+.moment__seal-text strong { color: var(--ink); font-size: var(--fs-2); font-weight: var(--fw-medium); }

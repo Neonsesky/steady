@@ -32,10 +32,14 @@ export function MoveScreen({ store }: { store: Store }) {
     () => planFor({ date: today, trainingDays: settings.trainingDays, workouts, gentle }),
     [today, settings.trainingDays, workouts, gentle],
   );
-  const recoveryNow = plan.kind === 'recovery' || plan.suggestRecovery;
+  // With no training days set, or on day 1 before any workout, "recovery day" is the wrong message: offer a first session.
+  const firstSession = !gentle && !workouts.some((w) => !w.deleted) && (plan.reason === 'no-schedule' || dayNumber <= 1);
+  const recoveryNow = !firstSession && (plan.kind === 'recovery' || plan.suggestRecovery);
   const suggested = useMemo(
-    () => suggestRoutine(plan.suggestRecovery ? 'stretch' : plan.type, recoveryNow ? 'recovery' : 'training', dayNumber),
-    [plan, recoveryNow, dayNumber],
+    () => firstSession
+      ? routines.find((r) => r.level === 'beginner' && r.type === 'strength') ?? routines.find((r) => r.level === 'beginner') ?? null
+      : suggestRoutine(plan.suggestRecovery ? 'stretch' : plan.type, recoveryNow ? 'recovery' : 'training', dayNumber),
+    [plan, recoveryNow, dayNumber, firstSession],
   );
 
   const [filter, setFilter] = useState<Workout['type'] | 'all'>('all');
@@ -110,7 +114,7 @@ export function MoveScreen({ store }: { store: Store }) {
           earlyOption: playing.mode === 'full' ? { afterSec: 60, label: 'Log the 1 minute minimum' } : undefined,
         };
 
-  const planReasonHelp =
+  const planReasonHelp = firstSession ? m.planFirstHelp :
     plan.reason === 'rest-suggested' ? m.planEasier : plan.kind === 'training' ? m.planTrainingHelp : m.planRecoveryHelp;
   const todayDone = todaysWorkouts[0];
 
@@ -124,8 +128,8 @@ export function MoveScreen({ store }: { store: Store }) {
             <div class="plan-top">
               <span class={`plan-badge${recoveryNow ? ' is-rec' : ''}`}><Icon name={typeIcon(plan.type)} size={22} /></span>
               <div class="plan-titles">
-                <p class="meta" id="plan-h">{recoveryNow ? m.planRecovery : m.planTraining}</p>
-                <h2 class="plan-title">{plan.suggestRecovery ? 'Easy stretch' : plan.title}</h2>
+                <p class="meta" id="plan-h">{firstSession ? m.planFirstKicker : recoveryNow ? m.planRecovery : m.planTraining}</p>
+                <h2 class="plan-title">{firstSession ? m.planFirst : plan.suggestRecovery ? 'Easy stretch' : plan.title}</h2>
               </div>
             </div>
             <p class="plan-help">{planReasonHelp}</p>

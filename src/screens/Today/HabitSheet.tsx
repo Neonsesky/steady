@@ -8,7 +8,7 @@ import { Chip } from 'src/ui/Chip';
 import { Segmented } from 'src/ui/Segmented';
 import { Sheet } from 'src/ui/Sheet';
 import { Stepper } from 'src/ui/Stepper';
-import { todayCopy } from './copy';
+import { fill, todayCopy } from './copy';
 import { fmtValue } from './model';
 
 const t = microcopy.today.sheet;
@@ -19,6 +19,17 @@ export interface HabitSheetProps {
   level: Level;
   onClose: () => void;
   onSave: (habit: Habit, value: number, level: Level) => void;
+}
+
+/** Largest value one day can take. Water 10 L, steps 200,000, minutes 600, pages 2,000. */
+export function capFor(h: Habit): number {
+  if (h.kind === 'check') return 1;
+  if (h.kind === 'volume') return 10000;
+  if (h.id === 'sleep') return 14 * 60;
+  if (h.kind === 'duration') return 600;
+  if (h.unit === 'steps') return 200000;
+  if (h.unit === 'pages') return 2000;
+  return 1000;
 }
 
 const STEP_CHIPS = [2000, 5000, 8000, 10000];
@@ -35,12 +46,13 @@ function Body({ habit: h, value: v0, level: l0, onSave }: HabitSheetProps & { ha
     else setValue(lv === 'full' ? h.fullTarget : h.minTarget);
   };
   const set = (v: number) => {
-    const next = Math.max(0, v);
+    const next = Math.min(cap, Math.max(0, v));
     setValue(next);
     setLevel(h.kind === 'check' ? (next > 0 ? 'full' : 'none') : levelFor(h, next));
   };
 
-  const hint = level === 'full' ? h.fullLabel : level === 'min' ? h.minLabel : '';
+  const cap = capFor(h);
+  const hint = level === 'full' ? `${t.full}: ${h.fullLabel}` : `${t.min}: ${h.minLabel}`;
 
   let controls = null;
   if (h.kind === 'volume') {
@@ -50,7 +62,7 @@ function Body({ habit: h, value: v0, level: l0, onSave }: HabitSheetProps & { ha
           <Chip action onClick={() => set(value + 250)}>+250 ml</Chip>
           <Chip action onClick={() => set(value + 500)}>+500 ml</Chip>
         </div>
-        <Stepper label={h.name} value={value} step={250} max={8000} onChange={set} format={fmtLitres} />
+        <Stepper label={h.name} value={value} step={250} max={cap} onChange={set} format={fmtLitres} />
       </>
     );
   } else if (h.id === 'sleep') {
@@ -61,7 +73,7 @@ function Body({ habit: h, value: v0, level: l0, onSave }: HabitSheetProps & { ha
             <Chip key={hr} selected={value === hr * 60} onClick={() => set(hr * 60)}>{fmtDuration(hr * 60)}</Chip>
           ))}
         </div>
-        <Stepper label={h.name} value={value} step={30} max={14 * 60} onChange={set} format={fmtDuration} />
+        <Stepper label={h.name} value={value} step={30} max={cap} onChange={set} format={fmtDuration} />
       </>
     );
   } else if (h.kind === 'duration') {
@@ -73,7 +85,7 @@ function Body({ habit: h, value: v0, level: l0, onSave }: HabitSheetProps & { ha
             <Chip key={m} selected={value === m} onClick={() => set(m)}>{fmtDuration(m)}</Chip>
           ))}
         </div>
-        <Stepper label={h.name} value={value} step={1} max={180} onChange={set} format={fmtDuration} />
+        <Stepper label={h.name} value={value} step={1} max={cap} onChange={set} format={fmtDuration} />
       </>
     );
   } else if (h.kind === 'count' && h.unit === 'steps') {
@@ -90,7 +102,7 @@ function Body({ habit: h, value: v0, level: l0, onSave }: HabitSheetProps & { ha
             type="number"
             inputMode="numeric"
             min={0}
-            max={100000}
+            max={cap}
             value={value || ''}
             onInput={(e) => set(Number((e.currentTarget as HTMLInputElement).value) || 0)}
           />
@@ -106,7 +118,7 @@ function Body({ habit: h, value: v0, level: l0, onSave }: HabitSheetProps & { ha
             <Chip key={n} selected={value === n} onClick={() => set(n)}>{fmtValue(h, n)}</Chip>
           ))}
         </div>
-        <Stepper label={h.name} value={value} step={1} max={1000} onChange={set} format={(n) => fmtValue(h, n)} />
+        <Stepper label={h.name} value={value} step={1} max={cap} onChange={set} format={(n) => fmtValue(h, n)} />
       </>
     );
   }
@@ -128,6 +140,7 @@ function Body({ habit: h, value: v0, level: l0, onSave }: HabitSheetProps & { ha
         <div class="hs__controls">
           <span class="hs__label">{t.valueLabel}</span>
           {controls}
+          {h.kind !== 'check' && value >= cap ? <p class="hs__note">{fill(todayCopy.capNote, { max: fmtValue(h, cap) })}</p> : null}
         </div>
       )}
       <div class="hs__save">

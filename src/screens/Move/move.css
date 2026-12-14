@@ -48,7 +48,10 @@
 .lib-filter .chip { flex: none; }
 .library .section-title { margin-bottom: var(--sp-1); }
 
+/* Fade, not a hard clip: a mask on the scroller's right edge (not a painted gradient). */
+.lib-filter { padding-right: var(--gutter); -webkit-mask-image: linear-gradient(to right, var(--ink) calc(100% - 26px), transparent); mask-image: linear-gradient(to right, var(--ink) calc(100% - 26px), transparent); }
 @media (min-width: 700px) {
+  .lib-filter { -webkit-mask-image: none; mask-image: none; }
   .lib-filter { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
 }
 @media (min-width: 900px) {

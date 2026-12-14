@@ -19,6 +19,7 @@ export const todayCopy = {
   exactPages: 'Exact pages',
   of: '{a} of {b}',
   dayLabel: 'Day {n}',
+  capNote: 'That is the most one day can hold: {max}.',
   recoveryNote: 'A recovery workout is on your list today.',
 };
 

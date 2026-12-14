@@ -56,3 +56,5 @@ button.hrow-main:hover { background: var(--surface-2); }
   .settings-grid { grid-template-columns: 1fr 1fr; align-items: start; gap: var(--sp-7); }
 }
 @media (min-width: 700px) { .install-grid { grid-template-columns: 1fr 1fr; } }
+
+.h-count { align-self: flex-end; margin-top: calc(var(--sp-1) * -1); font-size: var(--fs-0, 13px); color: var(--muted); }

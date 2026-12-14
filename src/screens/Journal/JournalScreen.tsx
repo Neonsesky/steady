@@ -95,11 +95,11 @@ function Composer({ store, date, promptId }: { store: Store; date: string; promp
 
       <div class="field-block">
         <span class="j-label" id="mood-l">{j.mood}</span>
-        <ChipGroup label={j.mood} value={mood} options={scaleOptions} onChange={(v) => void store.setMood(date, { mood: mood === v ? null : v })} />
+        <ChipGroup class="chips--scale" label={j.mood} value={mood} options={scaleOptions} onChange={(v) => void store.setMood(date, { mood: mood === v ? null : v })} />
       </div>
       <div class="field-block">
         <span class="j-label" id="energy-l">{j.energy}</span>
-        <ChipGroup label={j.energy} value={energy} options={scaleOptions} onChange={(v) => void store.setMood(date, { energy: energy === v ? null : v })} />
+        <ChipGroup class="chips--scale" label={j.energy} value={energy} options={scaleOptions} onChange={(v) => void store.setMood(date, { energy: energy === v ? null : v })} />
       </div>
     </div>
   );

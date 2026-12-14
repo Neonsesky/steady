@@ -134,8 +134,11 @@ export default function Onboarding() {
                 maxLength={40}
                 value={name}
                 onInput={(e) => setName((e.currentTarget as HTMLInputElement).value)}
+                placeholder={(step as typeof STEPS[0]).namePlaceholder}
+                aria-describedby="ob-name-help"
                 data-testid="ob-name"
               />
+              <span class="field__note" id="ob-name-help">{name.trim() ? `${name.length}/40` : (step as typeof STEPS[0]).nameHelp}</span>
             </label>
             <div class="field">
               <span class="field__label" id="start-l">{(step as typeof STEPS[0]).startLabel}</span>

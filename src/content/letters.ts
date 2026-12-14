@@ -24,9 +24,9 @@ export const letters: Letter[] = [
 
 I made you a small garden. Seventy-five leaves, all empty, all yours.
 
-I'm not asking for perfect days. I'm asking for days where you show up a little, even if it's ten minutes and a glass of water. That counts here. I built it that way on purpose.
+I'm not asking for perfect days. Showing up a little is enough, even if that's ten minutes and a glass of water. I built it that way on purpose.
 
-Today you already did the hard part, which was deciding. The rest is just Tuesday, then Wednesday, then Thursday.
+You already did the hard part today, which was deciding. After this it's Tuesday, then Wednesday, then Thursday.
 
 Go press your first leaf. I'll be around.
 
@@ -41,11 +41,11 @@ N`,
     title: 'Fifteen leaves',
     body: `Shady,
 
-Two weeks gone and the first row of the book is full. Go look at it. I'll wait.
+Two weeks gone and the first row of the book is full. Go and look at it. I'll wait.
 
-You know what I noticed? Nobody gets to day 15 by feeling motivated every morning. You get here by doing the boring version on the mornings you didn't want to. That's the real skill, and you have it now.
+Nobody gets to day 15 on motivation. You get here by doing the plain version on mornings you didn't feel like it, and you've been doing that.
 
-Chapter two is about rhythm. Less hero stuff, more "same time, same cup". It's less exciting and much better for you.
+Chapter two is rhythm: same time, same cup. It's less exciting than chapter one and it suits you better.
 
 Proud of you. Drink some water.
 
@@ -60,11 +60,11 @@ N`,
     title: 'One month',
     body: `Shady,
 
-Thirty days. Whatever else is true, you did a month of something on purpose.
+Thirty days. You spent a month on something on purpose.
 
-The slump usually shows up around now. The newness has worn off and the finish line isn't visible yet. If you feel it, that's the plan working, not you failing. Use the minimum version. Take a gentle day if you need one. Both count.
+Around now the newness wears off and the finish line is still a long way off. If it feels flat, use the minimum version or take a gentle day. Both count as pressed.
 
-Chapter three is about strength. Yours is already showing, in places you can't see on a scale.
+Chapter three is strength. Yours is already showing, mostly in places a scale can't reach.
 
 See you on day 38.
 
@@ -79,13 +79,13 @@ N`,
     title: 'Halfway',
     body: `Shady,
 
-Halfway. I'm a little bit in awe, honestly.
+Halfway. I'm a little in awe, honestly.
 
-Go back to your why on day 1 and read it out loud. Not the app version, your voice. Does it still fit? If it doesn't, change it. A reason that grows is better than one you keep defending.
+Go back to the why you wrote on day 1 and read it out loud, in your own voice. Does it still fit? If it doesn't, change it. A reason that grows with you is worth more than one you keep defending.
 
-Thirty-seven days behind you, thirty-seven ahead. You've already done the harder half, because the first half is where you had to believe it.
+Thirty-seven days behind you and thirty-seven ahead. The first half was the one where you had to believe it was possible.
 
-Take a slow walk today. No steps target. Just look around.
+Take a slow walk today with no steps target and look around.
 
 N`,
     draft: true,
@@ -98,11 +98,11 @@ N`,
     title: 'Three rows pressed',
     body: `Shady,
 
-Three rows. Forty-five leaves. Roots, rhythm and strength, all in the book.
+Three rows, forty-five leaves. Roots, rhythm and strength are all in the book.
 
-Something easy to miss: you have been doing this long enough that it has stopped being "the challenge" and started being "my morning". I think that was the point all along.
+Somewhere along the way this stopped being "the challenge" and became "my morning". I think that was the point from the start.
 
-Next up is Bloom. It's the chapter about liking yourself a bit more, which sounds soft and is actually the hardest one. I think you're ready.
+Next is Bloom, the chapter about liking yourself a bit more. It sounds soft, and it's the hardest one. I think you're ready for it.
 
 N`,
     draft: true,
@@ -117,9 +117,9 @@ N`,
 
 Sixty. That's a lot of leaves.
 
-Fifteen days left, and this is the part where people either coast or quietly stop. Do neither. Do the easy, familiar version of everything, and let the last chapter be a victory lap that happens to include a workout.
+Fifteen days left. Keep it familiar: the easy version of everything is plenty. Let the last chapter be a victory lap that happens to include a workout.
 
-You've changed more than the app counts. Look at your day-1 answers and your day-60 answers side by side when you get a minute. I think you'll laugh, and then you might tear up a little.
+You've changed more than the app can count. When you get a minute, read your day-1 answers next to your day-60 ones. I think you'll laugh, and then you might tear up a little.
 
 Almost there.
 
@@ -136,11 +136,11 @@ N`,
 
 You did it. Seventy-five days, five rows, one full book.
 
-The book says it better than a speech would. Flip back through it. Every leaf is a day you chose yourself on purpose, including the soft ones and the ones you saved with a minimum.
+Flip back through it. Each leaf is a day you chose yourself, the soft ones and the ones you saved with a minimum included. The book says it better than a speech would.
 
-Thank you for letting me build this for you. Seeing you use it has been the best part.
+Thank you for letting me build this for you. Watching you use it has been the best part.
 
-This isn't the end. The book stays, and so do I. Take a day off from tracking if you want one. You have earned it.
+The book stays, and so do I. Take a day off from tracking if you want one. You've earned it.
 
 N`,
     draft: true,
@@ -153,11 +153,11 @@ N`,
     title: 'Good to see you',
     body: `Shady,
 
-Yesterday's leaf is still there. Nothing got erased and nothing got reset.
+Yesterday's leaf is still there. Your days, seals and XP are all still here, and the rhythm only dipped a little. It never goes back to zero.
 
-I put a rule in this app on purpose: a missed day is just a day. Your 75 keeps counting, your seals stay, your XP stays. The only thing that matters is the next one, and you're already here for it.
+I wrote that rule into the app on purpose. A missed day is one day. Your 75 keeps counting, and the next leaf is the one that matters.
 
-Do the small version today. Water, a walk, one line in the journal. Then call it a win, because it is.
+Do the small version today: a glass of water, a walk, one line in the journal. That's a good day.
 
 Glad you're back.
 
@@ -169,14 +169,14 @@ N`,
     unlock_day: 0,
     kind: 'comeback',
     comebackNumber: 2,
-    title: 'Again, and that is fine',
+    title: 'Back again',
     body: `Shady,
 
-Second time back. I want you to know I think this one counts for more than the first.
+Second time back. I think this one counts for more than the first.
 
-Anyone can start fresh when they feel great. Coming back on a flat morning, with the whole day looking a little heavy, is harder, and it takes a lot of stubborn, quiet effort.
+Anyone can start fresh on a morning when they feel great. Coming back on a flat morning, with the day looking a bit heavy, takes stubborn, quiet effort.
 
-Take today lighter than usual. Pick the easiest version of each habit and tick them off. Tomorrow can be bigger.
+Keep today light. Pick the easiest version of each habit and tick it off. Tomorrow can be bigger.
 
 N`,
     draft: true,
@@ -186,16 +186,14 @@ N`,
     unlock_day: 0,
     kind: 'comeback',
     comebackNumber: 3,
-    title: 'Third time',
+    title: 'Third time back',
     body: `Shady,
 
-Three comebacks. Some people would call those three stumbles.
+Third time back. You left, you returned, and you're still on the same 75 days.
 
-I count them as three times you chose to keep going when stopping was easier. Habits don't form from perfect streaks. They form from people who return, again and again, a little less surprised each time.
+Habits grow out of people who return, a little less surprised each time. I'd rather have a book with three returns in it than one with a perfect run and nobody home.
 
-That makes you very good at this.
-
-Press today's leaf, and don't apologise to anyone. Not me, not the app.
+Press today's leaf. Nobody needs an apology, me included.
 
 N`,
     draft: true,
@@ -208,13 +206,13 @@ N`,
     title: 'After seventy-five',
     body: `Shady,
 
-You're on the other side of it. I hope today feels a bit strange, in a good way, like the morning after a long trip.
+You're on the other side of it. Today may feel a bit strange, the way the morning after a long trip does.
 
-Here's my suggestion. Keep the habits that feel like yours and loosen the ones that don't. Your book and all your seals stay right here, and you can begin another 75 whenever you like, with the same gentle rules.
+My suggestion: keep the habits that feel like yours and loosen the ones that don't. Your book and all your seals stay here, and you can begin another 75 whenever you like, with the same gentle rules.
 
-No rush. Rest first. Water, a walk, a good meal.
+Rest first. Water, a walk, a good meal.
 
-And thank you again for letting me be part of it.
+Thank you again for letting me be part of it.
 
 N`,
     draft: true,

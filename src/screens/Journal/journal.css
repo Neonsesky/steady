@@ -6,7 +6,7 @@
   animation: j-in var(--dur-enter) var(--ease) both;
 }
 @media (min-width: 700px) { .prompt-text { max-width: 30ch; } }
-.prompt .btn--ghost { margin-left: -12px; }
+.prompt .btn--ghost { margin-left: 0; padding-left: 0; }
 @keyframes j-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 .composer { display: flex; flex-direction: column; gap: var(--sp-5); }
@@ -57,3 +57,11 @@
 .detail-h { font-size: var(--fs-2); font-family: var(--font-sans); font-weight: var(--fw-medium); margin-bottom: var(--sp-2); }
 .detail-grat { list-style: decimal; padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--sp-1); overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { .prompt-text { animation: none; } }
+
+/* Mood and energy: five equal columns on one row at every width. */
+.chips--scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); }
+.chips--scale .chip { padding-inline: 0; justify-content: center; text-align: center; min-width: 0; }
+@media (max-width: 359.98px) {
+  .prompt-text { font-size: var(--fs-3); }
+  .journal .screen__head h1 { font-size: var(--fs-4); }
+}

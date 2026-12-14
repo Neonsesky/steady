@@ -30,7 +30,7 @@ export const focuses: Focus[] = [
   { id: 'nourish-slow-down', habit: 'nourish', title: 'Eat one meal without a screen', why: 'You notice when you are full, and the food tastes better.' },
 
   { id: 'guasha-same-hour', habit: 'guasha', title: 'Gua sha at the same hour', why: 'Tie it to brushing your teeth and you will not forget it.' },
-  { id: 'guasha-full-routine', habit: 'guasha', title: 'The full five minutes, five nights', why: 'Five slow evenings is a ritual, not just a task.' },
+  { id: 'guasha-full-routine', habit: 'guasha', title: 'The full five minutes, five nights', why: 'Five slow evenings in a week makes it a ritual.' },
   { id: 'guasha-with-music', habit: 'guasha', title: 'Gua sha with one favourite song', why: 'A song gives the routine a start and an end.' },
 
   { id: 'read-ten-pages', habit: 'read', title: 'Ten pages before bed', why: 'A page-count is easier to hit than a time limit.' },

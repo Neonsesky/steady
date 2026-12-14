@@ -45,8 +45,9 @@ export function Hero({ dayIndex, chapterName, leaves, done, total, xp, progress,
 
       <p class="hero__message" aria-live="polite">{message || '\u00a0'}</p>
 
-      <ul class="status" aria-label="Streak and level">
-        <li>{fill(t.streakLine, { n: progress.streak })}</li>
+      <ul class="status" aria-label="Days pressed, rhythm and spare leaves">
+        <li>{progress.pressed === 1 ? t.pressedLineOne : fill(t.pressedLine, { n: progress.pressed })}</li>
+        <li>{fill(t.rhythmLine, { n: progress.streak })}</li>
         <li>{spare}</li>
         <li>{progress.levelName}</li>
       </ul>

@@ -4,7 +4,7 @@ import { baseline, completedChapters, markShown, pendingMoments } from 'src/app/
 
 const prog = (over: Partial<Progress> & { comebacks?: number }): Progress => ({
   dayIndex: 10, chapter: 1, days: Array.from({ length: over.comebacks ?? 0 }, (_, i) => ({ date: `2026-01-0${i + 1}`, dayIndex: i + 1, state: 'steady', xp: 0, done: 0, min: 0, total: 8, pct: 0, graceUsed: false, comeback: true })),
-  xp: 0, level: 0, levelName: 'Seed', xpIntoLevel: 0, xpForNext: 150, streak: 0, bestStreak: 0, grace: 0, seals: [], finished: false, ...over,
+  xp: 0, level: 0, levelName: 'Seed', xpIntoLevel: 0, xpForNext: 150, streak: 0, pressed: 0, bestStreak: 0, grace: 0, seals: [], finished: false, ...over,
 } as Progress);
 
 describe('moments', () => {

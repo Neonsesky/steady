@@ -6,21 +6,21 @@ const base = { archived: false, updated_at: T, deleted: false } as const;
 /** The 8 habits of PLAN §2. Water is ml, sleep is minutes, steps and pages are counts. */
 export const DEFAULT_HABITS: Habit[] = [
   { ...base, id: 'sleep', name: 'Sleep', icon: 'moon', kind: 'duration', unit: 'min', fullTarget: 420, minTarget: 360,
-    fullLabel: '7 to 8 hours', minLabel: '6 hours, or in bed by 23:00', order: 0, gentleKeep: true },
+    fullLabel: '7 to 8 hours', minLabel: '6 hours', order: 0, gentleKeep: true },
   { ...base, id: 'water', name: 'Water', icon: 'glass', kind: 'volume', unit: 'ml', fullTarget: 2500, minTarget: 1500,
     fullLabel: '2.5 L', minLabel: '1.5 L', order: 1, gentleKeep: true },
   { ...base, id: 'steps', name: 'Steps', icon: 'footprints', kind: 'count', unit: 'steps', fullTarget: 10000, minTarget: 5000,
     fullLabel: '10,000 steps', minLabel: '5,000 steps', order: 2, gentleKeep: false },
   { ...base, id: 'move', name: 'Move', icon: 'dumbbell', kind: 'check', unit: '', fullTarget: 1, minTarget: 1,
-    fullLabel: 'The planned workout', minLabel: 'A 10-minute walk or stretch', order: 3, gentleKeep: false },
+    fullLabel: 'Planned workout', minLabel: '10-minute walk', order: 3, gentleKeep: false },
   { ...base, id: 'nourish', name: 'Nourish', icon: 'bowl', kind: 'check', unit: '', fullTarget: 1, minTarget: 1,
     fullLabel: 'Nutrition goal met', minLabel: 'One good meal', order: 4, gentleKeep: false },
   { ...base, id: 'guasha', name: 'Gua Sha', icon: 'guasha', kind: 'duration', unit: 'min', fullTarget: 5, minTarget: 1,
-    fullLabel: 'The 5-minute routine', minLabel: 'One minute', order: 5, gentleKeep: false },
+    fullLabel: '5-minute routine', minLabel: 'One minute', order: 5, gentleKeep: false },
   { ...base, id: 'read', name: 'Read', icon: 'book', kind: 'count', unit: 'pages', fullTarget: 10, minTarget: 1,
     fullLabel: '10 pages', minLabel: 'One page', order: 6, gentleKeep: true },
   { ...base, id: 'journal', name: 'Journal', icon: 'pen', kind: 'check', unit: '', fullTarget: 1, minTarget: 1,
-    fullLabel: 'The prompt and three gratitudes', minLabel: 'One line', order: 7, gentleKeep: true },
+    fullLabel: 'Daily prompt', minLabel: 'One line', order: 7, gentleKeep: true },
 ];
 
 export const DEFAULT_SETTINGS: Settings = {

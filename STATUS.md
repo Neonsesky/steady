@@ -96,3 +96,13 @@ Built: Move/Journey `local/` primitive copies deleted; every screen now uses `sr
 Decisions: `--muted` light darkened to #686A5E (brief value failed AA contrast). `isScriptUrl` also accepts http://127.0.0.1 so the mock server can be used (CSP already allowed it). Staging flags for shots, demo only: `?demo=1&moment=seal|level|chapter|comeback`, `&install=1`. Removed W2b/W2c harnesses and their specs/configs (their cases are covered by w3-flow axe/flow tests).
 Real output: tsc clean; vitest 15 files / 199 tests pass; playwright 18 passed (onboarding, log to steady, reload persist, offline, mock sync round trip on :4331, axe 0 serious/critical on 6 routes, moment sheet); initial JS 108.8 KB raw / 42.2 KB gz; banned-pattern greps clean.
 Gaps: Lighthouse not run; update-available toast relies on the existing registerSW wiring in App.tsx (not exercised e2e); stroke-draw of LevelPlant uses the art's `draw` prop, only verified visually under reduced motion; screenshots in shots/w3 (96) reviewed at 390 and 1280 for key screens only; tab fade is the existing `page-in`.
+
+## W4 fix wave (src, tests, SPEC §4)
+Built:
+- Mechanics: neutral partial days, run halves on an uncovered miss, comeback +15, days pressed headline with rhythm secondary. SPEC §4 and unit tests updated first with the worked example verbatim.
+- Seals: rolling 7-of-10 windows, rhythm streak seals, 9-of-15 chapter seals; hints and stories match predicates.
+- Copy: letters, levels, chapters, prompts, microcopy, focuses rewritten per brief and humanizer pass. U+2011 in day-1.
+- UI: segmented nowrap and "Minimum:" helper, 2-line subtitles, opaque full-height settings sheet, Move chip fade, journal chips as 5 columns, level moment balance and inset, onboarding Continue state and helper, chart right padding, sage week-review banner, one combined seal sheet, welcome-back once per day, value caps with note, n/40 counters, first-session Move card.
+Tests (real): tsc clean; vitest 15 files / 207 passed; playwright 18 passed; build ok; persona run on 127.0.0.1:4350 has 0 console errors.
+Decisions: demo mode shows only staged moments (sessionStorage once per session); persona "journal save" BUG is the script looking for a button, journal autosaves with Undo; "longname truncation" is the intended 40 cap, now with a counter.
+Gaps: sloplint still reports FAILs I did not own or fix (missing Hallmark stamp on CSS files, no :focus-visible per-file in TSX, width transition on .level__bar). Not changed to avoid wide churn. Shots in shots/w4/ (320 dark, 390 light); reviewed most by vision, not every one.

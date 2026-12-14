@@ -34,7 +34,7 @@ export interface LineChartProps {
   height?: number;
 }
 
-const PAD = { top: 12, right: 12, bottom: 28, left: 40 };
+const PAD = { top: 12, right: 22, bottom: 28, left: 40 };
 
 export function LineChart(p: LineChartProps) {
   const [ref, width] = useWidth<HTMLDivElement>();

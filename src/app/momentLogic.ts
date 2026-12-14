@@ -8,7 +8,8 @@ export type Moment =
   | { kind: 'comeback'; number: number }
   | { kind: 'chapter'; n: number }
   | { kind: 'level'; level: number }
-  | { kind: 'seal'; id: string };
+  /** Every seal earned since last time, in one sheet. */
+  | { kind: 'seal'; ids: string[] };
 
 const KEY = 'steady-moments';
 
@@ -46,7 +47,8 @@ export function pendingMoments(p: Progress, seen: Seen): Moment[] {
   if (comebacks > seen.comebacks) out.push({ kind: 'comeback', number: Math.min(3, comebacks) });
   for (const n of completedChapters(p.dayIndex)) if (!seen.chapters.includes(n)) out.push({ kind: 'chapter', n });
   if (p.level > seen.level) out.push({ kind: 'level', level: p.level });
-  for (const s of p.seals) if (s.earned && !seen.seals.includes(s.id)) out.push({ kind: 'seal', id: s.id });
+  const fresh = p.seals.filter((s) => s.earned && !seen.seals.includes(s.id)).map((s) => s.id);
+  if (fresh.length) out.push({ kind: 'seal', ids: fresh });
   return out;
 }
 
@@ -55,6 +57,6 @@ export function markShown(seen: Seen, m: Moment, p: Progress): Seen {
     case 'comeback': return { ...seen, comebacks: p.days.filter((d) => d.comeback).length };
     case 'chapter': return { ...seen, chapters: [...seen.chapters, m.n] };
     case 'level': return { ...seen, level: Math.max(seen.level, m.level) };
-    case 'seal': return { ...seen, seals: [...seen.seals, m.id] };
+    case 'seal': return { ...seen, seals: [...new Set([...seen.seals, ...m.ids])] };
   }
 }

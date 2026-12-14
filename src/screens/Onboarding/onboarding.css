@@ -38,6 +38,7 @@
 .field__input--area { padding: var(--sp-3) var(--sp-4); line-height: 1.5; resize: none; }
 .field__input:focus-visible { outline-offset: 0; border-color: var(--sage-ink); }
 .field__input::placeholder { color: var(--muted); }
+.ob__foot .btn:disabled { opacity: 1; background: var(--sage-soft); color: var(--ink-2); cursor: not-allowed; }
 .field__note { font-size: var(--fs-1); color: var(--ink-2); min-height: 1.4em; }
 .field__note--bad { color: var(--rose-ink); }
 .field__note--ok { color: var(--sage-ink); }

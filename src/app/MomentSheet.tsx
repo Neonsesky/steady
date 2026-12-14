@@ -37,6 +37,30 @@ function LevelBody({ level, onClose }: { level: number; onClose: () => void }) {
   );
 }
 
+function SealsBody({ ids, onClose }: { ids: string[]; onClose: () => void }) {
+  if (ids.length === 1) return <SealBody id={ids[0]} onClose={onClose} />;
+  return (
+    <div class="moment">
+      <p class="moment__kicker">{fill(t.sealMoment.kickerMany, { n: ids.length })}</p>
+      <ul class="moment__seals">
+        {ids.map((id) => {
+          const copy = seals.find((s) => s.id === id);
+          return (
+            <li key={id}>
+              <Seal id={id} size={72} title={copy?.name ?? id} />
+              <span class="moment__seal-text">
+                <strong>{copy?.name ?? id}</strong>
+                <span>{copy?.story}</span>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <Button size="lg" block onClick={onClose} data-autofocus>{t.sealMoment.cta}</Button>
+    </div>
+  );
+}
+
 function SealBody({ id, onClose }: { id: string; onClose: () => void }) {
   const copy = seals.find((s) => s.id === id);
   const earned = store.progress.value.seals.find((s) => s.id === id)?.earnedOn;
@@ -112,14 +136,14 @@ export default function MomentSheet({ moment, onClose }: { moment: Moment; progr
   const [open, setOpen] = useState(true);
   useEffect(() => { haptic.steady(); }, []);
   const close = () => { setOpen(false); setTimeout(onClose, 240); };
-  const label = moment.kind === 'seal' ? t.toast.sealEarned.replace('{name}', seals.find((s) => s.id === moment.id)?.name ?? '')
+  const label = moment.kind === 'seal' ? (moment.ids.length > 1 ? fill(t.sealMoment.kickerMany, { n: moment.ids.length }) : t.toast.sealEarned.replace('{name}', seals.find((s) => s.id === moment.ids[0])?.name ?? ''))
     : moment.kind === 'level' ? levels[Math.min(moment.level, levels.length - 1)].sheet.title
     : moment.kind === 'chapter' ? fill(t.chapterReview.title, { n: moment.n })
     : t.toast.comeback;
   return (
     <Sheet open={open} onClose={close} label={label} class={`sheet--moment sheet--${moment.kind}`}>
       {moment.kind === 'level' && <LevelBody level={moment.level} onClose={close} />}
-      {moment.kind === 'seal' && <SealBody id={moment.id} onClose={close} />}
+      {moment.kind === 'seal' && <SealsBody ids={moment.ids} onClose={close} />}
       {moment.kind === 'chapter' && <ChapterBody n={moment.n} onClose={close} />}
       {moment.kind === 'comeback' && <ComebackBody number={moment.number} onClose={close} />}
     </Sheet>

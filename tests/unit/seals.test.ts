@@ -34,7 +34,7 @@ describe('seals', () => {
     expect(seal(p, 'first-steady')).toMatchObject({ earned: true, earnedOn: D(3), progress: 1 });
     expect(seal(run({ 1: 'partial' }, 3), 'first-steady').earned).toBe(false);
   });
-  it('seven-row / fortnight / thirty-strong follow the streak, with partial progress', () => {
+  it('seven-row / fortnight / thirty-strong read the rhythm, with partial progress', () => {
     const six = run(range(1, 6, 'steady'), 7);
     expect(seal(six, 'seven-row')).toMatchObject({ earned: false });
     expect(seal(six, 'seven-row').progress).toBeCloseTo(6 / 7);
@@ -43,23 +43,27 @@ describe('seals', () => {
     expect(seal(p, 'fortnight')).toMatchObject({ earned: true, earnedOn: D(14) });
     expect(seal(p, 'thirty-strong')).toMatchObject({ earned: true, earnedOn: D(30) });
   });
-  it('a seal once earned stays earned after the streak breaks', () => {
-    const p = run({ ...range(1, 7, 'steady'), 8: 'miss', 9: 'miss' }, 12);
-    expect(p.streak).toBe(0);
+  it('a seal once earned stays earned after the rhythm dips', () => {
+    const p = run({ ...range(1, 7, 'steady'), 8: 'miss', 9: 'miss', 10: 'miss', 11: 'miss' }, 12);
+    expect(p.streak).toBeLessThan(7);
     expect(seal(p, 'seven-row').earned).toBe(true);
   });
-  it('hydrated-week needs 7 consecutive full-water days', () => {
+  it('hydrated-week: full water on 7 of any 10 consecutive days', () => {
     expect(seal(run(range(1, 7, 'steady'), 8), 'hydrated-week')).toMatchObject({ earned: true, earnedOn: D(7) });
-    const broken = run({ ...range(1, 3, 'steady'), 4: 'miss', ...range(5, 9, 'steady') }, 10);
-    expect(seal(broken, 'hydrated-week').earned).toBe(false);
-    expect(seal(broken, 'hydrated-week').progress).toBeCloseTo(5 / 7);
+    const gaps = run({ ...range(1, 3, 'steady'), 4: 'miss', ...range(5, 8, 'steady') }, 10);
+    expect(seal(gaps, 'hydrated-week')).toMatchObject({ earned: true, earnedOn: D(8) });
+    const thin = run({ ...range(1, 3, 'steady'), 4: 'miss', 5: 'miss', 6: 'miss', ...range(7, 9, 'steady') }, 10);
+    expect(seal(thin, 'hydrated-week').earned).toBe(false);
+    expect(seal(thin, 'hydrated-week').progress).toBeCloseTo(6 / 7);
   });
-  it('early-riser needs sleep full ×7 in a row', () => {
+  it('early-riser: full sleep on 7 of any 10 consecutive nights', () => {
     expect(seal(run(range(1, 7, 'steady'), 8), 'early-riser').earned).toBe(true);
     const logs: HabitLog[] = [];
     for (let i = 1; i <= 7; i++) logs.push(log(D(i), 'sleep', i === 4 ? 'min' : 'full'));
-    const p = run({}, 9, { logs });
-    expect(seal(p, 'early-riser').earned).toBe(false);
+    const six = run({}, 9, { logs });
+    expect(seal(six, 'early-riser').earned).toBe(false);
+    logs.push(log(D(8), 'sleep', 'full'));
+    expect(seal(run({}, 9, { logs }), 'early-riser')).toMatchObject({ earned: true, earnedOn: D(8) });
   });
   it('steps-100k and steps-500k are cumulative', () => {
     const mk = (n: number) => Array.from({ length: n }, (_, i) => log(D(i + 1), 'steps', 'full', 10000));
@@ -105,11 +109,13 @@ describe('seals', () => {
     expect(seal(run({ 1: 'steady', 2: 'full' }, 4), 'perfect-day')).toMatchObject({ earned: true, earnedOn: D(2) });
     expect(seal(run({ 1: 'steady' }, 4), 'perfect-day').earned).toBe(false);
   });
-  it('perfect-week: seven full days in a row', () => {
+  it('perfect-week: seven full days within any 10 consecutive days', () => {
     expect(seal(run(range(3, 9, 'full'), 10), 'perfect-week')).toMatchObject({ earned: true, earnedOn: D(9) });
-    const nearly = run({ ...range(1, 3, 'full'), 4: 'steady', ...range(5, 8, 'full') }, 10);
+    const loose = run({ ...range(1, 3, 'full'), 4: 'steady', ...range(5, 8, 'full') }, 10);
+    expect(seal(loose, 'perfect-week')).toMatchObject({ earned: true, earnedOn: D(8) });
+    const nearly = run({ ...range(1, 3, 'full'), 4: 'steady', 5: 'steady', ...range(6, 8, 'full') }, 10);
     expect(seal(nearly, 'perfect-week').earned).toBe(false);
-    expect(seal(nearly, 'perfect-week').progress).toBeCloseTo(4 / 7);
+    expect(seal(nearly, 'perfect-week').progress).toBeCloseTo(6 / 7);
   });
   it('chapter-1: earned once its last day has passed with ≥ 9 of 15 days showing up', () => {
     const plan = { ...range(1, 9, 'steady'), ...range(10, 15, 'miss') };

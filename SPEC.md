@@ -66,7 +66,7 @@ export type DayState = 'full' | 'steady' | 'gentle' | 'partial' | 'missed' | 'fu
 export interface DayScore { date: ISODate; dayIndex: number /* 1..75 */; state: DayState; xp: number;
   done: number; min: number; total: number; pct: number; graceUsed: boolean; comeback: boolean; }
 export interface Progress { dayIndex: number; chapter: 1|2|3|4|5; days: DayScore[]; xp: number; level: number /* 0..9 */;
-  levelName: string; xpIntoLevel: number; xpForNext: number | null; streak: number; bestStreak: number;
+  levelName: string; xpIntoLevel: number; xpForNext: number | null; streak: number; pressed: number; bestStreak: number;
   grace: number; seals: SealState[]; finished: boolean; }
 export interface SealState { id: string; earned: boolean; earnedOn: ISODate | null; progress: number /* 0..1 */; }
 ```
@@ -81,24 +81,29 @@ Timestamps are ISO UTC. IDs use `crypto.randomUUID()`, except HabitLog, whose id
   - On gentle days, Move counts as recovery: any workout of type mobility/stretch/walk/yoga = full.
 - **XP.**
   - Per habit: full 10, min 5.
-  - steady/full/gentle day +20. Full day +15 more. Comeback +25. Weekly focus done +10.
+  - steady/full/gentle day +20. Full day +15 more. Comeback +15 (below a steady day). Weekly focus done +10.
   - Example A: 8 habits, 5 full + 2 min + 1 none → 50+10=60, 7/8 = 87.5% ≥ 60% → steady +20 → **80**.
   - Example B: all 8 full → 80+20+15 = **115**.
   - Example C: gentle, 4 gentleKeep habits, 2 full → 20+20 = **40**, state gentle.
 - **State.**
   - `future` if date > today. `today` while it's today and not yet steady.
   - `full` if all active habits are full. `steady` if pct (min counts) ≥ 0.6. `gentle` if gentle and ≥ 2 logged.
-  - `partial` if ≥ 1 logged on a past day. `missed` if 0 logged on a past day.
+  - `missed` only if a past day is not gentle and has 0 logged. Every other past non-qualifying day is `partial` (≥ 1 logged, < 60%, or a gentle day with 0–1 logged) and is **neutral**.
   - Today becomes full/steady/gentle as soon as it qualifies.
-- **Streak and grace** (iterate days 1..today; today only counts if it already qualifies, never breaks).
-  - streak++ on full/steady/gentle. At every 7th consecutive day (streak % 7 == 0), grace = min(3, grace+1).
-  - On a past partial/missed day: if grace > 0, then grace--, graceUsed = true, and the streak keeps its value (it doesn't increment). Else streak = 0.
-  - **Worked example (test it exactly):** days 1–7 steady → streak 7, grace 1. Day 8 missed → grace 0, streak 7, graceUsed. Days 9–10 steady → streak 9. Day 11 missed → streak 0, grace 0. Day 12 steady → streak 1, and day 12 is a comeback (+25).
-- **Comeback:** a steady/full/gentle day immediately after a partial/missed day (graced or not).
+- **Rhythm, grace, days pressed** ("reward showing up, never punish"; iterate days 1..today; today only counts if it already qualifies and never changes anything while open).
+  - **Days pressed** = count of full/steady/gentle days. It only goes up. This is the headline number in the UI; the run is secondary and labelled "rhythm" (`Progress.streak`).
+  - Qualifying day: run++. At every 7th run value (run % 7 == 0), grace = min(3, grace+1).
+  - Neutral day (partial, or gentle with 0–1 logged): nothing changes. The run holds, no grace is spent.
+  - Miss: if grace > 0, then grace--, graceUsed = true, the run holds. Else the run **halves** (floor) and never zeroes unless it was already 0 or 1. Two uncovered misses in a row: 8 → 4 → 2.
+  - **Worked example (test it exactly):** days 1–7 steady → run 7, grace 1. Day 8: 0 logged → grace 0, run 7, graceUsed. Days 9–10 steady → run 9. Day 11: 2 of 8 logged (partial) → run 9, grace 0, no change. Day 12: 0 logged → run 4 (halved). Day 13 steady → run 5, comeback +15. Day 14 gentle with 1 logged → run 5. Day 14 is not a comeback.
+- **Comeback:** the first full/steady/gentle day after an uncovered miss (grace 0 at the time). Not after a graced miss, not after a partial day. Neutral days in between do not cancel it.
 - **Levels:** thresholds `[0,150,400,800,1300,1900,2600,3400,4300,5300]`. Names from `src/content/levels.ts`: Seed, Root, Sprout, Leaf, Stem, Bud, Bloom, Grove, Evergreen, Steady.
 - **dayIndex** = diffDays(startDate, date)+1, clamped 1..75. Days after 75: the challenge is finished, the app shows "Finished" plus a "Begin another 75" flow that keeps the archive.
 - **Chapters:** 1–15, 16–30, 31–45, 46–60, 61–75.
-- **Seals:** 24 seals, each a predicate in `src/core/seals.ts` that returns `{earned, earnedOn, progress}`. Copy comes from `src/content/seals.ts` (ids must match).
+- **Seals:** 24 seals, each a predicate in `src/core/seals.ts` that returns `{earned, earnedOn, progress}`. Copy comes from `src/content/seals.ts` (ids must match, hints must describe the predicate exactly).
+  - first-steady: first steady or full day. seven-row / fortnight / thirty-strong read the rhythm (`streakAt`).
+  - hydrated-week / early-riser / perfect-week: 7 of any 10 consecutive calendar days (rolling window) with full water / full sleep / a full day.
+  - chapter-N: 9 of the 15 days in the chapter are full/steady/gentle.
 - **Analytics** (`src/core/analytics.ts`):
   - weekly/monthly completion %, with a delta vs the previous period
   - per-habit consistency (% of days ≥ min)

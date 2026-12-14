@@ -27,7 +27,7 @@ export type DayState = 'full' | 'steady' | 'gentle' | 'partial' | 'missed' | 'fu
 export interface DayScore { date: ISODate; dayIndex: number /* 1..75 */; state: DayState; xp: number;
   done: number; min: number; total: number; pct: number; graceUsed: boolean; comeback: boolean; }
 export interface Progress { dayIndex: number; chapter: 1|2|3|4|5; days: DayScore[]; xp: number; level: number /* 0..9 */;
-  levelName: string; xpIntoLevel: number; xpForNext: number | null; streak: number; bestStreak: number;
+  levelName: string; xpIntoLevel: number; xpForNext: number | null; streak: number /* the rhythm */; pressed: number /* days full/steady/gentle */; bestStreak: number;
   grace: number; seals: SealState[]; finished: boolean; }
 export interface SealState { id: string; earned: boolean; earnedOn: ISODate | null; progress: number /* 0..1 */; }
 

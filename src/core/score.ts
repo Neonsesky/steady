@@ -3,7 +3,7 @@ import { chapterOf, levelInfo } from './levels';
 import { evaluateSeals } from './seals';
 import type { Day, DayScore, DayState, Habit, HabitLog, ISODate, JournalEntry, Level, Progress, Workout } from './types';
 
-export const XP = { full: 10, min: 5, steadyDay: 20, perfectDay: 15, comeback: 25, focus: 10 } as const;
+export const XP = { full: 10, min: 5, steadyDay: 20, perfectDay: 15, comeback: 15, focus: 10 } as const;
 export const GRACE_CAP = 3;
 export const CHALLENGE_DAYS = 75;
 const RECOVERY_TYPES: Workout['type'][] = ['mobility', 'stretch', 'walk', 'yoga'];
@@ -47,6 +47,8 @@ export interface Timeline {
   bestStreak: number;
   grace: number;
   xp: number;
+  /** days that were full, steady or gentle (qualifying) */
+  pressed: number;
 }
 
 
@@ -71,7 +73,7 @@ export function computeTimeline(input: ScoreInput): Timeline {
   const streakAt: number[] = [];
   const xpAt: number[] = [];
   const comebackDates: ISODate[] = [];
-  let streak = 0, best = 0, grace = 0, xp = 0, prevBad = false;
+  let streak = 0, best = 0, grace = 0, xp = 0, prevMiss = false, pressed = 0;
 
   for (let i = 0; i < CHALLENGE_DAYS; i++) {
     const date = addDays(start, i);
@@ -97,19 +99,22 @@ export function computeTimeline(input: ScoreInput): Timeline {
       else if (done === total) q = 'full';
       else if (logged * 10 >= total * 6) q = 'steady';
     }
-    const state: DayState = future ? 'future' : q ?? (isToday ? 'today' : logged > 0 ? 'partial' : 'missed');
+    // Only a past, non-gentle day with nothing logged is a miss. Partial days and thin gentle days are neutral.
+    const isMiss = !future && !isToday && !q && !gentle && logged === 0;
+    const state: DayState = future ? 'future' : q ?? (isToday ? 'today' : isMiss ? 'missed' : 'partial');
 
     let graceUsed = false, comeback = false;
     if (!future) {
       if (q) {
         streak++;
         best = Math.max(best, streak);
-        comeback = prevBad;
-        prevBad = false;
+        pressed++;
+        comeback = prevMiss;
+        prevMiss = false;
         if (streak % 7 === 0) grace = Math.min(GRACE_CAP, grace + 1);
-      } else if (!isToday) {
-        if (grace > 0) { grace--; graceUsed = true; } else streak = 0;
-        prevBad = true;
+      } else if (isMiss) {
+        if (grace > 0) { grace--; graceUsed = true; prevMiss = false; }
+        else { streak = Math.floor(streak / 2); prevMiss = true; }
       }
     }
     if (comeback) comebackDates.push(date);
@@ -127,7 +132,7 @@ export function computeTimeline(input: ScoreInput): Timeline {
     xpAt.push(xp);
     scores.push({ date, dayIndex: i + 1, state, xp: dayXp, done, min, total, pct, graceUsed, comeback });
   }
-  return { scores, streakAt, xpAt, comebackDates, streak, bestStreak: best, grace, xp };
+  return { scores, streakAt, xpAt, comebackDates, streak, bestStreak: best, grace, xp, pressed };
 }
 
 /** Everything gamified, derived. Never stored. */
@@ -146,6 +151,7 @@ export function computeProgress(input: ScoreInput): Progress {
     xpIntoLevel: info.xpIntoLevel,
     xpForNext: info.xpForNext,
     streak: t.streak,
+    pressed: t.pressed,
     bestStreak: t.bestStreak,
     grace: t.grace,
     seals: evaluateSeals({ timeline: t, logs: input.logs, journal: input.journal, startDate: start, today: input.today }),
