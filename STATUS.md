@@ -46,3 +46,9 @@ Decisions:
 - Seal glyphs are keyed by the 24 ids in src/content/seals.ts; unknown ids fall back to a hash.
 Tests (real): `node brand/contrast.mjs` 24 pairs per theme, 0 failing; `npx tsc --noEmit` no errors in src/ui or brand; sloplint on brand-sheet.html 0 FAIL / 0 WARN (render tier skipped: no puppeteer-core); headless Chrome shots at 1280 and 390, light and dark, reviewed with vision, two fix iterations (ring scale, plant sizes, seal glyph contrast, mobile overflow).
 Gaps: no automated a11y/Lighthouse run on the sheet; mobile 390 dark second pass seen only once after the overflow fix; build sheet via `sh brand/build-sheet.sh` (esbuild, bundle files are untracked artifacts).
+
+## Council 1 review (Orchestrator)
+- [Orchestrator → w2a] SprigRing on Today: leaves currently crowd the ring interior. Place leaves on the OUTSIDE of the stem arc (alternating slight in/out but never covering the centre), ring ≥ 240px on phone, centre holds done/total + XP. You may edit src/ui/art/SprigRing.tsx (ownership transferred to w2a).
+- [Orchestrator → all] Light-mode --sage fill is 1.89:1 on cream: never rely on sage fill alone to convey state; pair with outline/sage-deep or text.
+- [Orchestrator → all] Seal hints for hydrated-week / early-riser / perfect-week mean "7 in a row" (core uses longest consecutive run).
+- [Orchestrator → all] Comeback letters: unlock_day 0, ordered by id letter-comeback-1..3; finished letter unlock_day 76.
