@@ -35,3 +35,14 @@ Settings sync as strings (arrays JSON); syncUrl/syncKey/lastSyncAt never leave t
 Demo: `createAppStore('?demo=1&day=N')`, in-memory, deterministic, day 38 lands on the real today.
 Gaps: Playwright e2e not run (no UI yet); sync tested against fetch mocks only (W1b mock-server not wired in); no Lighthouse run.
 Requests: none.
+
+## W1a Brand + art (done)
+Built: fonts (Young Serif 400, Hanken Grotesk 400/500/600, OFL files) in public/fonts; src/styles/tokens.css + base.css; src/ui/icons.tsx (45 glyphs, `<Icon name size title>` + aliases like water/sleep/steps); src/ui/art/ {Leaf, SprigRing, LevelPlant, Seal, index.ts, art.css}; app icons in public/icons (favicon.svg, 32, 180, 192, 512, maskable 512); brand/{BRAND.md, wordmark.svg, brand-sheet.html, contrast.mjs}.
+Use: import `Leaf, SprigRing, LevelPlant, Seal` from 'src/ui/art' (art.css is imported by the components). `.paper-bed` class gives herbarium cell texture. Theme via `data-theme` light|dark|auto on <html>.
+Decisions:
+- Pairing A (Young Serif + Hanken Grotesk): warm, and Hanken digits are tabular. `.num` turns on tnum for Young Serif.
+- Light `--sage` fill is 1.89:1 on page, so leaves never rely on fill: outline `--leaf-edge` is 3.69:1. Missed leaf is quiet outline, never red.
+- New tokens beyond brief: `--seal-ink`, `--deboss-hi/lo` (seal glyph + locked deboss).
+- Seal glyphs are keyed by the 24 ids in src/content/seals.ts; unknown ids fall back to a hash.
+Tests (real): `node brand/contrast.mjs` 24 pairs per theme, 0 failing; `npx tsc --noEmit` no errors in src/ui or brand; sloplint on brand-sheet.html 0 FAIL / 0 WARN (render tier skipped: no puppeteer-core); headless Chrome shots at 1280 and 390, light and dark, reviewed with vision, two fix iterations (ring scale, plant sizes, seal glyph contrast, mobile overflow).
+Gaps: no automated a11y/Lighthouse run on the sheet; mobile 390 dark second pass seen only once after the overflow fix; build sheet via `sh brand/build-sheet.sh` (esbuild, bundle files are untracked artifacts).

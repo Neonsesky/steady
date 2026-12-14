@@ -1,0 +1,201 @@
+/* 75 Steady design tokens. Source of truth: DESIGN-BRIEF.md. Golden-ratio scale (φ = 1.618). */
+
+:root {
+  /* ---- Colour: light (default) ---- */
+  color-scheme: light;
+  --bg: #F5F0E6;
+  --surface: #FFFFFF;
+  --surface-2: #EFE9DC;
+  --paper: #FBF8F1;
+  --ink: #2A2B25;
+  --ink-2: #5C5F55;
+  --muted: #7C7E72;
+  --line: rgba(42, 43, 37, 0.08);
+  --line-strong: rgba(42, 43, 37, 0.16);
+  --sage: #A8B5A0;
+  --sage-deep: #7F8F77;
+  --sage-ink: #4F5F49;
+  --sage-soft: #DDE3D7;
+  --on-sage: #FFFFFF;
+  --gold: #C4A36A;
+  --gold-hi: #E4CF9F;
+  --gold-lo: #A8854A;
+  --gold-ink: #80612A;
+  --rose: #B0756A;
+  --rose-ink: #8F5A4F;
+  --rose-soft: #F0DFDA;
+  --focus: #4F5F49;
+  --scrim: rgba(42, 43, 37, 0.38);
+  --shadow-1: 0 1px 2px rgba(42, 43, 37, 0.06), 0 1px 1px rgba(42, 43, 37, 0.04);
+  --shadow-2: 0 10px 26px rgba(42, 43, 37, 0.10), 0 2px 6px rgba(42, 43, 37, 0.06);
+  --leaf-vein: rgba(79, 95, 73, 0.42);
+  --leaf-edge: #6F8167;
+  --seal-ink: #80612A;
+  --deboss-hi: rgba(255, 255, 255, 0.95);
+  --deboss-lo: rgba(42, 43, 37, 0.26);
+  --theme-color: #F5F0E6;
+
+  /* ---- Type ---- */
+  --font-display: "Young Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* φ scale: 13, 16, 20.4, 26, 33, 42, 54, 68 */
+  --fs-1: 13px;
+  --fs-2: 16px;
+  --fs-3: 20.4px;
+  --fs-4: 26px;
+  --fs-5: 33px;
+  --fs-6: 42px;
+  --fs-7: 54px;
+  --fs-8: 68px;
+  --lh-body: 1.6;
+  --lh-tight: 1.15;
+  --lh-display: 1.05;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-strong: 600; /* rare */
+
+  /* ---- Space (φ): 4, 6, 10, 16, 26, 42, 68, 110, plus 8 for in-control nudges ---- */
+  --sp-1: 4px;
+  --sp-2: 6px;
+  --sp-3: 10px;
+  --sp-4: 16px;
+  --sp-5: 26px;
+  --sp-6: 42px;
+  --sp-7: 68px;
+  --sp-8: 110px;
+  --sp-nudge: 8px;
+
+  /* ---- Radius. Nested radius = outer minus padding ---- */
+  --r-tag: 6px;
+  --r-control: 10px;
+  --r-card: 16px;
+  --r-sheet: 26px;
+  --r-full: 999px;
+
+  /* ---- Layout ---- */
+  --tap: 44px;
+  --habit-row: 56px;
+  --habit-gap: var(--sp-3);
+  --tabbar-h: 58px;
+  --rail-w: 240px;
+  --content-max: 1120px;
+  --measure: 62ch;
+  --gutter: var(--sp-4);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* ---- Motion: one curve ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-control: 150ms; /* 120–180 */
+  --dur-fast: 120ms;
+  --dur-slow: 180ms;
+  --dur-enter: 400ms; /* 300–500 */
+  --dur-enter-short: 300ms;
+  --dur-enter-long: 500ms;
+  --dur-press: 600ms; /* celebration press */
+  --press-scale: 0.97;
+
+  /* ---- Layers ---- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-rail: 20;
+  --z-tabbar: 30;
+  --z-sheet-scrim: 40;
+  --z-sheet: 50;
+  --z-toast: 60;
+  --z-celebration: 70;
+}
+
+/* ---- Colour: dark, "night garden" ---- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161A15;
+  --surface: #1E231C;
+  --surface-2: #262C23;
+  --paper: #222820;
+  --ink: #ECE8DE;
+  --ink-2: #B9B8AC;
+  --muted: #8D8F84;
+  --line: rgba(236, 232, 222, 0.10);
+  --line-strong: rgba(236, 232, 222, 0.20);
+  --sage: #8E9C86;
+  --sage-deep: #6F7E68;
+  --sage-ink: #B7C4AE;
+  --sage-soft: #2C3428;
+  --on-sage: #161A15;
+  --gold: #D2B47E;
+  --gold-hi: #EBD9AF;
+  --gold-lo: #A98A52;
+  --gold-ink: #E0C490;
+  --rose: #C98F84;
+  --rose-ink: #D9A398;
+  --rose-soft: #3A2B28;
+  --focus: #B7C4AE;
+  --scrim: rgba(8, 10, 8, 0.6);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.30);
+  --shadow-2: 0 10px 26px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.26);
+  --leaf-vein: rgba(183, 196, 174, 0.40);
+  --leaf-edge: #A9B7A0;
+  --seal-ink: #5E4519;
+  --deboss-hi: rgba(236, 232, 222, 0.11);
+  --deboss-lo: rgba(0, 0, 0, 0.5);
+  --theme-color: #161A15;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]),
+  [data-theme="auto"] {
+    color-scheme: dark;
+    --bg: #161A15;
+    --surface: #1E231C;
+    --surface-2: #262C23;
+    --paper: #222820;
+    --ink: #ECE8DE;
+    --ink-2: #B9B8AC;
+    --muted: #8D8F84;
+    --line: rgba(236, 232, 222, 0.10);
+    --line-strong: rgba(236, 232, 222, 0.20);
+    --sage: #8E9C86;
+    --sage-deep: #6F7E68;
+    --sage-ink: #B7C4AE;
+    --sage-soft: #2C3428;
+    --on-sage: #161A15;
+    --gold: #D2B47E;
+    --gold-hi: #EBD9AF;
+    --gold-lo: #A98A52;
+    --gold-ink: #E0C490;
+    --rose: #C98F84;
+    --rose-ink: #D9A398;
+    --rose-soft: #3A2B28;
+    --focus: #B7C4AE;
+    --scrim: rgba(8, 10, 8, 0.6);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.30);
+    --shadow-2: 0 10px 26px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.26);
+    --leaf-vein: rgba(183, 196, 174, 0.40);
+    --leaf-edge: #A9B7A0;
+    --seal-ink: #5E4519;
+    --deboss-hi: rgba(236, 232, 222, 0.11);
+    --deboss-lo: rgba(0, 0, 0, 0.5);
+    --theme-color: #161A15;
+  }
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Reduced motion: durations collapse to a short fade; transforms are removed in base.css */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-control: 1ms;
+    --dur-fast: 1ms;
+    --dur-slow: 1ms;
+    --dur-enter: 160ms;
+    --dur-enter-short: 160ms;
+    --dur-enter-long: 160ms;
+    --dur-press: 160ms;
+    --press-scale: 1;
+  }
+}

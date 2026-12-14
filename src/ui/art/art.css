@@ -1,0 +1,168 @@
+/* Art components: leaf, sprig ring, level plants, seals. Colours come from tokens.css. */
+
+/* ---------- Leaf ---------- */
+.leaf {
+  overflow: visible;
+  --lf-fill: var(--sage);
+  --lf-edge: var(--leaf-edge);
+  --lf-rib: var(--leaf-vein);
+  --lf-vein: var(--leaf-vein);
+  --lf-edge-w: 1.7;
+  --lf-op: 1;
+}
+.leaf__fill {
+  fill: var(--lf-fill);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(var(--fill, 0));
+  transition: transform var(--dur-enter) var(--ease), fill var(--dur-control) var(--ease);
+}
+.leaf__edge {
+  fill: none;
+  stroke: var(--lf-edge);
+  stroke-width: var(--lf-edge-w);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: var(--lf-op);
+  transition: stroke var(--dur-control) var(--ease);
+}
+.leaf__petiole {
+  fill: none;
+  stroke: var(--lf-edge);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  opacity: var(--lf-op);
+}
+.leaf__rib,
+.leaf__veins {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--fill, 0));
+  transition: stroke-dashoffset var(--dur-enter) var(--ease) 60ms;
+}
+.leaf__rib { stroke: var(--lf-rib); stroke-width: 1.5; }
+.leaf__veins { stroke: var(--lf-vein); stroke-width: 1; }
+.leaf__ink { fill: var(--sage); opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+.leaf--small .leaf__edge { --lf-edge-w: 2.4; }
+.leaf--small .leaf__rib { stroke-width: 2; }
+
+/* Steady: pressed sage. Veins sit lighter on the fill. */
+.leaf--steady { --lf-fill: var(--sage); --lf-rib: var(--sage-ink); --lf-vein: var(--sage-ink); }
+.leaf--steady .leaf__veins { opacity: 0.7; }
+/* Full: deeper sage with a gold midrib, the day's small reward. */
+.leaf--full { --lf-fill: var(--sage-deep); --lf-rib: var(--gold-hi); --lf-vein: color-mix(in srgb, var(--paper) 62%, transparent); }
+/* Gentle: a narrower, softer leaf that leans over. */
+.leaf--gentle { --lf-fill: var(--sage-soft); --lf-edge: var(--sage-deep); --lf-rib: var(--sage-deep); --lf-vein: var(--sage-deep); }
+.leaf--gentle .leaf__fill { fill: var(--sage-soft); }
+/* Partial: outline plus a rising fill. */
+.leaf--partial { --lf-fill: var(--sage); --lf-rib: var(--sage-ink); --lf-vein: var(--leaf-vein); }
+/* Missed: the leaf is still there, just unfilled and quiet. Never red. */
+.leaf--missed { --lf-op: 0.62; --lf-rib: var(--leaf-edge); --lf-vein: var(--leaf-edge); }
+.leaf--missed .leaf__rib, .leaf--missed .leaf__veins { stroke-dashoffset: 0; opacity: 0.4; }
+/* Future: a dotted outline, nothing else. */
+.leaf--future { --lf-op: 0.55; }
+.leaf--future .leaf__edge { stroke-dasharray: 0.1 4.2; stroke-width: 2; }
+.leaf--future .leaf__petiole { display: none; }
+/* Grace: a spare leaf stitched into the gap. */
+.leaf--grace { --lf-fill: var(--sage-soft); --lf-edge: var(--gold-ink); --lf-rib: var(--gold-ink); --lf-vein: var(--gold-ink); }
+.leaf--grace .leaf__fill { fill: var(--sage-soft); }
+.leaf--grace .leaf__edge { stroke-dasharray: 3.2 2.6; }
+.leaf--grace .leaf__veins { opacity: 0.55; }
+
+/* Pressing into the herbarium: settles from .96 with a short ink spread */
+@keyframes leaf-press {
+  from { transform: scale(0.96); }
+  to { transform: scale(1); }
+}
+@keyframes leaf-ink {
+  from { opacity: 0.34; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.22); }
+}
+.leaf--press { animation: leaf-press var(--dur-press) var(--ease) both; transform-origin: 50% 90%; }
+.leaf--press .leaf__ink { animation: leaf-ink var(--dur-press) var(--ease) both; }
+
+/* ---------- Paper bed: herbarium cell texture (inside the cell only) ---------- */
+.paper-bed {
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23857a64' stroke-width='.6' stroke-linecap='round' opacity='.20'%3E%3Cpath d='M6 9l7 2M40 5l-5 4M58 17l8-3M22 27l6 3M48 33l7 4M9 44l5-3M31 50l8 2M63 52l-4 6M16 63l6-2M44 66l7-1M66 34l-5-1M3 28l4 2'/%3E%3C/g%3E%3Cg fill='%23857a64' opacity='.10'%3E%3Ccircle cx='28' cy='14' r='.7'/%3E%3Ccircle cx='52' cy='47' r='.8'/%3E%3Ccircle cx='12' cy='56' r='.6'/%3E%3Ccircle cx='64' cy='8' r='.6'/%3E%3Ccircle cx='36' cy='38' r='.7'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+/* ---------- Sprig ring ---------- */
+.sprig { overflow: visible; --progress: 0; }
+.sprig__track,
+.sprig__stem,
+.sprig__curl {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sprig__track { stroke: var(--line-strong); stroke-width: 1.6; }
+.sprig__stem { stroke: var(--sage-deep); stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--progress)); transition: stroke-dashoffset var(--dur-enter-long) var(--ease); }
+.sprig__stem--cut { stroke-dasharray: none; stroke-dashoffset: 0; }
+.sprig__curl { stroke: var(--sage-deep); stroke-width: 2; opacity: calc(0.35 + 0.65 * var(--progress)); transition: opacity var(--dur-enter) var(--ease); }
+.sprig__bud { fill: var(--sage-deep); }
+.sprig__leaf .leaf__fill { transition-delay: calc(var(--i, 0) * 30ms); }
+.sprig .leaf__edge { stroke-width: 1.9; }
+.sprig .leaf__rib { stroke-width: 1.6; }
+.sprig .leaf__veins { stroke-width: 1.2; }
+
+/* ---------- Level plants: single-line pressed specimens ---------- */
+.plant {
+  overflow: visible;
+  --draw: 1;
+  fill: none;
+  stroke: var(--sage-ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.plant path,
+.plant circle { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw)); transition: stroke-dashoffset var(--dur-enter-long) var(--ease); }
+.plant circle { stroke-dasharray: none; stroke-dashoffset: 0; }
+.plant__ground path { stroke: var(--leaf-edge); stroke-width: 1.4; opacity: 0.55; stroke-dasharray: none; stroke-dashoffset: 0; }
+.plant__ring { stroke: var(--gold); stroke-width: 1.2; opacity: 0.9; }
+.plant--locked { stroke: var(--muted); opacity: 0.55; }
+
+/* ---------- Seals ---------- */
+.seal { overflow: visible; }
+.seal__body, .seal__blind { fill: none; }
+.seal__rim-shadow { fill: var(--gold-lo); opacity: 0.55; }
+.seal__rim-line { fill: none; stroke: var(--gold-lo); stroke-width: 0.9; }
+.seal__bead { fill: var(--gold-lo); opacity: 0.85; }
+.seal__ring-hi { fill: none; stroke: var(--gold-hi); stroke-width: 1.6; }
+.seal__ring-lo { fill: none; stroke: var(--gold-lo); stroke-width: 1.4; }
+.seal__glyph { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.seal__glyph-hi { stroke: var(--gold-hi); stroke-width: 2.6; opacity: 0.9; }
+.seal__glyph-ink { stroke: var(--seal-ink); stroke-width: 2.3; }
+.seal__sheen { opacity: 0; }
+
+.seal__blind-face { fill: var(--surface-2); }
+.seal__blind-hi { fill: var(--deboss-hi); }
+.seal__blind-lo { fill: var(--deboss-lo); }
+.seal__blind-ring-hi { fill: none; stroke: var(--deboss-hi); stroke-width: 1.8; }
+.seal__blind-ring-lo { fill: none; stroke: var(--deboss-lo); stroke-width: 1.8; }
+.seal__blind-glyph { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.seal__blind-glyph-hi { stroke: var(--deboss-hi); stroke-width: 2.6; }
+.seal__blind-glyph-lo { stroke: var(--deboss-lo); stroke-width: 2.3; }
+
+@keyframes seal-stamp {
+  0% { opacity: 0; transform: scale(1.14); }
+  55% { opacity: 1; transform: scale(0.985); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes seal-sheen {
+  0% { opacity: 0; transform: translateX(0) skewX(-18deg); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(150px) skewX(-18deg); }
+}
+.seal--stamp { animation: seal-stamp var(--dur-press) var(--ease) both; transform-origin: 50% 50%; }
+.seal--stamp .seal__sheen { animation: seal-sheen 900ms var(--ease) 380ms 1 both; }
+@media (prefers-reduced-motion: reduce) {
+  .seal--stamp { animation-name: seal-fade; }
+  .seal--stamp .seal__sheen { animation: none; }
+  .leaf--press { animation: none; }
+  .leaf--press .leaf__ink { animation: none; }
+}
+@keyframes seal-fade { from { opacity: 0; } to { opacity: 1; } }

@@ -1,0 +1,56 @@
+/* Hallmark: warm paper and sage, serif moments over a quiet grotesk.
+   Critique: a specimen sheet that behaves like a herbarium page, not a style-guide table. */
+@font-face { font-family: "Young Serif"; font-weight: 400; font-display: block; src: url("../public/fonts/young-serif-400.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400; font-display: block; src: url("../public/fonts/hanken-grotesk-400.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 500; font-display: block; src: url("../public/fonts/hanken-grotesk-500.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 600; font-display: block; src: url("../public/fonts/hanken-grotesk-600.woff2") format("woff2"); }
+
+.sheet { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--gutter) var(--sp-8); display: grid; gap: var(--sp-7); }
+.sheet section { display: grid; gap: var(--sp-4); align-content: start; min-width: 0; }
+.hero { display: grid; gap: var(--sp-3); justify-items: start; padding-top: var(--sp-5); }
+.hero__mark { border-radius: 16px; box-shadow: var(--shadow-1); }
+.hero h1 { font-size: var(--fs-7); }
+.lede { font-size: var(--fs-3); color: var(--ink-2); max-width: 44ch; }
+.note { color: var(--ink-2); max-width: var(--measure); }
+h2 { font-size: var(--fs-5); }
+h3 { font-size: var(--fs-3); margin-top: var(--sp-3); }
+
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: var(--sp-4); }
+.swatches li { display: grid; gap: 2px; font-size: var(--fs-1); }
+.swatches b { font-weight: 500; font-size: var(--fs-2); }
+.swatches code { font-family: var(--font-sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.sw { height: 56px; border-radius: var(--r-control); border: 1px solid var(--line-strong); margin-bottom: var(--sp-2); }
+
+.type { display: grid; gap: var(--sp-3); }
+
+.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: var(--sp-2); color: var(--ink); }
+.icons li { display: grid; justify-items: center; gap: var(--sp-2); padding: var(--sp-3) 0; font-size: var(--fs-1); color: var(--ink-2); }
+.icons svg { color: var(--sage-ink); }
+
+.states, .plants { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--sp-3); }
+.cell { display: grid; justify-items: center; gap: var(--sp-3); padding: var(--sp-4) var(--sp-2) var(--sp-3); border-radius: var(--r-card); border: 1px solid var(--line); font-size: var(--fs-1); color: var(--ink-2); }
+.plants { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
+
+.herb { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; padding: var(--sp-3); background: var(--surface-2); border-radius: var(--r-card); }
+.herb__cell { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--r-tag); border: 1px solid var(--line); }
+@media (max-width: 560px) { .herb { grid-template-columns: repeat(8, 1fr); } .herb__cell svg { width: 26px; height: auto; } }
+
+.sprigs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: var(--sp-5); }
+.sprigs li, .seals li { display: grid; justify-items: center; gap: var(--sp-3); font-size: var(--fs-1); color: var(--ink-2); text-align: center; }
+.seals { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--sp-5) var(--sp-3); }
+
+.card { color: var(--ink); background: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow-1); border: 1px solid var(--line); padding: var(--sp-5); }
+.today { max-width: 460px; display: grid; gap: var(--sp-4); }
+.today__head { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); }
+.today__day { color: var(--ink-2); font-size: var(--fs-2); }
+.today__day .num { font-size: var(--fs-3); color: var(--ink); }
+.today__list { display: grid; gap: var(--habit-gap); }
+.habit { display: grid; grid-template-columns: 24px 1fr auto 28px; align-items: center; gap: var(--sp-3); min-height: var(--habit-row); padding: 0 var(--sp-3); border-radius: var(--r-control); background: var(--surface-2); color: var(--ink); }
+.habit__icon { color: var(--sage-ink); display: grid; }
+.habit__name { font-weight: 500; }
+.habit__meta { color: var(--ink-2); font-size: var(--fs-1); }
+.habit__check { width: 26px; height: 26px; border-radius: var(--r-full); border: 1.5px solid var(--leaf-edge); display: grid; place-items: center; color: var(--on-sage); }
+.habit--done .habit__check { background: var(--sage-ink); border-color: var(--sage-ink); }
+.habit--done .habit__name { color: var(--ink); }
+
+.sprigs svg { max-width: 100%; height: auto; }
