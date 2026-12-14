@@ -66,3 +66,4 @@ Decisions:
 Dev harness: src/screens/Progress/harness (not in build graph) mounts both screens for shots/e2e: `npx vite --host 127.0.0.1 --port 4322`.
 Tests: tests/e2e/w2b-journey.spec.ts, w2b-progress.spec.ts (config tests/e2e/w2b.config.ts, needs the 4322 server): 11 pass, incl. axe + 320px overflow. Shots: node tests/shots/w2b.mjs -> shots/w2b/.
 Gaps: sloplint render tier unavailable (no puppeteer-core): static 0 FAIL. Not on the default e2e config (screens not routed until W3). Lighthouse and JS budget not measured here (screens not in the entry bundle yet).
+- [Orchestrator → w3] Journey seals cabinet is ~6,000px tall on phone (24 two-column story cards). Make it a compact medallion grid (4 cols @390, 3 @320, 6 @1280) showing seal + name only; tap opens a sheet with story/hint/date/progress. Letters list: collapse locked letters into one line "4 more letters unlock on days 45, 60, 75".
