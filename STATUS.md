@@ -13,3 +13,15 @@ Decisions:
 - Routine/Focus/Letter types are declared locally (no import from core) to keep content standalone.
 Test: temp tsconfig, `npx tsc` exit 0 for all 9 content files; structure check run (75 prompts with ids/days, seals ids exactly match the 24, names 2-3 words, gua sha totals 300/60). Greps for "!", em dash, curly quotes, emoji: no hits.
 Gaps: letters are drafts for Nirsh to rewrite. Not run through the repo's real `tsc --noEmit` (scaffold lacks vite types installed state unverified).
+
+## W1b Backend (done)
+Built: apps-script/{Code.gs, appsscript.json, PROTOCOL.md, mock-server.mjs, letters.seed.json, inline-letters.mjs, tests/}, SETUP.md.
+- SPEC §5 in full: 10 tabs, ping/auth.check/pull/push/calendar.sync, LWW (equal → incoming wins), server_updated_at stamped server-side, JSON cols stringified, unknown columns kept, batches ≤100 (atomic reject on bad op), lockout (10 fails/h), Log tab counts only.
+- Calendar "75 Steady": morning+evening 15-min events, 7-day horizon, days 1..75 only, popup at start, idempotent, own events tagged; daily ~1am trigger refreshes from last payload so it stops after day 75.
+- Notes typed by hand: onEdit stamps id/from/created_at/flags/timestamps; pasted rows healed on pull.
+- Letters seeded from letters.seed.json (inlined into Code.gs via `node apps-script/inline-letters.mjs`; test fails if out of date).
+- Mock server shares Code.gs serialisers via vm; extras: debug.state / debug.addNote / debug.reset. `MOCK_PORT=… APP_KEY=… node apps-script/mock-server.mjs`.
+Test: `node --test 'apps-script/tests/*.test.mjs'` → 71 pass, 0 fail (mock over HTTP + real Code.gs in vm harness).
+Decisions: settings go in a key/value Settings tab; lockout/key rules copied from Ketchup; calendar rotation avoids last 4 lines.
+Gaps: never run on real Google (selfTest covers it on first deploy); calendar timezone follows appsscript.json (Asia/Dubai).
+Requests: W1d, overwrite apps-script/letters.seed.json with real letters ({id, unlock_day, kind, title, body}; comeback letters use unlock_day 0), then run `node apps-script/inline-letters.mjs` and commit both files.

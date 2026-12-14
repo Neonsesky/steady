@@ -1,0 +1,761 @@
+/**
+ * 75 Steady backend: Google Apps Script web app bound to the "75 Steady" Sheet.
+ * Contract: PROTOCOL.md (SPEC §5). Paste this file into Extensions → Apps Script (see SETUP.md).
+ * Run setup() once, then deploy as a Web app (Execute as: Me, Access: Anyone).
+ */
+
+// ───────────── reminder messages ─────────────
+// Nirsh: edit these lines freely. The calendar notification title is one line from the list, picked at random
+// (never one of the last 4 used for that slot). Keep lines under ~70 characters so they fit a lock screen.
+var REMINDERS = {
+  morning: [
+    'Good morning, Shady. Day {day} of 75. One small thing first',
+    'Morning, my love. Day {day}. Water, then the rest can follow',
+    "Day {day} is waiting by the window. Open it when you're ready",
+    'Nirsh says: start small today, Shady. Day {day} of 75',
+    'Morning check-in. Day {day}. Showing up is the whole job',
+    "A new leaf for day {day}. Let's press it, my darling",
+    'Day {day}. Be gentle, be steady. I am proud of you',
+    "Sleepy is allowed. Day {day} still counts when it's small"
+  ],
+  evening: [
+    'Evening, Shady. Tick off what you did. The rest can wait',
+    'Close the day, my love. A minimum counts, a gentle day counts',
+    "How did day {day} go? Log it, then rest. You've earned it",
+    'Nirsh checking in: leaf for day {day} pressed yet?',
+    'Small evening ritual: log, journal, lights low',
+    'Whatever happened today, the leaf is still there. Log it',
+    'Quick look at day {day} before bed, my sweetheart',
+    "Almost bedtime. Three good things, then you're done"
+  ]
+};
+
+var VERSION = '1.0.0';
+
+// Optional: choose your own passphrase instead of a generated one. Put 24+ characters between the quotes,
+// run setup(), then clear it again so the passphrase only lives in Script properties.
+var PRESET_KEY = '';
+
+var MIN_KEY_LEN = 24;        // refuse to serve with a shorter APP_KEY
+var MAX_FAILS = 10;          // wrong keys allowed per window
+var FAIL_WINDOW_MS = 3600000;
+var LOCK_MS = 3600000;       // lockout length once MAX_FAILS is reached
+var MAX_BODY = 1048576;      // 1 MB
+var MAX_OPS = 100;           // push batch size
+var CAL_NAME = '75 Steady';
+var TAG_KEY = 'steady75';
+var TAG_KIND = 'steady75_kind';
+var APP_URL = 'https://neonsesky.github.io/steady/#/today';
+var EVENT_MINUTES = 15;
+var HORIZON_DAYS = 7;        // how many days ahead events are created (the 8am refresh tops this up)
+var CHALLENGE_DAYS = 75;
+var MEMORY = 4;
+var DAY_MS = 86400000;
+
+// Column types: s text, n nullable number, N number (empty = 0), b boolean, j JSON text, d date text.
+// A tab's FIRST column in `key` order is its identity. Columns the app doesn't know about are never touched.
+var SCHEMA = {
+  Habits: { key: 'id', stamped: true, cols: [['id', 's'], ['name', 's'], ['icon', 's'], ['kind', 's'], ['unit', 's'], ['fullTarget', 'N'], ['minTarget', 'N'], ['fullLabel', 's'], ['minLabel', 's'], ['order', 'N'], ['archived', 'b'], ['gentleKeep', 'b'], ['updated_at', 's'], ['deleted', 'b'], ['server_updated_at', 's']] },
+  Logs: { key: 'id', stamped: true, cols: [['id', 's'], ['date', 'd'], ['habitId', 's'], ['value', 'N'], ['level', 's'], ['note', 's'], ['updated_at', 's'], ['deleted', 'b'], ['server_updated_at', 's']] },
+  Days: { key: 'date', stamped: true, cols: [['date', 'd'], ['gentle', 'b'], ['gentleReason', 's'], ['focusDone', 'b'], ['mood', 'n'], ['energy', 'n'], ['updated_at', 's'], ['deleted', 'b'], ['server_updated_at', 's']] },
+  Workouts: { key: 'id', stamped: true, cols: [['id', 's'], ['date', 'd'], ['type', 's'], ['routineId', 's'], ['minutes', 'N'], ['effort', 'n'], ['note', 's'], ['updated_at', 's'], ['deleted', 'b'], ['server_updated_at', 's']] },
+  Body: { key: 'id', stamped: true, cols: [['id', 's'], ['date', 'd'], ['weightKg', 'n'], ['waistCm', 'n'], ['hipsCm', 'n'], ['chestCm', 'n'], ['armCm', 'n'], ['thighCm', 'n'], ['note', 's'], ['updated_at', 's'], ['deleted', 'b'], ['server_updated_at', 's']] },
+  Journal: { key: 'date', stamped: true, cols: [['date', 'd'], ['promptId', 's'], ['answer', 's'], ['gratitude', 'j'], ['updated_at', 's'], ['deleted', 'b'], ['server_updated_at', 's']] },
+  Notes: { key: 'id', stamped: true, cols: [['id', 's'], ['text', 's'], ['from', 's'], ['created_at', 's'], ['dismissed', 'b'], ['updated_at', 's'], ['deleted', 'b'], ['server_updated_at', 's']] },
+  Letters: { key: 'id', stamped: false, cols: [['id', 's'], ['unlock_day', 'N'], ['kind', 's'], ['title', 's'], ['body', 's']] },
+  Settings: { key: 'key', stamped: false, cols: [['key', 's'], ['value', 's'], ['updated_at', 's'], ['server_updated_at', 's']] },
+  Log: { key: '', stamped: false, cols: [['timestamp', 's'], ['action', 's'], ['detail', 's']] }
+};
+var TAB_ORDER = ['Habits', 'Logs', 'Days', 'Workouts', 'Body', 'Journal', 'Notes', 'Letters', 'Settings', 'Log'];
+// push op kind → tab
+var KIND_TAB = { habit: 'Habits', log: 'Logs', day: 'Days', workout: 'Workouts', body: 'Body', journal: 'Journal', note: 'Notes' };
+// pull response field → tab
+var PULL_FIELDS = [['habits', 'Habits'], ['logs', 'Logs'], ['days', 'Days'], ['workouts', 'Workouts'], ['body', 'Body'], ['journal', 'Journal'], ['notes', 'Notes']];
+var HAND_ID_TABS = { Habits: 1, Workouts: 1, Body: 1, Notes: 1 };
+
+// LETTERS_SEED_BEGIN (generated from letters.seed.json by `node apps-script/inline-letters.mjs`; do not edit by hand)
+var LETTERS_SEED = [
+  {
+    "id": "letter-placeholder-1",
+    "unlock_day": 1,
+    "kind": "milestone",
+    "title": "Day one",
+    "body": "Placeholder letter, replaced by W1d content. Day one is the hardest to start and the easiest to be proud of.\n\nN"
+  },
+  {
+    "id": "letter-placeholder-comeback",
+    "unlock_day": 0,
+    "kind": "comeback",
+    "title": "You came back",
+    "body": "Placeholder comeback letter, replaced by W1d content. Yesterday's leaf is still there.\n\nN"
+  }
+];
+// LETTERS_SEED_END
+
+function tabHeaders_(name) { return SCHEMA[name].cols.map(function (c) { return c[0]; }); }
+function colType_(name, col) {
+  var cols = SCHEMA[name].cols;
+  for (var i = 0; i < cols.length; i++) if (cols[i][0] === col) return cols[i][1];
+  return 's';
+}
+
+// ───────────── setup ─────────────
+
+function setup() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  TAB_ORDER.forEach(function (name) {
+    var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+    ensureHeaders_(sh, tabHeaders_(name));
+  });
+  var props = PropertiesService.getScriptProperties();
+  var existing = props.getProperty('APP_KEY');
+  if (!existing || existing.length < MIN_KEY_LEN) {
+    var key = PRESET_KEY && PRESET_KEY.length >= MIN_KEY_LEN ? PRESET_KEY : randomKey_();
+    props.setProperty('APP_KEY', key);
+    Logger.log('Your 75 Steady passphrase (copy it into the app, Settings → Connect): ' + key);
+    log_('setup', existing ? 'APP_KEY replaced (old one was too short)' : 'APP_KEY created');
+  } else {
+    Logger.log('Passphrase already exists. Find it in Project Settings → Script Properties → APP_KEY.');
+  }
+  var seeded = seedLetters_();
+  if (seeded) Logger.log('Seeded ' + seeded + ' letters.');
+  installDailyTrigger();
+  return 'ok';
+}
+
+/** Fills the Letters tab from LETTERS_SEED, only when the tab has no rows yet (so edits in the Sheet are never overwritten). */
+function seedLetters_() {
+  var t = table_('Letters');
+  var has = t.rows.some(function (r) { return str_(r[t.col.id]) !== ''; });
+  if (has || !LETTERS_SEED.length) return 0;
+  var rows = LETTERS_SEED.map(function (l) {
+    return t.headers.map(function (h) {
+      var v = l[h];
+      return v === undefined || v === null ? '' : String(v);
+    });
+  });
+  t.sh.getRange(2, 1, rows.length, t.headers.length).setValues(rows);
+  log_('setup', 'letters seeded=' + rows.length);
+  return rows.length;
+}
+
+/** 40 hex characters (160 bits) from two UUIDs, shown in groups of 8. */
+function randomKey_() {
+  var hex = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').toLowerCase().slice(0, 40);
+  return hex.replace(/(.{8})(?=.)/g, '$1-');
+}
+
+function ensureHeaders_(sh, wanted) {
+  var existing = [];
+  if (sh.getLastRow() >= 1 && sh.getLastColumn() >= 1) {
+    existing = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(function (h) { return String(h).trim(); });
+  }
+  var headers = existing.filter(function (h) { return h !== ''; });
+  wanted.forEach(function (h) {
+    if (headers.map(function (x) { return x.toLowerCase(); }).indexOf(h.toLowerCase()) < 0) headers.push(h);
+  });
+  sh.getRange(1, 1, 1, headers.length).setValues([headers]);
+  sh.getRange(1, 1, sh.getMaxRows(), headers.length).setNumberFormat('@');
+  sh.setFrozenRows(1);
+  return headers;
+}
+
+/** Run this from the editor after setup(): checks the passphrase, tabs, a write/read/delete round trip and the calendar. */
+function selfTest() {
+  var results = [];
+  function check(name, fn) {
+    try { var detail = fn(); results.push('PASS  ' + name + (detail ? ' (' + detail + ')' : '')); }
+    catch (e) { results.push('FAIL  ' + name + ': ' + (e && e.message ? e.message : e)); }
+  }
+  check('passphrase set', function () {
+    var k = PropertiesService.getScriptProperties().getProperty('APP_KEY');
+    if (!k || k.length < MIN_KEY_LEN) throw new Error('run setup() first');
+    return k.length + ' characters';
+  });
+  check('all tabs exist', function () {
+    TAB_ORDER.forEach(function (n) { table_(n); });
+    return TAB_ORDER.length + ' tabs';
+  });
+  check('write, read, delete a test row', function () {
+    var t = table_('Habits');
+    var now = nowIso_();
+    var res = upsert_('Habits', t, [objToCells_('Habits', { id: '__selftest__', name: 'selftest', fullTarget: 1, updated_at: now, deleted: false })], now);
+    var back = pull_({ since: null }).habits.filter(function (h) { return h.id === '__selftest__'; });
+    deleteRowByKey_('Habits', '__selftest__');
+    if (res.applied !== 1 || back.length !== 1 || back[0].name !== 'selftest') throw new Error('round trip failed');
+    return 'ok';
+  });
+  check('letters', function () {
+    var t = table_('Letters');
+    var n = t.rows.filter(function (r) { return str_(r[t.col.id]) !== ''; }).length;
+    return n + ' letters in the Sheet';
+  });
+  check('calendar "' + CAL_NAME + '"', function () { getCalendar_(); return 'ready'; });
+  check('daily trigger', function () {
+    var n = ScriptApp.getProjectTriggers().filter(function (t) { return t.getHandlerFunction() === 'dailyCalendarRefresh'; }).length;
+    if (n !== 1) throw new Error('not installed, run setup()');
+    return 'installed';
+  });
+  Logger.log(results.join('\n'));
+  return results.join('\n');
+}
+
+function deleteRowByKey_(tab, key) {
+  var t = table_(tab);
+  var kc = t.col[SCHEMA[tab].key.toLowerCase()];
+  for (var i = t.rows.length - 1; i >= 0; i--) {
+    if (str_(t.rows[i][kc]) === key) t.sh.deleteRow(i + 2);
+  }
+}
+
+// ───────────── hand edits in the Sheet ─────────────
+
+/** Simple trigger: typing a row in the Sheet stamps updated_at / server_updated_at (and id, from, flags) so it syncs. */
+function onEdit(e) {
+  try {
+    if (!e || !e.range) return;
+    var sh = e.range.getSheet();
+    var name = sh.getName();
+    var spec = SCHEMA[name];
+    if (!spec || !spec.stamped) return;
+    var width = sh.getLastColumn();
+    var headers = sh.getRange(1, 1, 1, width).getValues()[0].map(function (h) { return String(h).trim().toLowerCase(); });
+    var c = function (h) { var i = headers.indexOf(h.toLowerCase()); return i < 0 ? 0 : i + 1; };
+    var first = Math.max(2, e.range.getRow());
+    var last = e.range.getRow() + e.range.getNumRows() - 1;
+    var now = nowIso_();
+    for (var r = first; r <= last; r++) {
+      var vals = sh.getRange(r, 1, 1, width).getValues()[0];
+      var blank = function (h) { var i = c(h); return i > 0 && str_(vals[i - 1]) === ''; };
+      var set = function (h, v) { var i = c(h); if (i > 0) sh.getRange(r, i).setValue(v); };
+      var anyData = vals.some(function (v, i) { var h = headers[i]; return h !== 'updated_at' && h !== 'server_updated_at' && str_(v) !== ''; });
+      if (!anyData) continue;
+      if (HAND_ID_TABS[name] && blank('id')) set('id', Utilities.getUuid());
+      if (name === 'Notes') {
+        if (blank('created_at')) set('created_at', now);
+        if (blank('from')) set('from', 'Nirsh');
+        if (blank('dismissed')) set('dismissed', 'false');
+      }
+      if (blank('deleted')) set('deleted', 'false');
+      set('updated_at', now);
+      set('server_updated_at', now);
+    }
+  } catch (err) { /* a stamping hiccup must never block typing */ }
+}
+
+/** Same stamping for Notes rows that were pasted in (no edit event). Runs inside pull, under the lock, and only writes when needed. */
+function healNotes_() {
+  var t = table_('Notes');
+  var now = nowIso_();
+  var changed = 0;
+  t.rows.forEach(function (r, i) {
+    if (str_(r[t.col.text]) === '' && str_(r[t.col.id]) === '') return;
+    var dirty = false;
+    var fill = function (h, v) { if (t.col[h] !== undefined && str_(r[t.col[h]]) === '') { r[t.col[h]] = v; dirty = true; } };
+    fill('id', Utilities.getUuid());
+    fill('created_at', now);
+    fill('from', 'Nirsh');
+    fill('dismissed', 'false');
+    fill('deleted', 'false');
+    fill('updated_at', now);
+    fill('server_updated_at', now);
+    if (dirty) { t.sh.getRange(i + 2, 1, 1, t.headers.length).setValues([r]); changed++; }
+  });
+  return changed;
+}
+
+// ───────────── HTTP entry points ─────────────
+
+function doGet() {
+  return json_({ ok: true });
+}
+
+function doPost(e) {
+  if (isLocked_()) return json_(lockedReply_());
+  var raw = e && e.postData && e.postData.contents;
+  if (typeof raw !== 'string' || raw.length > MAX_BODY) {
+    return json_({ ok: false, error: 'bad_request', message: 'Request is empty or too large.' });
+  }
+  var req;
+  try {
+    req = JSON.parse(raw);
+    if (!req || typeof req !== 'object') throw new Error('not an object');
+  } catch (err) {
+    return json_({ ok: false, error: 'bad_request', message: 'Body must be JSON.' });
+  }
+  var expected = PropertiesService.getScriptProperties().getProperty('APP_KEY');
+  if (!expected || expected.length < MIN_KEY_LEN) {
+    return json_({ ok: false, error: 'server', message: 'Run setup() — passphrase not set or too short' });
+  }
+  if (!authOk_(req.key, expected)) {
+    recordFail_();
+    return json_({ ok: false, error: 'unauthorized', message: 'Wrong or missing key.' });
+  }
+  clearFails_();
+  try {
+    switch (req.action) {
+      case 'auth.check': return json_({ ok: true });
+      case 'ping': return json_({ ok: true, server_time: nowIso_(), version: VERSION });
+      case 'pull': return json_(withLock_(function () { return pull_(req); }));
+      case 'push': return json_(withLock_(function () { return push_(req); }));
+      case 'calendar.sync': return json_(withLock_(function () { return calendarSync_(req, true); }));
+      default: return json_({ ok: false, error: 'bad_request', message: 'Unknown action.' });
+    }
+  } catch (err) {
+    if (err && err.badRequest) return json_({ ok: false, error: 'bad_request', message: err.message });
+    return json_({ ok: false, error: 'server', message: 'Something went wrong in the script. See Executions in Apps Script.' });
+  }
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** Constant-time compare over the longer of the two strings. */
+function authOk_(key, expected) {
+  if (typeof key !== 'string') return false;
+  var n = Math.max(key.length, expected.length);
+  var diff = key.length ^ expected.length;
+  for (var i = 0; i < n; i++) diff |= (key.charCodeAt(i) || 0) ^ (expected.charCodeAt(i) || 0);
+  return diff === 0;
+}
+
+// ───────────── brute-force lockout (script cache; counts only, never the attempted key) ─────────────
+
+function nowMs_() { return Date.now(); }
+
+function lockedReply_() {
+  return { ok: false, error: 'locked', message: 'Too many wrong tries. Locked for an hour.' };
+}
+
+function authState_() {
+  try {
+    var raw = CacheService.getScriptCache().get('auth_state');
+    var s = raw ? JSON.parse(raw) : null;
+    if (s && typeof s.n === 'number') return s;
+  } catch (e) { /* fall through */ }
+  return { n: 0, t0: 0, lockUntil: 0 };
+}
+
+function saveAuthState_(s) {
+  try { CacheService.getScriptCache().put('auth_state', JSON.stringify(s), 21600); } catch (e) { /* best effort */ }
+}
+
+function isLocked_() { return authState_().lockUntil > nowMs_(); }
+
+function recordFail_() {
+  var lock = LockService.getScriptLock();
+  var held = false;
+  try { lock.waitLock(5000); held = true; } catch (e) { /* count anyway */ }
+  try {
+    var t = nowMs_();
+    var s = authState_();
+    if (!s.t0 || t - s.t0 > FAIL_WINDOW_MS || (s.lockUntil && s.lockUntil <= t)) s = { n: 0, t0: t, lockUntil: 0 };
+    s.n++;
+    var locking = s.n >= MAX_FAILS;
+    if (locking) s.lockUntil = t + LOCK_MS;
+    saveAuthState_(s);
+    log_('auth_fail', 'count=' + s.n);
+    if (locking) log_('locked', 'after ' + s.n + ' wrong keys, for 60 min');
+  } finally {
+    if (held) lock.releaseLock();
+  }
+}
+
+function clearFails_() {
+  var s = authState_();
+  if (s.n || s.lockUntil) saveAuthState_({ n: 0, t0: 0, lockUntil: 0 });
+}
+
+function withLock_(fn) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try { return fn(); } finally { lock.releaseLock(); }
+}
+
+function nowIso_() { return new Date(nowMs_()).toISOString(); }
+
+function badRequest_(msg) { var e = new Error(msg); e.badRequest = true; return e; }
+
+// ───────────── sheet helpers ─────────────
+
+function table_(name) {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
+  if (!sh) throw new Error('Tab "' + name + '" is missing. Run setup().');
+  var headers = ensureHeaders_(sh, tabHeaders_(name));
+  var last = sh.getLastRow();
+  var rows = last > 1 ? sh.getRange(2, 1, last - 1, headers.length).getValues() : [];
+  var col = {};
+  headers.forEach(function (h, i) { col[h.toLowerCase()] = i; });
+  return { name: name, sh: sh, headers: headers, rows: rows, col: col }; // col keys are lowercase header names
+}
+
+function str_(v) {
+  if (v === null || v === undefined) return '';
+  if (Object.prototype.toString.call(v) === '[object Date]') return v.toISOString();
+  return String(v).trim();
+}
+
+function dateStr_(v) {
+  if (Object.prototype.toString.call(v) === '[object Date]') {
+    return Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  }
+  return str_(v);
+}
+
+function bool_(v) {
+  if (v === true || v === 1) return true;
+  var s = String(v).trim().toLowerCase();
+  return s === 'true' || s === 'yes' || s === '1';
+}
+
+/** App value → sheet cell. */
+function toCell_(type, v) {
+  if (v === null || v === undefined) return type === 'b' ? 'false' : (type === 'N' ? '0' : '');
+  switch (type) {
+    case 'b': return bool_(v) ? 'true' : 'false';
+    case 'n': case 'N': { var n = Number(v); return isFinite(n) && String(v).trim() !== '' ? String(n) : (type === 'N' ? '0' : ''); }
+    case 'j': return typeof v === 'string' ? v : JSON.stringify(v);
+    case 'd': return dateStr_(v);
+    default: return typeof v === 'string' ? v : (typeof v === 'object' ? JSON.stringify(v) : String(v));
+  }
+}
+
+/** Sheet cell → app value. */
+function fromCell_(type, v) {
+  switch (type) {
+    case 'b': return bool_(v);
+    case 'n': { var s = str_(v); if (s === '') return null; var n = Number(s); return isFinite(n) ? n : null; }
+    case 'N': { var s2 = str_(v); var n2 = Number(s2); return s2 !== '' && isFinite(n2) ? n2 : 0; }
+    case 'j': {
+      var raw = str_(v);
+      if (raw === '') return null;
+      try { return JSON.parse(raw); } catch (e) { return null; }
+    }
+    case 'd': return dateStr_(v);
+    default: return v === undefined || v === null ? '' : (Object.prototype.toString.call(v) === '[object Date]' ? v.toISOString() : String(v));
+  }
+}
+
+function rowToObj_(t, r) {
+  var obj = {};
+  SCHEMA[t.name].cols.forEach(function (c) {
+    var i = t.col[c[0].toLowerCase()];
+    obj[c[0]] = fromCell_(c[1], i === undefined ? '' : r[i]);
+  });
+  return obj;
+}
+
+/** Plain app row → sheet-ready object (only known columns that the app actually sent). */
+function objToCells_(tab, row) {
+  var out = {};
+  SCHEMA[tab].cols.forEach(function (c) {
+    if (c[0] === 'server_updated_at') return;
+    if (Object.prototype.hasOwnProperty.call(row, c[0])) out[c[0]] = toCell_(c[1], row[c[0]]);
+  });
+  return out;
+}
+
+/** Generic upsert. incoming = array of objects of sheet-ready cells. Last write wins by updated_at, equal → incoming wins. */
+function upsert_(tab, t, incoming, now) {
+  var keyCol = SCHEMA[tab].key;
+  var index = {};
+  t.rows.forEach(function (r, i) { var k = str_(r[t.col[keyCol.toLowerCase()]]); if (k) index[k] = i; });
+  var applied = 0, rejected = 0, appended = [], touched = {};
+  var uaCol = t.col.updated_at;
+  incoming.forEach(function (obj) {
+    var k = str_(obj[keyCol]);
+    var ua = str_(obj.updated_at);
+    var i = index[k];
+    var rowArr;
+    if (i !== undefined) {
+      var cur = uaCol === undefined ? '' : str_(t.rows[i][uaCol]);
+      if (cur && ua && ua < cur) { rejected++; return; }
+      rowArr = t.rows[i];
+      touched[i] = true;
+    } else {
+      rowArr = t.headers.map(function () { return ''; });
+      t.rows.push(rowArr);
+      i = t.rows.length - 1;
+      index[k] = i;
+      appended.push(i);
+    }
+    Object.keys(obj).forEach(function (f) {
+      var c = t.col[f.toLowerCase()];
+      if (c === undefined) return;
+      rowArr[c] = obj[f];
+    });
+    var sc = t.col.server_updated_at;
+    if (sc !== undefined) rowArr[sc] = now;
+    applied++;
+  });
+  var firstNew = t.rows.length - appended.length;
+  Object.keys(touched).forEach(function (i) {
+    i = Number(i);
+    if (i >= firstNew) return;
+    t.sh.getRange(i + 2, 1, 1, t.headers.length).setValues([t.rows[i]]);
+  });
+  if (appended.length) {
+    t.sh.getRange(firstNew + 2, 1, appended.length, t.headers.length).setValues(t.rows.slice(firstNew));
+  }
+  return { applied: applied, rejected: rejected };
+}
+
+// ───────────── push ─────────────
+
+function push_(req) {
+  if (!Array.isArray(req.ops)) throw badRequest_('ops must be an array.');
+  if (req.ops.length > MAX_OPS) throw badRequest_('At most ' + MAX_OPS + ' ops per push.');
+  var now = nowIso_();
+  var buckets = {}, settings = [];
+  req.ops.forEach(function (op) {
+    if (!op || typeof op !== 'object') throw badRequest_('Bad op.');
+    if (op.kind === 'setting') {
+      if (typeof op.key !== 'string' || !op.key) throw badRequest_('Unknown or incomplete op.');
+      settings.push({ key: op.key, value: op.value === null || op.value === undefined ? '' : (typeof op.value === 'object' ? JSON.stringify(op.value) : String(op.value)), updated_at: now });
+      return;
+    }
+    var tab = KIND_TAB[op.kind];
+    if (!tab || !op.row || typeof op.row !== 'object') throw badRequest_('Unknown or incomplete op.');
+    var keyCol = SCHEMA[tab].key;
+    if (!str_(op.row[keyCol])) throw badRequest_('Unknown or incomplete op.');
+    (buckets[tab] = buckets[tab] || []).push(objToCells_(tab, op.row));
+  });
+  var applied = 0, rejected = 0, parts = [];
+  Object.keys(buckets).forEach(function (tab) {
+    var r = upsert_(tab, table_(tab), dedupe_(buckets[tab], SCHEMA[tab].key), now);
+    applied += r.applied; rejected += r.rejected;
+    parts.push(tab.toLowerCase() + '=' + buckets[tab].length);
+  });
+  if (settings.length) {
+    var last = {};
+    settings.forEach(function (s) { last[s.key] = s; });
+    var rs = upsert_('Settings', table_('Settings'), Object.keys(last).map(function (k) { return last[k]; }), now);
+    applied += rs.applied; rejected += rs.rejected;
+    parts.push('settings=' + settings.length);
+  }
+  log_('push', parts.join(' ') + ' applied=' + applied + ' rejected=' + rejected);
+  return { ok: true, server_time: now, applied: applied, rejected: rejected };
+}
+
+// If one batch carries the same id twice, keep the newest (later wins on ties).
+function dedupe_(list, keyCol) {
+  var best = {}, order = [];
+  list.forEach(function (o) {
+    var k = o[keyCol];
+    if (!(k in best)) { best[k] = o; order.push(k); }
+    else if (str_(o.updated_at) >= str_(best[k].updated_at)) best[k] = o;
+  });
+  return order.map(function (k) { return best[k]; });
+}
+
+// ───────────── pull ─────────────
+
+function pull_(req) {
+  var since = req.since === undefined || req.since === null || req.since === '' ? null : String(req.since);
+  healNotes_();
+  var now = nowIso_();
+  function newer(t, r) {
+    if (since === null) return true;
+    return str_(r[t.col.server_updated_at]) > since;
+  }
+  var out = { ok: true, server_time: now };
+  PULL_FIELDS.forEach(function (f) {
+    var tab = f[1];
+    var t = table_(tab);
+    var keyIdx = t.col[SCHEMA[tab].key.toLowerCase()];
+    var list = [];
+    t.rows.forEach(function (r) {
+      if (str_(r[keyIdx]) === '' || !newer(t, r)) return;
+      var o = rowToObj_(t, r);
+      o.server_updated_at = str_(r[t.col.server_updated_at]);
+      list.push(o);
+    });
+    out[f[0]] = list;
+  });
+  var lt = table_('Letters');
+  var letters = [];
+  lt.rows.forEach(function (r) {
+    if (str_(r[lt.col.id]) === '') return;
+    letters.push(rowToObj_(lt, r));
+  });
+  letters.sort(function (a, b) { return a.unlock_day - b.unlock_day; });
+  out.letters = letters;
+  var st = table_('Settings');
+  var settings = {};
+  st.rows.forEach(function (r) {
+    var k = str_(r[st.col.key]);
+    if (!k || !newer(st, r)) return;
+    settings[k] = String(r[st.col.value] === undefined ? '' : r[st.col.value]);
+  });
+  out.settings = settings;
+  return out;
+}
+
+// ───────────── log (counts only, never personal data) ─────────────
+
+function log_(action, detail) {
+  try {
+    var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Log');
+    if (sh) sh.appendRow([nowIso_(), action, detail]);
+  } catch (e) { /* logging must never break a request */ }
+}
+
+// ───────────── calendar ─────────────
+
+function pad2_(n) { return (n < 10 ? '0' : '') + n; }
+
+function validIso_(s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+
+function isoAdd_(iso, n) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  var d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + n));
+  return d.getUTCFullYear() + '-' + pad2_(d.getUTCMonth() + 1) + '-' + pad2_(d.getUTCDate());
+}
+
+/** Whole days from a to b (b - a). */
+function isoDiff_(a, b) {
+  var pa = /^(\d{4})-(\d{2})-(\d{2})$/.exec(a), pb = /^(\d{4})-(\d{2})-(\d{2})$/.exec(b);
+  return Math.round((Date.UTC(Number(pb[1]), Number(pb[2]) - 1, Number(pb[3])) - Date.UTC(Number(pa[1]), Number(pa[2]) - 1, Number(pa[3]))) / DAY_MS);
+}
+
+function parseDay_(s) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  if (!m) return null;
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+
+function clockDate_() { return new Date(nowMs_()); }
+function todayIso_() { return Utilities.formatDate(clockDate_(), Session.getScriptTimeZone(), 'yyyy-MM-dd'); }
+function isoOf_(date) { return Utilities.formatDate(date, Session.getScriptTimeZone(), 'yyyy-MM-dd'); }
+function rand_() { return Math.random(); }
+
+function getCalendar_() {
+  var found = CalendarApp.getCalendarsByName(CAL_NAME);
+  if (found && found.length) return found[0];
+  return CalendarApp.createCalendar(CAL_NAME);
+}
+
+/** Only events carrying our tag. Anything else in the calendar is never read or touched. */
+function ownEvents_(cal) {
+  var now = nowMs_();
+  var from = new Date(now - 400 * DAY_MS), to = new Date(now + 800 * DAY_MS);
+  return cal.getEvents(from, to).filter(function (ev) { return ev.getTag(TAG_KEY); });
+}
+
+/** 'HH:mm' → { h, m } or null. */
+function parseHm_(s) {
+  var m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(String(s || '').trim());
+  return m ? { h: Number(m[1]), m: Number(m[2]) } : null;
+}
+
+/** Pure: the reminders that should exist. [{ date, kind, hour, minute, day, passed }]. today..today+6, only inside days 1..75. */
+function planReminders_(raw, todayISO, minutesNow) {
+  raw = raw || {};
+  var out = [];
+  var on = raw.remindersOn !== false && raw.remindersOn !== 'false';
+  if (!on || !validIso_(raw.startDate)) return out;
+  var slots = [['morning', parseHm_(raw.reminderMorning)], ['evening', parseHm_(raw.reminderEvening)]];
+  for (var i = 0; i < HORIZON_DAYS; i++) {
+    var d = isoAdd_(todayISO, i);
+    var day = isoDiff_(raw.startDate, d) + 1;
+    if (day < 1 || day > CHALLENGE_DAYS) continue;
+    slots.forEach(function (s) {
+      if (!s[1]) return;
+      out.push({ date: d, kind: s[0], hour: s[1].h, minute: s[1].m, day: day, passed: i === 0 && s[1].h * 60 + s[1].m <= minutesNow });
+    });
+  }
+  return out;
+}
+
+/** A random line for `kind`, never one of the last MEMORY used (remembered in Script Properties). */
+function pickLine_(kind) {
+  var pool = REMINDERS[kind] || [];
+  if (!pool.length) return '';
+  var props = PropertiesService.getScriptProperties();
+  var recent = [];
+  try { recent = JSON.parse(props.getProperty('ROT_' + kind) || '[]'); } catch (e) { recent = []; }
+  if (!Array.isArray(recent)) recent = [];
+  var keep = Math.min(MEMORY, pool.length - 1);
+  recent = recent.slice(Math.max(0, recent.length - keep));
+  var fresh = pool.filter(function (t) { return recent.indexOf(t) < 0; });
+  if (!fresh.length) fresh = pool;
+  var pick = fresh[Math.min(fresh.length - 1, Math.floor(rand_() * fresh.length))];
+  recent.push(pick);
+  props.setProperty('ROT_' + kind, JSON.stringify(recent.slice(-MEMORY)));
+  return pick;
+}
+
+function createReminder_(cal, kind, start, title) {
+  var ev = cal.createEvent(title, start, new Date(start.getTime() + EVENT_MINUTES * 60000));
+  ev.setDescription('Open 75 Steady: ' + APP_URL);
+  ev.setTag(TAG_KEY, '1');
+  ev.setTag(TAG_KIND, kind);
+  ev.removeAllReminders();
+  ev.addPopupReminder(0);
+  return ev;
+}
+
+function startOf_(iso, hour, minute) {
+  var d = parseDay_(iso);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate(), hour, minute || 0, 0);
+}
+
+function hhmm_(date) { return pad2_(date.getHours()) + pad2_(date.getMinutes()); }
+
+/** Brings the calendar in line with the app's state. Idempotent: keeps matching events (same day, kind and time). */
+function calendarSync_(p, doLog) {
+  p = p || {};
+  var created = 0, removed = 0;
+  var cal = getCalendar_();
+  var now = clockDate_();
+  var payload = {};
+  Object.keys(p).forEach(function (key) { if (key !== 'key' && key !== 'action') payload[key] = p[key]; });
+  var plan = planReminders_(payload, todayIso_(), now.getHours() * 60 + now.getMinutes());
+  var want = {};
+  plan.forEach(function (e) { want[e.date + '|' + e.kind + '|' + pad2_(e.hour) + pad2_(e.minute)] = e; });
+  var kept = {};
+
+  ownEvents_(cal).forEach(function (ev) {
+    var kind = ev.getTag(TAG_KIND);
+    if (kind && !ev.isAllDayEvent()) {
+      var start = ev.getStartTime();
+      var key = isoOf_(start) + '|' + kind + '|' + hhmm_(start);
+      if (want[key] && !kept[key]) { kept[key] = true; return; }
+    }
+    ev.deleteEvent(); // stale, moved, duplicate
+    removed++;
+  });
+
+  plan.forEach(function (e) {
+    if (kept[e.date + '|' + e.kind + '|' + pad2_(e.hour) + pad2_(e.minute)] || e.passed) return;
+    var title = pickLine_(e.kind).replace('{day}', String(e.day));
+    createReminder_(cal, e.kind, startOf_(e.date, e.hour, e.minute), title);
+    created++;
+  });
+
+  var props = PropertiesService.getScriptProperties();
+  var on = payload.remindersOn !== false && payload.remindersOn !== 'false';
+  if (on && validIso_(payload.startDate)) props.setProperty('LAST_PAYLOAD', JSON.stringify(payload));
+  else props.deleteProperty('LAST_PAYLOAD');
+  if (doLog) log_('calendar.sync', 'created=' + created + ' removed=' + removed);
+  return { ok: true, created: created, removed: removed };
+}
+
+function installDailyTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'dailyCalendarRefresh') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('dailyCalendarRefresh').timeBased().everyDays(1).atHour(1).create();
+  return 'ok';
+}
+
+/** Runs from the daily trigger: schedules from the last state the app sent, so reminders keep coming (and stop after day 75) without opening the app. */
+function dailyCalendarRefresh() {
+  var raw = PropertiesService.getScriptProperties().getProperty('LAST_PAYLOAD');
+  if (!raw) return 'nothing stored';
+  var p = JSON.parse(raw);
+  var res = withLock_(function () { return calendarSync_(p, false); });
+  log_('daily', 'created=' + res.created + ' removed=' + res.removed);
+  return res;
+}
