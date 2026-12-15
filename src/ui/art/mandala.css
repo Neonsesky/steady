@@ -1,0 +1,36 @@
+/* The mandala. Tokens only; the one gradient is the species foil, defined in the SVG itself. */
+.mdl { display: block; height: auto; aspect-ratio: 1; overflow: visible; max-width: 100%; }
+.mdl [data-spin], .mdl [data-ring], .mdl [data-ambient] { transform-origin: 500px 500px; }
+.mdl.is-playing [data-leaf], .mdl.is-playing [data-petal], .mdl.is-playing [data-ring], .mdl.is-playing [data-spin] { will-change: transform, opacity; }
+
+.mdl__echo-leaf { opacity: 0.4; }
+
+/* Unpressed days: only the outline of a leaf, so the pattern never has holes. */
+.mdl__ghost path { fill: none; stroke: var(--line-strong); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; }
+.mdl__ghost .mdl__ghost-rib { stroke-opacity: 0.6; stroke-width: 0.7; }
+.mdl__ghost--future { opacity: 0.55; }
+
+/* Engraved rules */
+.mdl__hair, .mdl__seeds, .mdl__ticks { fill: none; stroke: var(--gold); stroke-linecap: round; }
+.mdl__hair { stroke-width: 1; stroke-opacity: 0.85; }
+.mdl__hair--fine { stroke-width: 0.45; stroke-opacity: 0.7; }
+.mdl__seeds { stroke-width: 1.8; stroke-opacity: 0.55; }
+.mdl__ticks { stroke-width: 4; stroke-linecap: butt; stroke-opacity: 0.6; }
+
+/* Bud: sage, never gold. */
+.mdl-bud__sepal { fill: var(--sage); fill-opacity: 0.92; stroke: var(--leaf-edge); stroke-width: 1; stroke-linejoin: round; }
+.mdl-bud__sepal--front { fill: color-mix(in srgb, var(--sage) 62%, var(--paper)); }
+.mdl-bud__tip { fill: var(--sage-deep); fill-opacity: 0.8; stroke: var(--leaf-edge); stroke-width: 0.8; }
+.mdl-bud { transform-origin: 0 0; }
+
+/* Bloom: one layer per chapter, inner to outer: sage, blue, cream, rose, gold. */
+.mdl-petal { stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; fill-opacity: 0.97; transform-origin: 0 0; }
+.mdl-layer--1 .mdl-petal { fill: color-mix(in srgb, var(--sage) 88%, var(--paper)); stroke: var(--leaf-edge); }
+.mdl-layer--2 .mdl-petal { fill: color-mix(in srgb, var(--bloom-blue) 82%, var(--paper)); stroke: color-mix(in srgb, var(--bloom-blue) 55%, var(--ink)); stroke-opacity: 0.7; }
+.mdl-layer--3 .mdl-petal { fill: var(--bloom-cream); stroke: color-mix(in srgb, var(--gold-lo) 50%, var(--bloom-cream)); stroke-opacity: 0.8; }
+.mdl-layer--4 .mdl-petal { fill: color-mix(in srgb, var(--rose) 72%, var(--paper)); stroke: var(--rose-ink); stroke-opacity: 0.55; }
+.mdl-layer--5 .mdl-petal { fill: color-mix(in srgb, var(--gold-hi) 86%, var(--paper)); stroke: var(--gold); stroke-opacity: 0.95; }
+.mdl-stamens { transform-origin: 0 0; }
+.mdl-stamens line { stroke: var(--gold); stroke-width: 0.8; }
+.mdl-stamens circle { fill: var(--gold-hi); stroke: var(--gold); stroke-width: 0.7; }
+.mdl-pollen circle { fill: var(--gold); opacity: 0; }

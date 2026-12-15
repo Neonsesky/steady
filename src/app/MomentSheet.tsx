@@ -132,7 +132,7 @@ function ComebackBody({ number, onClose }: { number: number; onClose: () => void
   );
 }
 
-export default function MomentSheet({ moment, onClose }: { moment: Moment; progress?: Progress; onClose: () => void }) {
+export default function MomentSheet({ moment, onClose }: { moment: Exclude<Moment, { kind: 'finale' }>; progress?: Progress; onClose: () => void }) {
   const [open, setOpen] = useState(true);
   useEffect(() => { haptic.steady(); }, []);
   const close = () => { setOpen(false); setTimeout(onClose, 240); };

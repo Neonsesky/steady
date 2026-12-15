@@ -5,6 +5,7 @@ import type { DayScore, Letter } from 'src/core/types';
 import type { Store } from 'src/data/store';
 import { Herbarium } from './Herbarium';
 import { LevelCard } from './LevelCard';
+import { MandalaCard } from './MandalaCard';
 import { SealCabinet } from './SealCabinet';
 import { LettersArchive, type LetterRow } from './Letters';
 import { DaySheet } from './DaySheet';
@@ -78,6 +79,7 @@ export function Journey({ store }: JourneyProps) {
       </header>
 
       <div class="journey__top">
+        <MandalaCard store={store} />
         <LevelCard progress={progress} />
         <section class="herbarium" aria-labelledby="herb-h">
           <div class="section-head">

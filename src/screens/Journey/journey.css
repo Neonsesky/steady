@@ -227,3 +227,17 @@ button.letter-row:hover { background: var(--surface-2); }
 .spec__more-list { display: flex; flex-wrap: wrap; gap: var(--sp-2); list-style: none; margin: 0; padding: 0; }
 .spec__chip { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); padding: 0 var(--sp-3); border-radius: var(--r-control); background: var(--surface-2); }
 .spec__day { margin-top: var(--sp-2); }
+
+/* Your mandala */
+.mandala-card { margin-bottom: var(--sp-4); }
+.mandala-card__btn {
+  display: flex; align-items: center; gap: var(--sp-4); width: 100%; text-align: left;
+  padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg, 16px);
+  background: var(--paper); border: 1px solid var(--line-strong); color: var(--ink);
+}
+.mandala-card__art { flex: none; width: 132px; aspect-ratio: 1; display: block; }
+.mandala-card__art .mdl { width: 100%; }
+.mandala-card__text { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.mandala-card__title { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-4); }
+.mandala-card__meta { color: var(--muted); font-size: var(--fs-1); }
+.mandala-card__open { color: var(--gold-ink); font-size: var(--fs-1); font-weight: var(--fw-medium); margin-top: var(--sp-1); }

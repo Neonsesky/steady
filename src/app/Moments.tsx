@@ -6,6 +6,7 @@ import { route } from './router';
 import { baseline, loadSeen, markShown, pendingMoments, saveSeen, type Moment, type Seen } from './momentLogic';
 
 const MomentSheet = lazy(() => import('./MomentSheet'));
+const MandalaMoment = lazy(() => import('src/screens/Moments/MandalaMoment'));
 
 const COMEBACK_KEY = 'steady-comeback-shown';
 const dayKey = () => new Date().toDateString();
@@ -21,6 +22,18 @@ function markComebackShown() {
 function staged(p: Progress): Moment | null {
   const q = new URLSearchParams(location.search);
   if (q.get('demo') !== '1') return null;
+  const mandala = q.get('mandala');
+  if (mandala) {
+    // ?demo=1&mandala=1..5|finale opens the celebration directly; replay=1 shows it again after a reload.
+    const key = `steady-staged-mandala-${mandala}`;
+    try {
+      if (sessionStorage.getItem(key) && q.get('replay') !== '1') return null;
+      sessionStorage.setItem(key, '1');
+    } catch { /* private mode */ }
+    if (mandala === 'finale') return { kind: 'finale' };
+    const n = Math.round(Number(mandala));
+    return n >= 1 && n <= 5 ? { kind: 'chapter', n } : null;
+  }
   const k = q.get('moment');
   // A staged moment shows once per browser session, so a reload never replays it.
   try {
@@ -30,6 +43,7 @@ function staged(p: Progress): Moment | null {
   if (k === 'seal') return { kind: 'seal', ids: [p.seals.find((s) => s.earned)?.id ?? 'first-steady'] };
   if (k === 'level') return { kind: 'level', level: Math.max(1, p.level) };
   if (k === 'chapter') return { kind: 'chapter', n: 1 };
+  if (k === 'finale') return { kind: 'finale' };
   if (k === 'comeback') return { kind: 'comeback', number: 1 };
   return null;
 }
@@ -71,7 +85,9 @@ export function Moments() {
   if (!current) return null;
   return (
     <Suspense fallback={null}>
-      <MomentSheet moment={current} progress={p} onClose={close} />
+      {current.kind === 'chapter' || current.kind === 'finale'
+        ? <MandalaMoment store={store} mode={current} onClose={close} />
+        : <MomentSheet moment={current} progress={p} onClose={close} />}
     </Suspense>
   );
 }

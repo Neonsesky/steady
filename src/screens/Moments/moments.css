@@ -1,0 +1,67 @@
+/* Chapter celebration, finale and the full-screen mandala. Paper, ink, one gold line. */
+.mdm .sheet__body { padding: var(--sp-8) var(--sp-4) var(--sp-4); display: flex; flex-direction: column; }
+.mdm__stage {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  min-height: 0;
+}
+.mdm .sheet__body { position: relative; }
+.mdm__bed { position: absolute; inset: 0; pointer-events: none; }
+.mdm__bed::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 55%, var(--line-strong) 135%); }
+.mdm__stage > * { z-index: 1; }
+.mdm__art {
+  position: relative;
+  width: min(100%, 62dvh);
+  aspect-ratio: 1;
+  flex: none;
+  cursor: default;
+}
+.mdm__art .mdl { width: 100%; }
+
+.mdm__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  text-align: center;
+  width: min(100%, 420px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity var(--dur-enter) var(--ease), transform var(--dur-enter) var(--ease), visibility 0s linear var(--dur-enter);
+}
+.mdm__text.is-in { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.mdm__title { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-5); text-wrap: balance; }
+.mdm__note { color: var(--ink-2); max-width: 34ch; text-wrap: pretty; }
+.mdm__from { display: block; margin-top: var(--sp-1); color: var(--muted); font-size: var(--fs-1); }
+.mdm__meta { color: var(--muted); font-size: var(--fs-1); }
+.mdm__actions { display: flex; flex-direction: column; gap: var(--sp-2); width: 100%; margin-top: var(--sp-2); }
+
+.mdm__replays { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); margin-top: var(--sp-3); }
+.mdm__chip {
+  min-height: var(--tap);
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-full);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  font-size: var(--fs-1);
+}
+@media (hover: hover) and (pointer: fine) { .mdm__chip:hover { background: var(--surface-2); color: var(--ink); } }
+
+.mdm__skip { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; color: var(--muted); font-size: var(--fs-1); opacity: 0; transition: opacity var(--dur-enter) var(--ease); pointer-events: none; }
+.mdm__skip.is-in { opacity: 0.8; transition-delay: 1800ms; }
+
+@media (min-width: 900px) {
+  .mdm__stage { flex-direction: row; gap: var(--sp-7); }
+  .mdm__art { width: min(62dvh, 60vw); }
+  .mdm__text { width: 360px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mdm__text { transform: none; }
+}

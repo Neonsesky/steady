@@ -125,3 +125,12 @@ Gaps: sloplint still reports FAILs I did not own or fix (missing Hallmark stamp 
 - Decisions: Field Guide ghost cards for ours drop the aria-label (axe label-content-name-mismatch on "Just ours"); the demo needed no change (day 38 collects lily, mallathon, spacers; day 75 all nine).
 - Tests: vitest 228 pass, playwright 22 pass, tsc clean, build ok. Shots: shots/w5b/ (nine sheets at 390 light and 320 dark, contact sheets, Today). tests/shots/w5b.mjs.
 - Gaps: jewel leaf is thin on dark plates (gold veins carry it). Notes are draft copy for Nirsh to rewrite.
+
+## W6 The Mandala
+Built: five-ring mandala from the real specimens (15 leaves + 15-leaf echo via <use>, hairline outlines for unpressed days, gold hairlines + seed rings), chapter moment (~4.5s, text cues at 3.3s) and finale (~10.4s: rings assemble, engraving draws, 5-layer 3/5/8/13/21 bloom, stamens, pollen, outer ring turns once over 20s). Tap skips. Reduced motion: opacity crossfade only.
+- src/ui/art: Mandala.tsx, mandalaGeometry.ts, mandalaMotion.ts (Web Animations, transform/opacity only), FinaleBloom.tsx, mandala.css. src/screens/Moments: MandalaMoment (chapter / finale / full view + replays), wallpaper.ts, useMandalaLeaves.
+- Wired: Moments.tsx renders MandalaMoment for chapter + new 'finale' moment (momentLogic.finaleDue; MomentSheet keeps the chapter review, reachable via "Write your review"). Journey: MandalaCard (frames only drawn rings so it grows). Demo: ?demo=1&mandala=1..5|finale (&replay=1 to re-show).
+- Decisions: bloom has 5 layers (one per chapter colour) rather than 3; bud is sage, gold stays for the finale; wallpaper name uses settings.name, fallback BRAND.userNickname; finale button is the day-75 letter.
+Tests (real): tsc clean; vitest 235/235 (8 new geometry); playwright w6-mandala 6/6 (chapter, finale skip, wallpaper PNG 1290x2796, reduced motion, Journey card + axe, axe moment/finale). Full e2e: 26 pass; w2a-today axe failure pre-exists (same on stash of my work); onboarding flaked once in parallel, passes alone. Initial JS 45.3 KB gz (mandala lazy).
+Perf: headless Chromium here can't hit 60fps even for a trivial rotate (median 50ms); mandala chapter median 33ms, p95 67ms at CPU 1x and 4x. Not a valid mid-phone proof; needs a real-device check.
+Gaps: Journey "Replay the finale" unverified in e2e (demo day=75 doesn't press day 75); WebM/frames in shots/w6; no real-device trace.
