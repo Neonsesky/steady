@@ -20,7 +20,7 @@ Her brief is a feature list. These are the improvements, each one tied to a reas
 | Motivational quotes | **Letters from Nirsh** unlock on days 1, 15, 30, 38 (halfway), 45, 60 and 75, plus a **comeback letter** the first time she returns after a miss. **Notes**: he can drop a short message in the Sheet and it appears on Today | Relatedness is the strongest retention driver for a personal app. Generic quotes are slop |
 | Daily dashboard | **Today** shows one ring, one primary action and her quick-log chips. One-tap logging for every habit | Fewer taps means it gets used every day |
 | Recovery days | **Gentle day** toggle (period, sick, travel, low energy). It swaps the plan to the recovery set and the day still counts | Cycle-aware without being a period app (she has Ketchup) |
-| Body progress | Weight plotted as a **7-day trend line** (daily dots faded). Measurements every 7 days. **Progress photos stay on the phone only**, with a side-by-side compare of day 1 vs now | Daily weight noise demotivates. Photos are private health data |
+| Body progress | Weight plotted as a **7-day trend line** (daily dots faded). Measurements every 7 days. No progress photos (removed: privacy risk) | Daily weight noise demotivates. Photos are private health data |
 | Analytics | **Week review** ritual every 7th day: three numbers, the best habit, the one to nudge, and picking next week's **focus** from 3 options | Reflection plus autonomy (self-determination theory) |
 | Reminders | Google Calendar events from Apps Script: a morning intention and an evening check-in, with times set in Settings | Proven in Ketchup. Free and reliable on iOS, no push server needed |
 | — | **Why statement** set in onboarding, shown on gentle or missed days | Implementation intentions and identity framing |
@@ -51,7 +51,7 @@ This is a reuse of Ketchup's backend shape (`~/Documents/GitHub/ketchup/apps-scr
 - `Notes` (Nirsh → her, shown on Today until dismissed)
 - `Log`
 
-Progress photos never sync. They live in IndexedDB only.
+No photos are stored. The app deletes any old `steady-photos` IndexedDB on launch.
 
 Gamification state (XP, level, streak, grace, seals) is **never stored**. It is derived by pure functions from Logs + Days, so every device agrees and nothing can drift.
 
@@ -67,7 +67,7 @@ Bottom bar on phone, side rail on desktop.
 | **Today** | Day N of 75 and the chapter name. **The sprig ring**: a sage sprig curving into a ring, one leaf per habit, filling as she logs. One line: XP today, then streak, then grace leaves. Habit list as rows. Tap = full. Long-press or chevron opens a sheet: full / minimum / not today, plus value chips (water 250 ml steps, steps quick chips, sleep hour chips). The Gentle day toggle. Today's journal prompt card. A Nirsh note or unlocked letter card when there is one |
 | **Journey** | **The Herbarium**: 75 leaf cells in 5 chapter rows of 15. A full leaf is pressed sage, a partial leaf is an outline with a fill level, a gentle day is a soft leaf, a missed day is a faint outline (never red), and the future is dotted. Tap a day to edit it retroactively (up to 3 days back counts fully, older edits are allowed but marked). Level card. The seals cabinet (earned in gold, locked in debossed blind emboss with their hint). Letters archive |
 | **Move** | Today's plan: training or recovery, following the alternation rule and her schedule. The routine library is seeded with about 12 routines (strength, pilates, walk, yoga flow, mobility, stretch), each with steps. The routine player has an interval timer and a wake lock. Workout log: type, minutes, effort as 1–5 chips, note. The Gua Sha guided timer lives here too |
-| **Progress** | Week/month/all switch. Completion % with a comparison ("vs last week"). One main chart: daily completion line or bars. Per-habit consistency as a ranked list with thin bars. Body: weight trend chart, measurements table, the photos compare slider. Week review entry |
+| **Progress** | Week/month/all switch. Completion % with a comparison ("vs last week"). One main chart: daily completion line or bars. Per-habit consistency as a ranked list with thin bars. Body: weight trend chart, measurements table. Week review entry |
 | **Journal** | Today's guided prompt (75 written prompts, one per day, matched to the chapter theme), 3 gratitude lines, mood and energy chips. Archive with search and a filter by chapter |
 
 Settings is a sheet from the Today header avatar. It covers:

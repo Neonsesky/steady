@@ -17,7 +17,6 @@ export interface BodyEntry { id: string; date: ISODate; weightKg: number | null;
 export interface JournalEntry { date: ISODate /* one per day */; promptId: string; answer: string;
   gratitude: [string, string, string]; updated_at: string; deleted: boolean; }
 export interface Note { id: string; text: string; from: string; created_at: string; dismissed: boolean; updated_at: string; deleted: boolean; }
-export interface Photo { id: string; date: ISODate; pose: 'front'|'side'|'back'; blob: Blob; } // LOCAL ONLY, never synced
 export interface Settings { name: string; startDate: ISODate | null; why: string; trainingDays: number[] /* 0=Sun */;
   theme: 'auto'|'light'|'dark'; weekStartsOn: 0|1; units: 'metric'|'imperial';
   reminderMorning: string /* 'HH:mm' or '' */; reminderEvening: string; remindersOn: boolean;

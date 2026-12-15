@@ -14,7 +14,6 @@ import { MainChart } from './MainChart';
 import { Totals } from './Totals';
 import { BodySection } from './BodySection';
 import { BodySheet } from './BodySheet';
-import { PhotosSection } from './PhotosSection';
 import { WeekBanner, WeekReview, type ReviewData } from './WeekReview';
 import { periodRange, type Period } from './useRange';
 import './progress.css';
@@ -101,7 +100,6 @@ export function Progress({ store }: { store: Store }) {
 
       <div class="pg-grid pg-grid--lower">
         <BodySection body={store.body.value} units={settings.units} today={today} onAdd={() => setSheet('body')} />
-        <PhotosSection today={today} onNote={(m) => showToast(m)} />
       </div>
 
       <Sheet open={sheet === 'body'} onClose={() => setSheet(null)} title={P.addMeasurement}>

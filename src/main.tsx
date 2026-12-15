@@ -6,3 +6,6 @@ import 'src/styles/base.css';
 
 render(<App />, document.getElementById('app')!);
 void startStore();
+
+// Progress photos were removed for privacy; delete any left on the device.
+try { indexedDB.deleteDatabase('steady-photos'); } catch { /* ignore */ }

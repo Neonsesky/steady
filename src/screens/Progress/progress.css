@@ -85,14 +85,6 @@
 .pg-table .u { color: var(--muted); font-size: var(--fs-1); }
 .pg-table__chg { color: var(--ink-2); white-space: nowrap; }
 
-/* photos */
-.pg-privacy { display: flex; align-items: center; gap: var(--sp-2); color: var(--ink-2); font-size: var(--fs-1); margin-bottom: var(--sp-3); }
-.pg-privacy .icon { flex: none; color: var(--sage-ink); }
-.pg-photos { margin-top: var(--sp-4); display: grid; justify-items: start; }
-.pg-photos > * { max-width: 100%; }
-.pg-photos .cs { max-width: 360px; }
-.pg-photos__single { width: 100%; max-width: 360px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-card); background: var(--surface-2); }
-.pg-photos__hint { color: var(--muted); font-size: var(--fs-1); margin-top: var(--sp-2); }
 
 /* body sheet */
 .bsheet__title { font-size: var(--fs-4); }
