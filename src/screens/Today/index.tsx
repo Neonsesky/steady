@@ -18,7 +18,8 @@ import { InstallCard } from './InstallCard';
 import { HabitSheet } from './HabitSheet';
 import { Hero } from './Hero';
 import { LetterSheet } from './LetterSheet';
-import { Strip } from './Strip';
+import { Strip, type StripSpecimens } from './Strip';
+import { useSpecimens } from 'src/screens/Journey/useSpecimens';
 import { fill, todayCopy } from './copy';
 import { levelOf, readToday } from './model';
 import { markSeen, pendingLetter } from './letters';
@@ -65,6 +66,7 @@ function FinishedView({ onLetter }: { onLetter: () => void }) {
 export default function Today() {
   const m = readToday();
   const settings = store.settings.value;
+  const book = useSpecimens(store);
   const [openId, setOpenId] = useState<string | null>(null);
   const [letterId, setLetterId] = useState<string | null>(null);
   const [justDone, setJustDone] = useState(false);
@@ -145,6 +147,15 @@ export default function Today() {
     showToast(on ? t.toast.gentleOn : t.toast.gentleOff, { action: undoAction() });
   };
 
+  const stripSpecimens: StripSpecimens = {
+    idFor: (n) => book.collection.byDay.get(n)?.find((x) => !x.waited)?.id,
+    rareToday: (() => {
+      const first = book.collection.byDay.get(m.dayIndex)?.[0];
+      const spec = first ? book.byId.get(first.id) : undefined;
+      return spec && spec.rarity === 'very-rare' ? spec.name : undefined;
+    })(),
+  };
+
   const leaves = m.habits.map((h) => ({ level: levelOf(m, h), label: h.name }));
 
   return (
@@ -160,7 +171,7 @@ export default function Today() {
           progress={p}
           message={messageFor(m, justDone)}
         />
-        <Strip days={p.days} dayIndex={m.dayIndex} pressToday={justDone} />
+        <Strip days={p.days} dayIndex={m.dayIndex} pressToday={justDone} specimens={stripSpecimens} />
       </div>
 
       <div class="today__list">

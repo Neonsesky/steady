@@ -17,6 +17,7 @@ const SCHEMA = plain(gs.SCHEMA);
 const KIND_TAB = plain(gs.KIND_TAB);
 const PULL_FIELDS = plain(gs.PULL_FIELDS);
 const seedLetters = () => plain(gs.LETTERS_SEED).map((l) => Object.fromEntries(Object.entries(l).map(([k, v]) => [k, String(v)])));
+const seedSpecimens = () => plain(gs.SPECIMENS_SEED).map((l) => Object.fromEntries(Object.entries(l).map(([k, v]) => [k, String(v)])));
 const pad2 = (n) => String(n).padStart(2, '0');
 const localIso = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 
@@ -29,6 +30,7 @@ export function createMock({ key = DEFAULT_KEY, clock = Date.now } = {}) {
     const tables = {};
     for (const name of Object.keys(SCHEMA)) tables[name] = new Map(); // tab → Map(identity → row of text cells)
     for (const l of seedLetters()) tables.Letters.set(l.id, l);
+    for (const l of seedSpecimens()) tables.Specimens.set(l.id, l);
     return { tables, calendar: { calls: [], events: [] }, log: [] };
   };
   const state = fresh();
@@ -108,6 +110,7 @@ export function createMock({ key = DEFAULT_KEY, clock = Date.now } = {}) {
           out[field] = [...state.tables[tab].values()].filter(newer).map((r) => ({ ...toObj(tab, r), server_updated_at: s(r.server_updated_at) }));
         }
         out.letters = [...state.tables.Letters.values()].map((r) => toObj('Letters', r)).sort((a, b) => a.unlock_day - b.unlock_day);
+        out.specimens = [...state.tables.Specimens.values()].map((r) => toObj('Specimens', r));
         out.settings = {};
         for (const [k, v] of state.tables.Settings) if (newer(v)) out.settings[k] = v.value;
         return out;

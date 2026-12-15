@@ -23,9 +23,11 @@ function gas(nowMs = at(TODAY, 7)) {
 const base = (over = {}) => ({ startDate: add(TODAY, -10), reminderMorning: '08:00', reminderEvening: '20:30', remindersOn: true, ...over });
 
 describe('Code.gs: setup, schema, seeds', () => {
-  test('setup creates the ten tabs with headers, text format, a trigger, and seeds Letters once', () => {
+  test('setup creates the eleven tabs with headers, text format, a trigger, and seeds Letters and Specimens once', () => {
     const { g } = gas();
-    assert.deepEqual(Object.keys(g.sheets), ['Habits', 'Logs', 'Days', 'Workouts', 'Body', 'Journal', 'Notes', 'Letters', 'Settings', 'Log']);
+    assert.deepEqual(Object.keys(g.sheets), ['Habits', 'Logs', 'Days', 'Workouts', 'Body', 'Journal', 'Notes', 'Letters', 'Specimens', 'Settings', 'Log']);
+    assert.deepEqual(g.sheets.Specimens.grid[0], ['id', 'day', 'name', 'latin', 'description']);
+    assert.equal(g.sheets.Specimens.grid.length - 1, 40);
     assert.deepEqual(g.sheets.Letters.grid[0], ['id', 'unlock_day', 'kind', 'title', 'body']);
     assert.deepEqual(g.sheets.Habits.grid[0].slice(0, 3), ['id', 'name', 'icon']);
     assert.ok(g.sheets.Habits.grid[0].includes('server_updated_at'));
@@ -40,9 +42,26 @@ describe('Code.gs: setup, schema, seeds', () => {
     assert.equal(g.triggers.length, 1);
   });
 
+  test('Specimens rows edited in the Sheet come back on pull; a new id is a Just-ours row', async () => {
+    const { g, key } = gas();
+    const t = g.sheets.Specimens;
+    const oak = t.grid.findIndex((r) => r[0] === 'oak');
+    t.grid[oak][2] = 'Big old oak';
+    t.grid.push(['lily', '27', 'Lily', 'Lilium nostrum', 'Ours.']);
+    g.ctx.setup();
+    assert.equal(t.grid.length - 1, 41, 'second setup must not reseed');
+    const sp = (await g.call({ key, action: 'pull', since: null })).specimens;
+    assert.equal(sp.find((x) => x.id === 'oak').name, 'Big old oak');
+    assert.deepEqual(sp.find((x) => x.id === 'lily'), { id: 'lily', day: 27, name: 'Lily', latin: 'Lilium nostrum', description: 'Ours.' });
+  });
+
   test('Habits are not seeded server-side', () => {
     const { g } = gas();
     assert.equal(g.sheets.Habits.grid.length, 1);
+  });
+
+  test('Code.gs carries the same specimens as the bundled content', () => {
+    execFileSync('node', [new URL('../inline-specimens.mjs', import.meta.url).pathname, '--check']);
   });
 
   test('Code.gs carries the same letters as letters.seed.json', () => {
@@ -53,7 +72,7 @@ describe('Code.gs: setup, schema, seeds', () => {
     const { g } = gas();
     const out = g.ctx.selfTest();
     assert.ok(!/FAIL/.test(out), out);
-    assert.equal((out.match(/PASS/g) || []).length, 6);
+    assert.equal((out.match(/PASS/g) || []).length, 7);
     assert.equal(g.sheets.Habits.grid.length, 1);
     assert.ok(!g.sheets.Habits.grid.some((r) => r.includes('__selftest__')));
   });

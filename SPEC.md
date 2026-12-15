@@ -152,3 +152,15 @@ Timestamps are ISO UTC. IDs use `crypto.randomUUID()`, except HabitLog, whose id
   - Everything has an accessible name. Herbarium cells get labels like `aria-label="Day 12, Tue 9 Dec, steady, 7 of 8 habits"`.
   - The ring has `role="img"` plus a text equivalent. Charts include a visually hidden data table.
 - Anti-AI look: must pass `node ~/.hermes/shared-skills/hallmark/scripts/sloplint.mjs <file> --scope app` and the greps in DESIGN-BRIEF.
+
+## Specimens (W5)
+
+Every pressed day collects a leaf species for the Herbarium. Core: `src/core/specimens.ts` (pure), copy: `src/content/specimens.ts`, art: `src/ui/art/species/` (lazy chunk).
+
+- 40 built-in species: 5 chapter pools of 6 (common, uncommon, uncommon+, rare flowers, rare with foil edge) and 10 very rare specials on days 1, 7, 15, 21, 30, 38, 50, 60, 66, 75. The Field guide counts these (and any Just-ours leaves).
+- `specimenForDay(day, startDate, ours?)`: a special or Just-ours day always gives that leaf; otherwise `regularForDay` draws from the chapter pool, seeded by the start date, no neighbour repeats, each species at least twice per chapter.
+- `collectSpecimens(days, startDate, ours?)`: pressed (full, steady, gentle) collects the day's leaf. A grace-covered day collects its common leaf. A special on an unpressed day waits and arrives on the next pressed day (`waited: true`, "It waited for you"), alongside that day's own leaf. The herbarium cell shows the first of them.
+- Just-ours tier (`kind: 'ours'`, very rare, foil): no leaves are bundled. Add rows to the Sheet's Specimens tab (id, day, name, latin, description) with a new id and a day that is not a special day; they appear after the next sync. A row with a built-in id overrides that species' text. Art is picked from five foil shapes by a hash of the id.
+- Sheet: tab `Specimens` (id, day, name, latin, description), seeded once from the bundled copy by `setup()`; `pull` returns `specimens` (day numeric). Regenerate the seed with `node apps-script/inline-specimens.mjs` (`--check` in tests).
+- UI: future cells never show art (special days get a 4px gold dot beside the numeral); pressed cell opens the specimen sheet (plate, rarity, name, Latin in italic, description, pressed date, "Day details" button); Journey has a Field guide with chapter filters, found plates and debossed ghosts; Today's strip shows the real leaf pressing, with a "A rare one" line for very rare ones.
+- First open of a very rare leaf plays the foil sheen once (localStorage `steady.specimens.seen`). Motion respects reduced-motion.

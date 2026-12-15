@@ -31,6 +31,9 @@
   --leaf-vein: rgba(79, 95, 73, 0.42);
   --leaf-edge: #6F8167;
   --seal-ink: #80612A;
+  /* pressed-flower accents (chapter 4 on) */
+  --bloom-blue: #8D9DBB;
+  --bloom-cream: #EFE8D6;
   --deboss-hi: rgba(255, 255, 255, 0.95);
   --deboss-lo: rgba(42, 43, 37, 0.26);
   --theme-color: #F5F0E6;

@@ -43,6 +43,8 @@ export interface PullData {
   server_time: string;
   habits?: Habit[]; logs?: HabitLog[]; days?: Day[]; workouts?: Workout[]; body?: BodyEntry[];
   journal?: JournalEntry[]; notes?: Note[]; letters?: Letter[];
+  /** Sheet overrides for the specimen copy (id, day, name, latin, description). */
+  specimens?: { id: string; day?: number | string; name?: string; latin?: string; description?: string }[];
   settings?: Record<string, string>;
 }
 

@@ -110,3 +110,10 @@ Gaps: sloplint still reports FAILs I did not own or fix (missing Hallmark stamp 
 - [Orchestrator → w5] Owner added 8 'reference' leaves (gold, lily, black-gold jewel, Mercedes, BMW, Middlesex, Spacers, marathon). W5b will add them after you — leave room for a 'reference' tier in the Specimen type and Field Guide groups.
 
 - [Orchestrator → w5] Owner: the inside-joke slots should BE his references (gold, lily, jewel, Mercedes, BMW, Middlesex, Spacers, Dubai Mallathon). Do not invent joke placeholders; W5b replaces them.
+
+## W5 Specimens (done)
+- Built: 40 species (30 chapter, 10 specials), plate-quality SVG in a lazy chunk (11 KB gz); Herbarium shows species per pressed cell; SpecimenSheet; Field guide (chapter filters, ghosts); Today strip presses the real leaf + "A rare one" line; Specimens tab in Code.gs (seed, pull, selfTest, mock-server, SETUP.md); SPEC section "Specimens".
+- Decisions: per W5b note, no joke placeholders. Types and Sheet carry a "just-ours" tier (`OURS_SLOTS`, `buildCatalog`, `kind: 'ours'`), empty until rows exist. Therefore the demo shows no joke leaf on day 27 (day 27 is grace-covered in the demo anyway).
+- Decisions: count is 40 built-ins (30 + 10 specials), not 45. Added tokens `--bloom-blue`, `--bloom-cream` to tokens.css for the flower accents. Field guide cards drop aria-label when found so the name matches visible text (axe label-content-name-mismatch). `.journey` grid column is `minmax(0, 1fr)` so the filter row cannot widen the page.
+- Gate: tsc clean, vitest all pass, build ok (initial JS 44.6 KB gz), `node --test apps-script/tests` 75 pass, playwright w5-specimens 4 tests (axe clean), shots in shots/w5/.
+- Gaps: plates are procedural, not hand-traced; several chapter-1 leaves (bay, willow, mint) are close cousins by design. sloplint reports file-scope FAILs for CSS files without a Hallmark stamp or focus-visible rules, same as every other CSS file here.

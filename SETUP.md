@@ -16,7 +16,7 @@ You do this once, from your own Gmail account. Shady never needs to touch it.
 7. At the top, pick the function **setup** and press **Run**. Google asks for permission: **Review permissions → your account → Advanced → Go to 75 Steady (unsafe) → Allow**. (It says unsafe only because you wrote it yourself.)
 8. When it finishes, open **Execution log** at the bottom. Your passphrase is printed there: `Your 75 Steady passphrase ...`. Copy it. It is also saved in **Project Settings → Script Properties → APP_KEY**.
 9. Pick **selfTest** and press **Run**. Every line should say PASS. If one says FAIL, see the table below.
-10. Back in the Sheet you should now see ten tabs: Habits, Logs, Days, Workouts, Body, Journal, Notes, Letters, Settings, Log. Letters already has a few rows.
+10. Back in the Sheet you should now see eleven tabs: Habits, Logs, Days, Workouts, Body, Journal, Notes, Letters, Specimens, Settings, Log. Letters and Specimens already have rows; edit a Specimens row to change a leaf name or description, or add a row with a new id and a day to add a private leaf.
 
 ## 4. Publish it
 11. **Deploy → New deployment**. Click the gear next to "Select type" → **Web app**.

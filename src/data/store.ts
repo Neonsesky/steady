@@ -7,7 +7,7 @@ import { fromCSV, toCSV, type Tables } from './csv';
 import { openDB, memoryDB, type DB } from './db';
 import { buildDemo } from './demo';
 import { Outbox, type Op } from './outbox';
-import { backoffDelay, encodeSetting, mergeRows, mergeSettings, runSync, type SyncState } from './sync';
+import { backoffDelay, encodeSetting, mergeRows, mergeSettings, runSync, type PullData, type SyncState } from './sync';
 
 export const SYNC_DEBOUNCE_MS = 1500;
 export const SYNC_POLL_MS = 60000;
@@ -44,6 +44,7 @@ export function createStore(opts: StoreOptions = {}) {
   const journal = signal<JournalEntry[]>([]);
   const notes = signal<Note[]>([]);
   const letters = signal<Letter[]>(opts.fallbackLetters ?? []);
+  const specimenRows = signal<NonNullable<PullData['specimens']>>([]);
   const settings = signal<Settings>({ ...DEFAULT_SETTINGS });
   const syncState = signal<SyncState>('off');
   const syncMessage = signal('');
@@ -129,6 +130,8 @@ export function createStore(opts: StoreOptions = {}) {
     if (saved) settings.value = { ...DEFAULT_SETTINGS, ...saved };
     const sl = await db.get<Letter[]>('letters');
     if (sl?.length) letters.value = sl;
+    const ss = await db.get<NonNullable<PullData['specimens']>>('specimens');
+    if (ss?.length) specimenRows.value = ss;
     today.value = realDay();
     syncState.value = hasConn() ? 'idle' : 'off';
     ready.value = true;
@@ -286,6 +289,7 @@ export function createStore(opts: StoreOptions = {}) {
       journal.value = mergeRows(journal.value, p.journal, (r) => r.date, pend('journal'));
       notes.value = mergeRows(notes.value, p.notes, (r) => r.id, pend('note'));
       if (p.letters?.length) { letters.value = p.letters; await db.set('letters', p.letters); }
+      if (p.specimens?.length) { specimenRows.value = p.specimens; await db.set('specimens', p.specimens); }
       const pulledSettings = p.settings ? Object.fromEntries(Object.entries(p.settings).filter(([k]) => !outbox.has(`setting:${k}`))) : undefined;
       settings.value = { ...mergeSettings(settings.value, pulledSettings), lastSyncAt: p.server_time };
       await persist('habits', 'logs', 'days', 'workouts', 'body', 'journal', 'notes');
@@ -328,7 +332,7 @@ export function createStore(opts: StoreOptions = {}) {
   }
 
   return {
-    habits, logs, days, workouts, body, journal, notes, letters, settings, progress, syncState, syncMessage, pending, ready,
+    habits, logs, days, workouts, body, journal, notes, letters, specimenRows, settings, progress, syncState, syncMessage, pending, ready,
     today, todayDay, unreadNotes, canUndo, undoLabel,
     init, logHabit, setGentle, setFocusDone, setMood, saveWorkout, saveBody, saveJournal, saveHabit, dismissNote, updateSettings,
     undo, exportCSV, importCSV, syncNow, startAutoSync, resetLocal, db, outbox, isDemo: demo,

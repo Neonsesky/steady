@@ -200,3 +200,4 @@
 .install-card__text { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
 .install-card__title { font-size: var(--fs-2); font-family: var(--font-sans); font-weight: var(--fw-medium); }
 .install-card__actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); margin-left: calc(var(--sp-2) * -1); }
+.strip__rare { margin-top: var(--sp-2); color: var(--gold-ink); font-size: var(--fs-1); }

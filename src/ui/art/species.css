@@ -1,0 +1,72 @@
+/* Pressed specimens. All colour comes from tokens.css; the few muted accents are declared here. */
+.sp {
+  overflow: visible;
+  --sp-leaf: var(--sage);
+  --sp-deep: var(--sage-deep);
+  --sp-line: var(--leaf-edge);
+  --sp-vein: var(--sage-ink);
+  --sp-rose: color-mix(in srgb, var(--rose) 82%, var(--paper));
+  --sp-rose2: var(--rose-ink);
+  --sp-blue: var(--bloom-blue);
+  --sp-cream: var(--bloom-cream);
+  --sp-ink: color-mix(in srgb, var(--ink) 38%, var(--sage-deep));
+  --sp-w: 1.5;
+}
+.sp * { vector-effect: none; }
+.sp path { stroke-linecap: round; stroke-linejoin: round; }
+.sp-fill { fill: var(--sp-leaf); fill-opacity: 0.9; fill-rule: evenodd; }
+.sp-shade { fill: var(--sp-deep); fill-opacity: 0.55; }
+.sp-edge { fill: none; stroke: var(--sp-line); stroke-width: var(--sp-w); }
+.sp-vein { fill: none; stroke: var(--sp-vein); stroke-width: 1.3; stroke-opacity: 0.9; }
+.sp-fine { fill: none; stroke: var(--sp-vein); stroke-width: 0.7; stroke-opacity: 0.55; }
+.sp-stem { fill: none; stroke: var(--sp-line); stroke-width: 2.1; }
+.sp-gold { fill: none; stroke: var(--gold); stroke-width: 1.5; }
+.sp-goldfill { fill: var(--sp-foil, var(--gold)); fill-opacity: 0.92; }
+.sp-rose { fill: var(--sp-rose); fill-opacity: 0.92; }
+.sp-rose2 { fill: var(--sp-rose2); fill-opacity: 0.8; }
+.sp-blue { fill: var(--sp-blue); fill-opacity: 0.92; }
+.sp-cream { fill: var(--sp-cream); fill-opacity: 0.95; }
+.sp-gvein { fill: none; stroke: var(--gold-lo); stroke-width: 1.2; stroke-opacity: 0.95; }
+.sp-silver { fill: color-mix(in srgb, var(--ink) 52%, var(--sage)); fill-opacity: 0.9; }
+.sp-core { fill: var(--gold); }
+.sp-dark { fill: var(--sp-ink); fill-opacity: 0.9; }
+.sp-dot { fill: var(--gold-hi); }
+.sp__shadow path { fill: var(--deboss-lo); fill-opacity: 0.75; stroke: none; }
+.sp__shadow .sp-stem { fill: none; stroke: var(--deboss-lo); stroke-opacity: 0.6; }
+
+/* Row 1 is plain: one tone, a rib and a few veins. Detail arrives chapter by chapter. */
+.sp--t1 .sp-shade { fill-opacity: 0; }
+.sp--t1 .sp-fine { display: none; }
+.sp--t2 .sp-shade { fill-opacity: 0.4; }
+.sp--t2 .sp-fine { stroke-opacity: 0.4; }
+.sp--t4 .sp-edge, .sp--t5 .sp-edge { stroke-width: 1.2; }
+.sp--t5 .sp-fill, .sp--t6 .sp-fill { fill-opacity: 0.84; }
+.sp--t6 .sp-edge { stroke: var(--gold-lo); }
+.sp--t5, .sp--t6 { --sp-line: color-mix(in srgb, var(--gold-lo) 60%, var(--leaf-edge)); }
+
+/* Gentle days: the same plant, quieter. */
+.sp--soft .sp__art { opacity: 0.68; filter: saturate(0.7); }
+
+/* Ghost: an unfound plate, debossed into the paper. */
+.sp--ghost .sp__art { filter: none; }
+.sp--ghost path { fill: none; stroke: none; }
+.sp--ghost .sp-fill, .sp--ghost .sp-silver, .sp--ghost .sp-goldfill, .sp--ghost .sp-cream, .sp--ghost .sp-rose, .sp--ghost .sp-blue {
+  fill: var(--deboss-lo); fill-opacity: 0.55; stroke: var(--deboss-hi); stroke-width: 1; stroke-opacity: 1;
+  paint-order: stroke;
+}
+.sp--ghost .sp-stem { stroke: var(--deboss-lo); stroke-width: 2; stroke-opacity: 0.6; fill: none; }
+
+/* Press: settles from .96, a breath of ink behind it. */
+@keyframes sp-press { from { transform: scale(0.94); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
+.sp--press .sp__art { transform-box: fill-box; transform-origin: 50% 100%; animation: sp-press var(--dur-press) var(--ease) both; }
+
+/* Foil sheen: the gold catches the light once. */
+@keyframes sp-flash {
+  0% { filter: brightness(1); }
+  35% { filter: brightness(1.55) saturate(1.25); }
+  100% { filter: brightness(1); }
+}
+.sp--sheen .sp-gold, .sp--sheen .sp-goldfill, .sp--sheen .sp-core, .sp--sheen .sp-dot { animation: sp-flash 1100ms var(--ease) 280ms both; }
+@media (prefers-reduced-motion: reduce) {
+  .sp--press .sp__art, .sp--sheen .sp-gold, .sp--sheen .sp-goldfill, .sp--sheen .sp-core, .sp--sheen .sp-dot { animation: none; }
+}

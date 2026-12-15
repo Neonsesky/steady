@@ -8,6 +8,13 @@ import { LevelCard } from './LevelCard';
 import { SealCabinet } from './SealCabinet';
 import { LettersArchive, type LetterRow } from './Letters';
 import { DaySheet } from './DaySheet';
+import { FieldGuide } from './FieldGuide';
+import { SpecimenSheet, type SpecimenView } from './SpecimenSheet';
+import { useSpecimens } from './useSpecimens';
+import { specimenCopy } from 'src/content/specimens';
+import { addDays } from 'src/core/dates';
+import { fill } from './labels';
+import type { Specimen } from 'src/core/specimens';
 import { Sheet } from 'src/ui/Sheet';
 import { toastUndo } from 'src/app/undo';
 import './journey.css';
@@ -18,7 +25,27 @@ export function Journey({ store }: JourneyProps) {
   const progress = store.progress.value;
   const [openDay, setOpenDay] = useState<string | null>(null);
   const [openLetter, setOpenLetter] = useState<Letter | null>(null);
+  const [openSpec, setOpenSpec] = useState<SpecimenView | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
+  const book = useSpecimens(store);
+  const dateOf = (n: number) => addDays(book.startDate, n - 1);
+  const viewsFor = (n: number): SpecimenView[] =>
+    (book.collection.byDay.get(n) ?? []).flatMap((item) => {
+      const spec = book.byId.get(item.id);
+      return spec ? [{ item, spec, date: dateOf(n) }] : [];
+    });
+  const openCell = (s: DayScore, el: HTMLElement) => {
+    trigger.current = el;
+    const v = viewsFor(s.dayIndex);
+    if (v.length) setOpenSpec(v[0]); else setOpenDay(s.date);
+  };
+  const openGuide = (sp: Specimen, el: HTMLElement) => {
+    trigger.current = el;
+    for (const [n, list] of book.collection.byDay) {
+      const item = list.find((x) => x.id === sp.id);
+      if (item) { setOpenSpec({ item, spec: sp, date: dateOf(n) }); return; }
+    }
+  };
 
   const rows = useMemo<LetterRow[]>(() => {
     const src = store.letters.value.length ? store.letters.value : bundledLetters;
@@ -60,11 +87,16 @@ export function Journey({ store }: JourneyProps) {
           <Herbarium
             days={progress.days}
             todayIndex={progress.finished ? 76 : progress.dayIndex}
-            onOpen={(s, el) => { trigger.current = el; setOpenDay(s.date); }}
+            book={book}
+            onOpen={openCell}
           />
+          <a class="guide-link" href="#field-guide">
+            {fill(specimenCopy.fieldGuideLink, { n: book.collection.found.size, total: book.catalog.length })}
+          </a>
         </section>
       </div>
 
+      <FieldGuide book={book} onOpen={openGuide} />
       <SealCabinet states={progress.seals} />
       <LettersArchive rows={rows} onOpen={(l, el) => { trigger.current = el; setOpenLetter(l); }} />
 
@@ -74,6 +106,17 @@ export function Journey({ store }: JourneyProps) {
             store={store}
             score={score}
             onChanged={toastUndo}
+          />
+        ) : null}
+      </Sheet>
+
+      <Sheet open={!!openSpec} onClose={() => { setOpenSpec(null); trigger.current?.focus(); }} title={specimenCopy.sheetTitle} tone="paper">
+        {openSpec ? (
+          <SpecimenSheet
+            view={openSpec}
+            others={viewsFor(openSpec.item.day).filter((v) => v.spec.id !== openSpec.spec.id)}
+            onPick={setOpenSpec}
+            onDay={() => { const d = dateOf(openSpec.item.day); setOpenSpec(null); setOpenDay(d); }}
           />
         ) : null}
       </Sheet>

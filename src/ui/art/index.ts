@@ -8,3 +8,5 @@ export { Seal } from './Seal';
 export type { SealProps } from './Seal';
 export { SEAL_IDS } from './sealGlyphs';
 export { leafShape, rng } from './leafGeometry';
+export { Species, loadSpecies, tierOf } from './Species';
+export type { SpeciesProps } from './Species';

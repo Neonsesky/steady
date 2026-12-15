@@ -196,6 +196,16 @@ function suite(label, makeBackend) {
       assert.deepEqual(r.letters.map((l) => l.unlock_day), [...r.letters.map((l) => l.unlock_day)].sort((a, b) => a - b));
     });
 
+    test('specimens are seeded and come back whole, with numeric days', async () => {
+      const r = await call({ action: 'pull', since: null });
+      assert.equal(r.specimens.length, 40);
+      assert.deepEqual(Object.keys(r.specimens[0]).sort(), ['day', 'description', 'id', 'latin', 'name']);
+      const crown = r.specimens.find((x) => x.id === 'sp-crown');
+      assert.equal(crown.day, 75);
+      assert.equal(typeof crown.day, 'number');
+      assert.equal(r.specimens.find((x) => x.id === 'oak').day, 0);
+    });
+
     test('calendar.sync: creates 7 days of events, is idempotent, follows time changes, removes when off', async () => {
       const d = (n) => { const x = new Date(); x.setDate(x.getDate() + n); const p = (v) => String(v).padStart(2, '0'); return `${x.getFullYear()}-${p(x.getMonth() + 1)}-${p(x.getDate())}`; };
       // times chosen so "today" has already passed or not doesn't matter: use 23:58 / 23:59 for deterministic counts

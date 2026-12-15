@@ -6,6 +6,7 @@
   margin-inline: auto;
   padding: var(--sp-5) var(--sp-4) calc(var(--tabbar-h) + var(--safe-bottom) + var(--sp-6));
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-6);
   animation: jy-in var(--dur-enter) var(--ease) both;
 }
@@ -176,3 +177,49 @@ button.letter-row:hover { background: var(--surface-2); }
   transition: transform var(--dur-control) var(--ease);
 }
 .switch.is-on .switch__knob { transform: translateX(22px); }
+
+/* ---- specimens in the herbarium ---- */
+.cell .cell__sp { margin-bottom: var(--sp-3); }
+.cell__hint { display: inline-block; width: 4px; height: 4px; margin-left: var(--sp-1); border-radius: var(--r-full); background: var(--gold); vertical-align: 2px; }
+.guide-link {
+  display: inline-flex; align-items: center; min-height: var(--tap); margin-top: var(--sp-3);
+  color: var(--sage-ink); font-weight: var(--fw-medium); text-decoration: none;
+}
+.guide-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- field guide ---- */
+.guide__help { color: var(--ink-2); font-size: var(--fs-1); margin: calc(var(--sp-2) * -1) 0 var(--sp-3); max-width: var(--measure); }
+.guide__filters { display: flex; gap: var(--sp-2); overflow-x: auto; padding-bottom: var(--sp-2); margin-bottom: var(--sp-3); scrollbar-width: none; }
+.guide__filters::-webkit-scrollbar { display: none; }
+.guide__filters .chip { flex: none; }
+.guide__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); list-style: none; margin: 0; padding: 0; }
+@media (min-width: 560px) { .guide__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .guide__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.gcard {
+  display: grid; justify-items: center; align-content: start; gap: 2px; width: 100%; min-height: 148px;
+  padding: var(--sp-3) var(--sp-2); text-align: center;
+  border-radius: var(--r-card); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
+  transition: background-color var(--dur-control) var(--ease);
+}
+.gcard.is-found:hover { background: var(--surface-2); }
+.gcard.is-ghost { background: var(--surface-2); box-shadow: none; cursor: default; }
+.gcard__art { display: grid; place-items: center; height: 72px; }
+.gcard__name { font-weight: var(--fw-medium); font-size: var(--fs-1); overflow-wrap: anywhere; line-height: 1.25; }
+.gcard.is-ghost .gcard__name { color: var(--ink-2); }
+.gcard__meta { color: var(--muted); font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+
+/* ---- specimen sheet ---- */
+.spec { display: grid; gap: var(--sp-3); justify-items: start; padding-bottom: var(--sp-3); }
+.spec__plate { display: grid; place-items: center; width: 100%; padding: var(--sp-5) var(--sp-4); border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--line); }
+.spec__head { display: grid; gap: 2px; }
+.spec__rarity { color: var(--ink-2); font-size: var(--fs-1); }
+.spec__rarity--very-rare { color: var(--gold-ink); }
+.spec__name { font-size: var(--fs-4); overflow-wrap: anywhere; }
+.spec__latin { font-style: italic; color: var(--ink-2); }
+.spec__rare { color: var(--gold-ink); font-size: var(--fs-1); }
+.spec__desc { max-width: var(--measure); line-height: var(--lh-body); }
+.spec__when { color: var(--muted); font-size: var(--fs-1); }
+.spec__more-h { color: var(--muted); font-size: var(--fs-1); margin-bottom: var(--sp-2); }
+.spec__more-list { display: flex; flex-wrap: wrap; gap: var(--sp-2); list-style: none; margin: 0; padding: 0; }
+.spec__chip { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); padding: 0 var(--sp-3); border-radius: var(--r-control); background: var(--surface-2); }
+.spec__day { margin-top: var(--sp-2); }

@@ -1,7 +1,8 @@
 import { microcopy } from 'src/content/microcopy';
 import { weekday, weekdayShort } from 'src/core/dates';
 import type { DayScore } from 'src/core/types';
-import { Leaf, type LeafState } from 'src/ui/art';
+import { Leaf, Species, type LeafState } from 'src/ui/art';
+import { specimenCopy } from 'src/content/specimens';
 import { todayCopy } from './copy';
 
 const m = microcopy.missed;
@@ -20,7 +21,14 @@ function leafFor(d: DayScore): { state: LeafState; fill?: number; label: string 
 }
 
 /** The last seven days as pressed leaves; today's leaf presses in the moment the day turns steady. */
-export function Strip({ days, dayIndex, pressToday }: { days: DayScore[]; dayIndex: number; pressToday: boolean }) {
+export interface StripSpecimens {
+  /** Species id shown for a pressed day. */
+  idFor: (dayIndex: number) => string | undefined;
+  /** Name of a very rare leaf pressed today, when there is one. */
+  rareToday?: string;
+}
+
+export function Strip({ days, dayIndex, pressToday, specimens }: { days: DayScore[]; dayIndex: number; pressToday: boolean; specimens?: StripSpecimens }) {
   const from = Math.max(1, dayIndex - 6);
   const slice = days.slice(from - 1, dayIndex);
   return (
@@ -33,19 +41,31 @@ export function Strip({ days, dayIndex, pressToday }: { days: DayScore[]; dayInd
           const wd = weekdayShort(weekday(d.date));
           return (
             <li class={`strip__cell${isToday ? ' strip__cell--today' : ''}`} key={d.date}>
-              <Leaf
-                state={l.state}
-                fill={l.fill}
-                size={32}
-                day={d.dayIndex}
-                press={isToday && pressToday}
-                title={`${todayCopy.dayLabel.replace('{n}', String(d.dayIndex))}, ${wd}, ${l.label}`}
-              />
+              {specimens?.idFor(d.dayIndex) ? (
+                <Species
+                  id={specimens.idFor(d.dayIndex)!}
+                  size={30}
+                  soft={d.state === 'gentle'}
+                  press={isToday && pressToday}
+                  sheen={isToday && pressToday && !!specimens.rareToday}
+                  title={`${todayCopy.dayLabel.replace('{n}', String(d.dayIndex))}, ${wd}, ${l.label}`}
+                />
+              ) : (
+                <Leaf
+                  state={l.state}
+                  fill={l.fill}
+                  size={32}
+                  day={d.dayIndex}
+                  press={isToday && pressToday}
+                  title={`${todayCopy.dayLabel.replace('{n}', String(d.dayIndex))}, ${wd}, ${l.label}`}
+                />
+              )}
               <span class="strip__day" aria-hidden="true">{wd}</span>
             </li>
           );
         })}
       </ol>
+      {pressToday && specimens?.rareToday ? <p class="strip__rare" role="status">{specimenCopy.todayRare.replace('{name}', specimens.rareToday)}</p> : null}
     </section>
   );
 }
