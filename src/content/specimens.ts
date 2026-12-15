@@ -58,7 +58,7 @@ export const specimens: SpecimenText[] = [
 export const ours: SpecimenText[] = [
   // Just ours. Draft copy in Nirsh's voice; edit here or on the Sheet's Specimens tab (same id).
   { id: 'lily', day: 18, draft: true, name: 'Lily leaf', latin: 'Lilium dilecta', description: 'A long green leaf holding up the only flower in the house. The leaf is the part that does the work, same as you. I love you.' },
-  { id: 'mallathon', day: 26, draft: true, name: 'Mallathon leaf', latin: 'Folium centrum sex', description: 'Six malls, six early alarms, some very silly step counts and one patch each. Easily the most fun I have had being tired. Sew this one on. Love you.' },
+  { id: 'mallathon', day: 26, draft: true, name: 'Mallathon leaf', latin: 'Folium ambulatorium', description: 'Six malls, six early alarms, some very silly step counts and one patch each. Easily the most fun I have had being tired. Sew this one on. Love you.' },
   { id: 'spacers', day: 34, draft: true, name: 'Spacers leaf', latin: 'Spatium aperta', description: 'Mostly holes, on purpose, and the holes are the whole point. You built a business out of that. I am so proud I tell strangers.' },
   { id: 'middlesex', day: 41, draft: true, name: 'Middlesex leaf', latin: 'Folium lectionis', description: 'Pressed between lecture notes, the only place a leaf cannot escape a three-hour slide deck. Go and get your MSc, then come home and tell me about it slowly.' },
   { id: 'bmw', day: 48, draft: true, name: 'The BMW leaf', latin: 'Rota quadrata', description: 'Four quarters, two blue, two white, and strong opinions about which badge is better. We are not settling it here. I love you either way.' },
