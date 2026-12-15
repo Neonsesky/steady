@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
-  BUILTIN_IDS, POOLS, SPECIALS, buildCatalog, chapterOf, collectSpecimens, kindOf, oursSlots, rarityOf, regularForDay, slotForDay, specimenForDay,
+  BUILTIN_IDS, POOLS, loveNoteFor, SPECIALS, buildCatalog, chapterOf, collectSpecimens, kindOf, oursSlots, rarityOf, regularForDay, slotForDay, specimenForDay,
 } from 'src/core/specimens';
-import { specimens as bundled } from 'src/content/specimens';
+import { specimens as bundled, ours as bundledOurs } from 'src/content/specimens';
+import { loveNotes } from 'src/content/loveNotes';
 import type { DayState } from 'src/core/types';
 
 const START = '2026-10-01';
@@ -142,5 +143,61 @@ describe('buildCatalog', () => {
     expect(oursSlots(cat)).toEqual([{ id: 'lily', day: 27 }]);
     expect(specimenForDay(27, START, oursSlots(cat))).toBe('lily');
     expect(specimenForDay(21, START, oursSlots(cat))).toBe('sp-moonflower');
+  });
+});
+
+describe('Just ours reference leaves', () => {
+  const catalog = buildCatalog([...bundled, ...bundledOurs]);
+  const slots = oursSlots(catalog);
+  const IDS = ['lily', 'mallathon', 'spacers', 'middlesex', 'bmw', 'finsandfurs', 'mercedes', 'jewel', 'goldleaf'];
+
+  it('nine very rare leaves, each on its own day, none on a special day', () => {
+    expect(slots.map((s) => s.id)).toEqual(IDS);
+    expect(slots.map((s) => s.day)).toEqual([18, 26, 34, 41, 48, 52, 57, 64, 72]);
+    const days = [...slots.map((s) => s.day), ...SPECIALS.map((s) => s.day)];
+    expect(new Set(days).size).toBe(days.length);
+    for (const s of slots) {
+      expect(kindOf(s.id)).toBe('ours');
+      expect(rarityOf(s.id)).toBe('very-rare');
+      expect(specimenForDay(s.day, START, slots)).toBe(s.id);
+      expect(chapterOf(s.day)).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('carry copy: name, Latin, a description, and no placeholder text', () => {
+    for (const c of catalog.filter((x) => x.kind === 'ours')) {
+      expect(c.name && c.latin && c.description.length > 40, c.id).toBeTruthy();
+      expect(`${c.name} ${c.description}`).not.toMatch(/mystery|nirsh will tell/i);
+    }
+  });
+
+  it('a reference day that was missed waits for the next pressed day', () => {
+    const c = collectSpecimens(mk({ 26: 'missed' }, 30), START, slots);
+    expect(c.byDay.get(26)?.some((x) => x.id === 'mallathon')).toBeFalsy();
+    const next = c.byDay.get(27) ?? [];
+    expect(next[0]).toMatchObject({ id: 'mallathon', fromDay: 26, waited: true });
+    expect(c.found.has('mallathon')).toBe(true);
+  });
+
+  it('a Sheet row with a reference id overrides its text and keeps its day', () => {
+    const cat = buildCatalog([...bundled, ...bundledOurs], [{ id: 'bmw', name: 'Roundel leaf' }]);
+    const b = cat.find((x) => x.id === 'bmw')!;
+    expect(b.name).toBe('Roundel leaf');
+    expect(b.day).toBe(48);
+    expect(b.description).toBe(bundledOurs.find((o) => o.id === 'bmw')!.description);
+  });
+});
+
+describe('notes from Nirsh', () => {
+  it('75 notes, short, none repeats within a chapter', () => {
+    for (const c of [1, 2, 3, 4, 5] as const) {
+      const notes = Array.from({ length: 15 }, (_, i) => loveNoteFor((c - 1) * 15 + i + 1, loveNotes));
+      expect(new Set(notes).size).toBe(15);
+      for (const n of notes) {
+        expect(n.split(/\s+/).length, n).toBeLessThanOrEqual(18);
+        expect(n).not.toMatch(/[!\u2014\u2019\u201C\u201D]/);
+      }
+    }
+    expect(loveNoteFor(38, loveNotes)).toBe(loveNoteFor(38, loveNotes));
   });
 });

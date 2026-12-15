@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'preact/hooks';
 import { Species } from 'src/ui/art';
 import { rarityWord, specimenCopy as c } from 'src/content/specimens';
+import { loveNotes } from 'src/content/loveNotes';
 import { fmtLong } from 'src/core/dates';
-import type { Collected, Specimen } from 'src/core/specimens';
+import { loveNoteFor, type Collected, type Specimen } from 'src/core/specimens';
 import { fill } from './labels';
 
 const SEEN_KEY = 'steady.specimens.seen';
@@ -43,6 +44,10 @@ export function SpecimenSheet({ view, others, onPick, onDay }: {
       </header>
       {rare ? <p class="spec__rare">{c.rareOneLine}</p> : null}
       <p class="spec__desc">{spec.description}</p>
+      <figure class="spec__note">
+        <figcaption class="spec__note-h">{c.fromNirsh}</figcaption>
+        <p class="spec__note-text">{loveNoteFor(item.day, loveNotes)}</p>
+      </figure>
       <p class="spec__when num">
         {item.waited ? fill(c.waitedLine, { n: item.fromDay }) + ' ' : ''}
         {fill(c.pressedOn, { n: item.day, date: fmtLong(date) })}

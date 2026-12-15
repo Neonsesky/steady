@@ -200,4 +200,9 @@
 .install-card__text { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
 .install-card__title { font-size: var(--fs-2); font-family: var(--font-sans); font-weight: var(--fw-medium); }
 .install-card__actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); margin-left: calc(var(--sp-2) * -1); }
-.strip__rare { margin-top: var(--sp-2); color: var(--gold-ink); font-size: var(--fs-1); }
+.pressed { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-4); align-items: center; margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--line); }
+.pressed__plate { display: grid; place-items: center; padding: var(--sp-2); border-radius: var(--r-control); }
+.pressed__name { font-size: var(--fs-3); font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+.pressed__rare { margin-top: 2px; color: var(--gold-ink); font-size: var(--fs-1); }
+.pressed__note { margin-top: var(--sp-2); color: var(--ink-2); text-wrap: pretty; }
+.pressed__sign { margin-top: var(--sp-1); color: var(--muted); font-size: var(--fs-1); }

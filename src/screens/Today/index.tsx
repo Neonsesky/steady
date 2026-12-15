@@ -19,6 +19,7 @@ import { HabitSheet } from './HabitSheet';
 import { Hero } from './Hero';
 import { LetterSheet } from './LetterSheet';
 import { Strip, type StripSpecimens } from './Strip';
+import { PressedToday } from './Pressed';
 import { useSpecimens } from 'src/screens/Journey/useSpecimens';
 import { fill, todayCopy } from './copy';
 import { levelOf, readToday } from './model';
@@ -156,6 +157,8 @@ export default function Today() {
     })(),
   };
 
+  const todays = book.collection.byDay.get(m.dayIndex)?.[0];
+  const todaySpec = todays ? book.byId.get(todays.id) : undefined;
   const leaves = m.habits.map((h) => ({ level: levelOf(m, h), label: h.name }));
 
   return (
@@ -172,6 +175,7 @@ export default function Today() {
           message={messageFor(m, justDone)}
         />
         <Strip days={p.days} dayIndex={m.dayIndex} pressToday={justDone} specimens={stripSpecimens} />
+        {todaySpec && <PressedToday spec={todaySpec} day={m.dayIndex} fresh={justDone} />}
       </div>
 
       <div class="today__list">

@@ -23,7 +23,10 @@ export type Kind =
   | 'gvein' // darker gold vein, for foil leaves
   | 'silver'
   | 'dark' // deep sage ink: berries, seeds, blotches
-  | 'dot'; // gold speck
+  | 'dot' // gold speck
+  // Just-ours extras
+  | 'goldhammer' | 'ink' | 'inkshade' | 'shine' | 'shinefine' | 'ring' | 'white' | 'rim' | 'rimfine'
+  | 'page' | 'rule' | 'margin' | 'hole' | 'doodle' | 'patch' | 'patchshadow' | 'thread' | 'stitch' | 'teal' | 'fur';
 
 export interface Layer { k: Kind; d: string }
 

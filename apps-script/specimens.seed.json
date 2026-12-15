@@ -214,69 +214,132 @@
     "day": 1,
     "name": "Day-one sprout",
     "latin": "Germen initium",
-    "description": "Two leaves and a lot of nerve. You started, and that was the hard part."
+    "description": "Two leaves and a lot of nerve. You started, and that was the hard part. I love you, and I was already proud on day one."
   },
   {
     "id": "sp-clover4",
     "day": 7,
     "name": "Four-leaf clover",
     "latin": "Trifolium fortunatum",
-    "description": "One week in. People look for these for years and you grew yours on purpose."
+    "description": "One week in. People look for these for years and you grew yours on purpose. Luck is the least of what I love about you."
   },
   {
     "id": "sp-roots",
     "day": 15,
     "name": "Roots",
     "latin": "Radix constans",
-    "description": "End of chapter one. Most of what you have built so far is underground where nobody can see it, which is where it should be."
+    "description": "End of chapter one. Most of what you have built so far is underground where nobody can see it, which is where it should be. I am down there with you, holding the torch."
   },
   {
     "id": "sp-moonflower",
     "day": 21,
     "name": "Moonflower",
     "latin": "Ipomoea lunaris",
-    "description": "Opens at night. Day 21 is also the one where, I am told, a habit starts being a habit."
+    "description": "Opens at night. Day 21 is also the one where, I am told, a habit starts being a habit. I love you in the daylight too, for the record."
   },
   {
     "id": "sp-acorn",
     "day": 30,
     "name": "Acorn",
     "latin": "Glans promissa",
-    "description": "Hard to crack, small enough to lose, and there is a whole oak inside. Thirty days in."
+    "description": "Hard to crack, small enough to lose, and there is a whole oak inside. Thirty days in. I love you, and I would have picked you out of the whole oak."
   },
   {
     "id": "sp-halfway",
     "day": 38,
     "name": "Halfway leaf",
     "latin": "Folium medium",
-    "description": "Day 38 is the middle. One half still green, the other half already gold."
+    "description": "Day 38 is the middle. One half still green, the other half already gold. I love you at both ends of it."
   },
   {
     "id": "sp-fiddlehead",
     "day": 50,
     "name": "Fiddlehead",
     "latin": "Pteridium crescens",
-    "description": "A fern that has not unrolled yet. Day 50 and still in the middle of opening."
+    "description": "A fern that has not unrolled yet. Day 50 and still in the middle of opening. Take as long as you like, I love the slow bits."
   },
   {
     "id": "sp-rosehip",
     "day": 60,
     "name": "Rosehip",
     "latin": "Rosa persistens",
-    "description": "What the rose makes after the petals are gone. It stays on the branch all winter."
+    "description": "What the rose makes after the petals are gone. It stays on the branch all winter. So do I. I love you."
   },
   {
     "id": "sp-honesty",
     "day": 66,
     "name": "Honesty",
     "latin": "Lunaria sincera",
-    "description": "Papery silver pods you can see straight through. A flower named for telling the truth, so tell me how you actually are."
+    "description": "Papery silver pods you can see straight through. A flower named for telling the truth, so tell me how you actually are. I love you either way."
   },
   {
     "id": "sp-crown",
     "day": 75,
     "name": "Laurel crown",
     "latin": "Laurus perfecta",
-    "description": "Day 75. Wear it to dinner. I am booking the table and you are not allowed to bring your phone."
+    "description": "Day 75. Wear it to dinner. I am booking the table and you are not allowed to bring your phone. I love you. Save me the seat next to yours."
+  },
+  {
+    "id": "lily",
+    "day": 18,
+    "name": "Lily leaf",
+    "latin": "Lilium dilecta",
+    "description": "A long green leaf holding up the only flower in the house. The leaf is the part that does the work, same as you. I love you."
+  },
+  {
+    "id": "mallathon",
+    "day": 26,
+    "name": "Mallathon leaf",
+    "latin": "Folium centrum sex",
+    "description": "Six malls, six early alarms, some very silly step counts and one patch each. Easily the most fun I have had being tired. Sew this one on. Love you."
+  },
+  {
+    "id": "spacers",
+    "day": 34,
+    "name": "Spacers leaf",
+    "latin": "Spatium aperta",
+    "description": "Mostly holes, on purpose, and the holes are the whole point. You built a business out of that. I am so proud I tell strangers."
+  },
+  {
+    "id": "middlesex",
+    "day": 41,
+    "name": "Middlesex leaf",
+    "latin": "Folium lectionis",
+    "description": "Pressed between lecture notes, the only place a leaf cannot escape a three-hour slide deck. Go and get your MSc, then come home and tell me about it slowly."
+  },
+  {
+    "id": "bmw",
+    "day": 48,
+    "name": "The BMW leaf",
+    "latin": "Rota quadrata",
+    "description": "Four quarters, two blue, two white, and strong opinions about which badge is better. We are not settling it here. I love you either way."
+  },
+  {
+    "id": "finsandfurs",
+    "day": 52,
+    "name": "Fins and Furs leaf",
+    "latin": "Folium piscis felis",
+    "description": "A leaf that wants to be a fish, with a paw print by the stem, because Mirdif needed both. Every time we pass the shop I want to take one home. Love you."
+  },
+  {
+    "id": "mercedes",
+    "day": 57,
+    "name": "The Mercedes leaf",
+    "latin": "Folium stellatum",
+    "description": "Three points, one ring, a lot of silver. I will keep joking about the car. Still the best thing I will ever drive next to is you."
+  },
+  {
+    "id": "jewel",
+    "day": 64,
+    "name": "Black and gold jewel leaf",
+    "latin": "Ludisia aurea nocturna",
+    "description": "Black velvet, gold veins, a tiny gem at the stem. No idea how a leaf got this fancy. No idea how I got you either. Grateful, every day."
+  },
+  {
+    "id": "goldleaf",
+    "day": 72,
+    "name": "Gold leaf",
+    "latin": "Aurum foliatum",
+    "description": "Beaten thinner than a hair and still holding its shine. Seventy-two days in and so are you. I love you, and I put it on a leaf so you cannot scroll past it."
   }
 ]

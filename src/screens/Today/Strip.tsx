@@ -2,7 +2,6 @@ import { microcopy } from 'src/content/microcopy';
 import { weekday, weekdayShort } from 'src/core/dates';
 import type { DayScore } from 'src/core/types';
 import { Leaf, Species, type LeafState } from 'src/ui/art';
-import { specimenCopy } from 'src/content/specimens';
 import { todayCopy } from './copy';
 
 const m = microcopy.missed;
@@ -65,7 +64,6 @@ export function Strip({ days, dayIndex, pressToday, specimens }: { days: DayScor
           );
         })}
       </ol>
-      {pressToday && specimens?.rareToday ? <p class="strip__rare" role="status">{specimenCopy.todayRare.replace('{name}', specimens.rareToday)}</p> : null}
     </section>
   );
 }

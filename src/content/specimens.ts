@@ -42,23 +42,31 @@ export const specimens: SpecimenText[] = [
   { id: 'edelweiss', name: 'Edelweiss', latin: 'Leontopodium altum', description: 'Grows on mountain ledges where almost nothing else does. People used to climb for it. You climbed.' },
   { id: 'goldginkgo', name: 'Golden ginkgo', latin: 'Ginkgo aurata', description: 'Every ginkgo drops all its leaves in a single day, all at once, in gold. A tidy ending.' },
   // Specials: very rare, fixed days
-  { id: 'sp-sprout', name: 'Day-one sprout', latin: 'Germen initium', description: 'Two leaves and a lot of nerve. You started, and that was the hard part.' },
-  { id: 'sp-clover4', name: 'Four-leaf clover', latin: 'Trifolium fortunatum', description: 'One week in. People look for these for years and you grew yours on purpose.' },
-  { id: 'sp-roots', name: 'Roots', latin: 'Radix constans', description: 'End of chapter one. Most of what you have built so far is underground where nobody can see it, which is where it should be.' },
-  { id: 'sp-moonflower', name: 'Moonflower', latin: 'Ipomoea lunaris', description: 'Opens at night. Day 21 is also the one where, I am told, a habit starts being a habit.' },
-  { id: 'sp-acorn', name: 'Acorn', latin: 'Glans promissa', description: 'Hard to crack, small enough to lose, and there is a whole oak inside. Thirty days in.' },
-  { id: 'sp-halfway', name: 'Halfway leaf', latin: 'Folium medium', description: 'Day 38 is the middle. One half still green, the other half already gold.' },
-  { id: 'sp-fiddlehead', name: 'Fiddlehead', latin: 'Pteridium crescens', description: 'A fern that has not unrolled yet. Day 50 and still in the middle of opening.' },
-  { id: 'sp-rosehip', name: 'Rosehip', latin: 'Rosa persistens', description: 'What the rose makes after the petals are gone. It stays on the branch all winter.' },
-  { id: 'sp-honesty', name: 'Honesty', latin: 'Lunaria sincera', description: 'Papery silver pods you can see straight through. A flower named for telling the truth, so tell me how you actually are.' },
-  { id: 'sp-crown', name: 'Laurel crown', latin: 'Laurus perfecta', description: 'Day 75. Wear it to dinner. I am booking the table and you are not allowed to bring your phone.' },
+  { id: 'sp-sprout', name: 'Day-one sprout', latin: 'Germen initium', description: 'Two leaves and a lot of nerve. You started, and that was the hard part. I love you, and I was already proud on day one.' },
+  { id: 'sp-clover4', name: 'Four-leaf clover', latin: 'Trifolium fortunatum', description: 'One week in. People look for these for years and you grew yours on purpose. Luck is the least of what I love about you.' },
+  { id: 'sp-roots', name: 'Roots', latin: 'Radix constans', description: 'End of chapter one. Most of what you have built so far is underground where nobody can see it, which is where it should be. I am down there with you, holding the torch.' },
+  { id: 'sp-moonflower', name: 'Moonflower', latin: 'Ipomoea lunaris', description: 'Opens at night. Day 21 is also the one where, I am told, a habit starts being a habit. I love you in the daylight too, for the record.' },
+  { id: 'sp-acorn', name: 'Acorn', latin: 'Glans promissa', description: 'Hard to crack, small enough to lose, and there is a whole oak inside. Thirty days in. I love you, and I would have picked you out of the whole oak.' },
+  { id: 'sp-halfway', name: 'Halfway leaf', latin: 'Folium medium', description: 'Day 38 is the middle. One half still green, the other half already gold. I love you at both ends of it.' },
+  { id: 'sp-fiddlehead', name: 'Fiddlehead', latin: 'Pteridium crescens', description: 'A fern that has not unrolled yet. Day 50 and still in the middle of opening. Take as long as you like, I love the slow bits.' },
+  { id: 'sp-rosehip', name: 'Rosehip', latin: 'Rosa persistens', description: 'What the rose makes after the petals are gone. It stays on the branch all winter. So do I. I love you.' },
+  { id: 'sp-honesty', name: 'Honesty', latin: 'Lunaria sincera', description: 'Papery silver pods you can see straight through. A flower named for telling the truth, so tell me how you actually are. I love you either way.' },
+  { id: 'sp-crown', name: 'Laurel crown', latin: 'Laurus perfecta', description: 'Day 75. Wear it to dinner. I am booking the table and you are not allowed to bring your phone. I love you. Save me the seat next to yours.' },
 ];
 
-/**
- * Just-ours leaves (the couple's references) go here, or on the Sheet's Specimens tab. Each needs a
- * `day` that is not a special day. Empty until Nirsh fills them in.
- */
-export const ours: SpecimenText[] = [];
+/** Just ours: the couple's references. Very rare, one fixed day each, never on a special day. */
+export const ours: SpecimenText[] = [
+  // Just ours. Draft copy in Nirsh's voice; edit here or on the Sheet's Specimens tab (same id).
+  { id: 'lily', day: 18, draft: true, name: 'Lily leaf', latin: 'Lilium dilecta', description: 'A long green leaf holding up the only flower in the house. The leaf is the part that does the work, same as you. I love you.' },
+  { id: 'mallathon', day: 26, draft: true, name: 'Mallathon leaf', latin: 'Folium centrum sex', description: 'Six malls, six early alarms, some very silly step counts and one patch each. Easily the most fun I have had being tired. Sew this one on. Love you.' },
+  { id: 'spacers', day: 34, draft: true, name: 'Spacers leaf', latin: 'Spatium aperta', description: 'Mostly holes, on purpose, and the holes are the whole point. You built a business out of that. I am so proud I tell strangers.' },
+  { id: 'middlesex', day: 41, draft: true, name: 'Middlesex leaf', latin: 'Folium lectionis', description: 'Pressed between lecture notes, the only place a leaf cannot escape a three-hour slide deck. Go and get your MSc, then come home and tell me about it slowly.' },
+  { id: 'bmw', day: 48, draft: true, name: 'The BMW leaf', latin: 'Rota quadrata', description: 'Four quarters, two blue, two white, and strong opinions about which badge is better. We are not settling it here. I love you either way.' },
+  { id: 'finsandfurs', day: 52, draft: true, name: 'Fins and Furs leaf', latin: 'Folium piscis felis', description: 'A leaf that wants to be a fish, with a paw print by the stem, because Mirdif needed both. Every time we pass the shop I want to take one home. Love you.' },
+  { id: 'mercedes', day: 57, draft: true, name: 'The Mercedes leaf', latin: 'Folium stellatum', description: 'Three points, one ring, a lot of silver. I will keep joking about the car. Still the best thing I will ever drive next to is you.' },
+  { id: 'jewel', day: 64, draft: true, name: 'Black and gold jewel leaf', latin: 'Ludisia aurea nocturna', description: 'Black velvet, gold veins, a tiny gem at the stem. No idea how a leaf got this fancy. No idea how I got you either. Grateful, every day.' },
+  { id: 'goldleaf', day: 72, draft: true, name: 'Gold leaf', latin: 'Aurum foliatum', description: 'Beaten thinner than a hair and still holding its shine. Seventy-two days in and so are you. I love you, and I put it on a leaf so you cannot scroll past it.' },
+];
 
 export const rarityWord: Record<Rarity, string> = {
   common: 'Common',
@@ -75,11 +83,12 @@ export const specimenCopy = {
   foundCount: '{n} of {total} found',
   filterAll: 'All',
   filterSpecial: 'Very rare',
+  filterOurs: 'Just ours',
   unfoundName: '?',
   unfoundHint: 'Found in chapter {n}, {name}',
   unfoundSpecial: 'Waits for a special day',
-  unfoundOurs: 'A private one',
-  unfoundOursHint: 'Only the two of you know where this one grows',
+  unfoundOurs: 'Just ours',
+  unfoundOursHint: 'Only the two of us know where this one grows',
   rareOne: 'A rare one',
   rareOneLine: 'A rare one. Look at the gold.',
   waited: 'It waited for you',
@@ -95,4 +104,6 @@ export const specimenCopy = {
   todayPressed: 'Pressed: {name}',
   todayRare: 'A rare one: {name}',
   keepLooking: 'Not found yet',
+  fromNirsh: 'From Nirsh',
+  guideFooter: 'Every leaf in here is one I am proud of you for. Nirsh',
 } as const;

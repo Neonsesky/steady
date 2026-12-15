@@ -11,6 +11,9 @@
   --sp-cream: var(--bloom-cream);
   --sp-ink: color-mix(in srgb, var(--ink) 38%, var(--sage-deep));
   --sp-w: 1.5;
+  --sp-thread: color-mix(in srgb, var(--rose-ink) 55%, #8A6FB0);
+  --sp-teal: color-mix(in srgb, var(--sage) 45%, #5D9C9A);
+  --sp-fur: color-mix(in srgb, var(--gold-lo) 55%, #5A3F2E);
 }
 .sp * { vector-effect: none; }
 .sp path { stroke-linecap: round; stroke-linejoin: round; }
@@ -31,6 +34,27 @@
 .sp-core { fill: var(--gold); }
 .sp-dark { fill: var(--sp-ink); fill-opacity: 0.9; }
 .sp-dot { fill: var(--gold-hi); }
+/* Just ours */
+.sp-goldhammer { fill: var(--gold-lo); fill-opacity: 0.28; }
+.sp-ink { fill: #1E221D; fill-opacity: 0.96; }
+.sp-inkshade { fill: #000; fill-opacity: 0.28; }
+.sp-shine { fill: color-mix(in srgb, var(--paper) 92%, white); }
+.sp-shinefine { fill: none; stroke: color-mix(in srgb, var(--paper) 88%, white); stroke-width: 0.8; stroke-opacity: 0.6; }
+.sp-ring { fill: none; stroke: color-mix(in srgb, var(--paper) 92%, white); stroke-width: 1.5; }
+.sp-white { fill: #F1F0EA; fill-opacity: 0.96; }
+.sp-rim { fill: none; stroke: #23272A; stroke-width: 2.4; }
+.sp-rimfine { fill: none; stroke: #23272A; stroke-width: 0.5; stroke-opacity: 0.5; }
+.sp-page { fill: var(--bloom-cream); fill-opacity: 0.98; }
+.sp-rule { fill: none; stroke: var(--bloom-blue); stroke-width: 0.7; stroke-opacity: 0.8; }
+.sp-margin { fill: none; stroke: var(--rose); stroke-width: 0.8; stroke-opacity: 0.8; }
+.sp-hole { fill: var(--paper); stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 0.6; }
+.sp-doodle { fill: none; stroke: var(--bloom-blue); stroke-width: 1; stroke-opacity: 0.85; }
+.sp-patchshadow { fill: #000; fill-opacity: 0.22; }
+.sp-patch { fill: var(--bloom-cream); fill-opacity: 0.98; }
+.sp-thread { fill: none; stroke: var(--sp-thread); stroke-width: 1.15; }
+.sp-stitch { fill: none; stroke: var(--sp-thread); stroke-width: 0.8; stroke-dasharray: 2 1.5; }
+.sp-teal { fill: var(--sp-teal); fill-opacity: 0.92; }
+.sp-fur { fill: var(--sp-fur); fill-opacity: 0.95; }
 .sp__shadow path { fill: var(--deboss-lo); fill-opacity: 0.75; stroke: none; }
 .sp__shadow .sp-stem { fill: none; stroke: var(--deboss-lo); stroke-opacity: 0.6; }
 
@@ -50,7 +74,8 @@
 /* Ghost: an unfound plate, debossed into the paper. */
 .sp--ghost .sp__art { filter: none; }
 .sp--ghost path { fill: none; stroke: none; }
-.sp--ghost .sp-fill, .sp--ghost .sp-silver, .sp--ghost .sp-goldfill, .sp--ghost .sp-cream, .sp--ghost .sp-rose, .sp--ghost .sp-blue {
+.sp--ghost .sp-rule, .sp--ghost .sp-margin, .sp--ghost .sp-hole, .sp--ghost .sp-doodle, .sp--ghost .sp-patchshadow, .sp--ghost .sp-thread, .sp--ghost .sp-stitch, .sp--ghost .sp-shine, .sp--ghost .sp-ring, .sp--ghost .sp-rim, .sp--ghost .sp-rimfine { display: none; }
+.sp--ghost .sp-ink, .sp--ghost .sp-white, .sp--ghost .sp-page, .sp--ghost .sp-teal, .sp--ghost .sp-patch, .sp--ghost .sp-fill, .sp--ghost .sp-silver, .sp--ghost .sp-goldfill, .sp--ghost .sp-cream, .sp--ghost .sp-rose, .sp--ghost .sp-blue {
   fill: var(--deboss-lo); fill-opacity: 0.55; stroke: var(--deboss-hi); stroke-width: 1; stroke-opacity: 1;
   paint-order: stroke;
 }

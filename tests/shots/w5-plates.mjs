@@ -24,8 +24,9 @@ const rows = [
   ['cherry', 'pansy', 'cornflower', 'jasmine', 'chamomile', 'rose'],
   ['goldmaple', 'silverfern', 'desertrose', 'lotus', 'edelweiss', 'goldginkgo'],
   ['sp-sprout', 'sp-clover4', 'sp-roots', 'sp-moonflower', 'sp-acorn', 'sp-halfway'],
-  ['sp-fiddlehead', 'sp-rosehip', 'sp-honesty', 'sp-crown', 'ours-a', 'ours-b'],
-  ['ours-c', 'ours-d', 'ours-e'],
+  ['sp-fiddlehead', 'sp-rosehip', 'sp-honesty', 'sp-crown'],
+  ['goldleaf', 'lily', 'jewel', 'mercedes', 'bmw', 'middlesex'],
+  ['spacers', 'mallathon', 'finsandfurs'],
 ];
 const tier = (id) => rows.findIndex((r) => r.includes(id)) + 1;
 const cell = (id) => {

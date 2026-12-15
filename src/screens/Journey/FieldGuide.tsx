@@ -6,10 +6,10 @@ import { fill } from './labels';
 import type { Specimen } from 'src/core/specimens';
 import type { SpecimenBook } from './useSpecimens';
 
-type Filter = 'all' | 1 | 2 | 3 | 4 | 5 | 'rare';
+type Filter = 'all' | 1 | 2 | 3 | 4 | 5 | 'rare' | 'ours';
 
 const matches = (s: Specimen, f: Filter) =>
-  f === 'all' ? true : f === 'rare' ? s.kind !== 'regular' : s.chapter === f;
+  f === 'all' ? true : f === 'rare' ? s.kind === 'special' : f === 'ours' ? s.kind === 'ours' : s.chapter === f;
 
 /** Every leaf the book can hold. Found ones are drawn; the rest are debossed silhouettes with a hint. */
 export function FieldGuide({ book, onOpen }: { book: SpecimenBook; onOpen: (s: Specimen, trigger: HTMLElement) => void }) {
@@ -21,6 +21,7 @@ export function FieldGuide({ book, onOpen }: { book: SpecimenBook; onOpen: (s: S
     { v: 'all', label: c.filterAll },
     ...chapters.map((ch) => ({ v: ch.n as Filter, label: ch.name })),
     { v: 'rare', label: c.filterSpecial },
+    { v: 'ours', label: c.filterOurs },
   ];
   return (
     <section class="guide" aria-labelledby="guide-h" id="field-guide">
@@ -46,7 +47,7 @@ export function FieldGuide({ book, onOpen }: { book: SpecimenBook; onOpen: (s: S
                 type="button"
                 class={`gcard${got ? ' is-found' : ' is-ghost'}`}
                 disabled={!got}
-                aria-label={got ? undefined : `Not found yet. ${hint}`}
+                aria-label={got || s.kind === 'ours' ? undefined : `Not found yet. ${hint}`}
                 data-found={got ? '1' : '0'}
                 onClick={(e) => onOpen(s, e.currentTarget)}
               >
@@ -58,6 +59,7 @@ export function FieldGuide({ book, onOpen }: { book: SpecimenBook; onOpen: (s: S
           );
         })}
       </ul>
+      <p class="guide__footer" data-testid="guide-footer">{c.guideFooter}</p>
     </section>
   );
 }

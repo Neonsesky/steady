@@ -190,11 +190,11 @@ export function collectSpecimens(days: readonly DayLike[], startDate: ISODate, o
 
 // ---------- catalog (bundled copy + Sheet overrides) ----------
 
-export interface SpecimenText { id: string; name: string; latin: string; description: string; /** Just-ours leaves only: the day they sit on. */ day?: number }
+export interface SpecimenText { id: string; name: string; latin: string; description: string; /** Just-ours leaves only: the day they sit on. */ day?: number; /** Bundled placeholder copy, still Nirsh's to edit. */ draft?: boolean }
 /** One row of the Sheet's Specimens tab. */
 export interface SpecimenRow { id: string; day?: number | string; name?: string; latin?: string; description?: string }
 
-export interface Specimen extends Omit<SpecimenText, 'day'> {
+export interface Specimen extends Omit<SpecimenText, 'day' | 'draft'> {
   kind: SpecimenKind;
   rarity: Rarity;
   chapter: 1 | 2 | 3 | 4 | 5 | null;
@@ -217,7 +217,7 @@ export function buildCatalog(base: readonly SpecimenText[], rows: readonly Speci
     const prev = text.get(id);
     const merged: SpecimenText = {
       id,
-      name: clean(r.name) || prev?.name || 'A private one',
+      name: clean(r.name) || prev?.name || 'Just ours',
       latin: clean(r.latin) || prev?.latin || '',
       description: clean(r.description) || prev?.description || '',
     };
@@ -236,14 +236,25 @@ export function buildCatalog(base: readonly SpecimenText[], rows: readonly Speci
   for (const id of BUILTIN_IDS) {
     const t = text.get(id);
     if (!t) continue;
-    out.push({ ...t, kind: kindOf(id), rarity: rarityOf(id), chapter: chapterOfSpecies(id), day: dayOfSlot(id) });
+    out.push({ id: t.id, name: t.name, latin: t.latin, description: t.description, kind: kindOf(id), rarity: rarityOf(id), chapter: chapterOfSpecies(id), day: dayOfSlot(id) });
   }
   for (const o of ours.sort((a, b) => a.day - b.day)) {
-    out.push({ ...text.get(o.id)!, kind: 'ours', rarity: 'very-rare', chapter: null, day: o.day });
+    const ot = text.get(o.id)!;
+    out.push({ id: ot.id, name: ot.name, latin: ot.latin, description: ot.description, kind: 'ours', rarity: 'very-rare', chapter: null, day: o.day });
   }
   return out;
 }
 
 export function oursSlots(catalog: readonly Specimen[]): SlotDay[] {
   return catalog.filter((c) => c.kind === 'ours' && c.day).map((c) => ({ id: c.id, day: c.day as number }));
+}
+
+// ---------- notes from Nirsh ----------
+
+/** The note for a pressed day: 15 per chapter, picked by the day's place in its chapter, so none repeats within one. */
+export function loveNoteFor(day: number, notes: Record<1 | 2 | 3 | 4 | 5, readonly string[]>): string {
+  const d = clampDay(day);
+  const c = chapterOf(d);
+  const list = notes[c];
+  return list[(d - (c - 1) * 15 - 1) % list.length] ?? '';
 }
