@@ -67,7 +67,7 @@ No hue gradients. A gold foil is the only gradient allowed: a tone-only sheen wi
 ## Copy (humanizer + unslop)
 - Plain, warm and specific. No exclamation marks in UI chrome, no hype words, no "Welcome back 👋". The Today title is "Day 38 · Strength".
 - Missed days are never shamed: "Yesterday's leaf is still there. Pick up today."
-- Letters and notes from Nirsh: written in his voice, short, warm and a little playful, in first person, signed "N". Drafts are flagged in `content/letters.ts` with `draft: true` so he can swap in his own words.
+- Letters and notes from Nirsh: written in his voice, short, warm and a little playful, in first person, signed "Nirsh". Running thread: he asks for her attention too — he hopes the app never takes time away from them and that she keeps showing up for "us" as well as herself. Say it warmly and playfully, never as guilt. Drafts are flagged in `content/letters.ts` with `draft: true` so he can swap in his own words.
 - Numbers use one format: "2.5 L", "10,000 steps", "7 h 30 m".
 
 ## Verification greps (every wave)

@@ -137,7 +137,7 @@ export function buildDemo(real: ISODate, day = 38): DemoData {
   }
 
   const notes: Note[] = N >= 2 ? [{
-    id: 'note-demo-1', text: 'Thirty-eight days in. I noticed you came back after the tough ones. That is the whole thing. Proud of you.',
+    id: 'note-demo-1', text: 'Thirty-eight days in. I noticed you came back after the tough ones. Proud of you. Now put the phone down and come say hi.',
     from: 'Nirsh', created_at: stamp(addDays(today, -1)), dismissed: false, updated_at: stamp(addDays(today, -1)), deleted: false,
   }] : [];
 

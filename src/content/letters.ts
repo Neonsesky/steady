@@ -28,9 +28,11 @@ I'm not asking for perfect days. Showing up a little is enough, even if that's t
 
 You already did the hard part today, which was deciding. After this it's Tuesday, then Wednesday, then Thursday.
 
+One thing before you go. This app is going to get a bit of your attention every day now, and I'd like some too. If it ever starts eating into our time, close it and come find me. I want you showing up for yourself, and I hope you keep showing up for us too.
+
 Go press your first leaf. I'll be around.
 
-N`,
+Nirsh`,
     draft: true,
   },
   {
@@ -47,9 +49,9 @@ Nobody gets to day 15 on motivation. You get here by doing the plain version on 
 
 Chapter two is rhythm: same time, same cup. It's less exciting than chapter one and it suits you better.
 
-Proud of you. Drink some water.
+Proud of you. Drink some water, then text me. I miss you a little when you're busy being disciplined.
 
-N`,
+Nirsh`,
     draft: true,
   },
   {
@@ -66,9 +68,11 @@ Around now the newness wears off and the finish line is still a long way off. If
 
 Chapter three is strength. Yours is already showing, mostly in places a scale can't reach.
 
+A month of mornings for you. Can I have an evening? Put the phone down tonight and do something with me, just us. As far as I'm concerned, that counts as a gentle day.
+
 See you on day 38.
 
-N`,
+Nirsh`,
     draft: true,
   },
   {
@@ -87,7 +91,7 @@ Thirty-seven days behind you and thirty-seven ahead. The first half was the one 
 
 Take a slow walk today with no steps target and look around.
 
-N`,
+Nirsh`,
     draft: true,
   },
   {
@@ -104,7 +108,9 @@ Somewhere along the way this stopped being "the challenge" and became "my mornin
 
 Next is Bloom, the chapter about liking yourself a bit more. It sounds soft, and it's the hardest one. I think you're ready for it.
 
-N`,
+I'd like to be in that chapter. Leave a little room for me in it.
+
+Nirsh`,
     draft: true,
   },
   {
@@ -121,9 +127,11 @@ Fifteen days left. Keep it familiar: the easy version of everything is plenty. L
 
 You've changed more than the app can count. When you get a minute, read your day-1 answers next to your day-60 ones. I think you'll laugh, and then you might tear up a little.
 
+Also, I've been very patient. Dinner this week, my treat, no step count.
+
 Almost there.
 
-N`,
+Nirsh`,
     draft: true,
   },
   {
@@ -140,9 +148,11 @@ Flip back through it. Each leaf is a day you chose yourself, the soft ones and t
 
 Thank you for letting me build this for you. Watching you use it has been the best part.
 
-The book stays, and so do I. Take a day off from tracking if you want one. You've earned it.
+You kept showing up for yourself for 75 days. I hope you keep showing up for us like that too, on the plain days as well as the good ones. That's the only streak I care about.
 
-N`,
+The book stays, and so do I. Take a day off from tracking if you want one. Spend it with me.
+
+Nirsh`,
     draft: true,
   },
   {
@@ -161,7 +171,7 @@ Do the small version today: a glass of water, a walk, one line in the journal. T
 
 Glad you're back.
 
-N`,
+Nirsh`,
     draft: true,
   },
   {
@@ -178,7 +188,9 @@ Anyone can start fresh on a morning when they feel great. Coming back on a flat 
 
 Keep today light. Pick the easiest version of each habit and tick it off. Tomorrow can be bigger.
 
-N`,
+And if you were away because you were with me, I'm not sorry about that at all.
+
+Nirsh`,
     draft: true,
   },
   {
@@ -195,7 +207,7 @@ Habits grow out of people who return, a little less surprised each time. I'd rat
 
 Press today's leaf. Nobody needs an apology, me included.
 
-N`,
+Nirsh`,
     draft: true,
   },
   {
@@ -210,11 +222,11 @@ You're on the other side of it. Today may feel a bit strange, the way the mornin
 
 My suggestion: keep the habits that feel like yours and loosen the ones that don't. Your book and all your seals stay here, and you can begin another 75 whenever you like, with the same gentle rules.
 
-Rest first. Water, a walk, a good meal.
+Rest first. Water, a walk, a good meal. Have the meal with me.
 
 Thank you again for letting me be part of it.
 
-N`,
+Nirsh`,
     draft: true,
   },
 ];
