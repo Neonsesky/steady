@@ -449,7 +449,7 @@ var SPECIMENS_SEED = [
     "id": "mallathon",
     "day": 26,
     "name": "Mallathon leaf",
-    "latin": "Folium centrum sex",
+    "latin": "Folium ambulatorium",
     "description": "Six malls, six early alarms, some very silly step counts and one patch each. Easily the most fun I have had being tired. Sew this one on. Love you."
   },
   {
