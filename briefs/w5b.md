@@ -1,0 +1,29 @@
+You are a Sonnet build worker on **75 Steady** at /Users/nirsh/Documents/GitHub/steady (cd there first).
+Read, in order: STATUS.md (all sections + Requests, if it exists), SPEC.md (binding, esp. §0 house rules: HEADLESS ONLY, never `open` anything visible), DESIGN-BRIEF.md (binding visual + copy rules), PLAN.md (background), research/gamification-notes.md (if present).
+Load every skill named in your ROLE with skill_view before designing/building, and follow them. Owner pre-approved: just do it — nobody will answer questions; decide like a senior and note decisions in STATUS.md.
+Quality bar: this must look and feel like a well-funded indie app (Things, Finch, Opal, Gentler Streak level of polish), never AI-generic. No placeholders, no TODO stubs, no lorem.
+When done: commit only your owned files (`git add <paths>`), append your ≤20-line section to STATUS.md (commit it too), kill any server you started, and reply with a ≤200-word report (built, REAL test output, gaps).
+
+ROLE: W5b Reference leaves (follow-up to W5 specimens; read W5's STATUS section and src/content/specimens.ts + src/ui/art species first). Skills: uiux-stack, unslop, frontend-design, make-interfaces-feel-better, humanizer.
+Own: src/content/specimens.ts, src/ui/art/** species files, src/core/specimens.ts (+ tests), SPEC §Specimens, STATUS.md.
+
+Owner's ask (verbatim): "like a gold leaf and lilly leaf and a black and gold jewel leaf and a mercedes benz leaf and a bmw leaf and middlesex uni leaf and spacers leaf and a malathon leaf like cool references to other things".
+
+IMPORTANT: these references ARE the couple's inside jokes. W5 built 5 placeholder joke slots ('Mystery leaf', 'Nirsh will tell you…', days 12/27/44/55/70) — DELETE those placeholders entirely (content, Sheet seed, demo, tests, Field Guide 'A private one' copy) and replace the joke tier with these 9 reference leaves; rename the Field Guide group to "Just ours". Keep the Sheet override for them so he can edit text.
+Add the tier **"Just ours"** (very rare) — 8 specimens, each a real leaf drawn botanically but carrying the reference in its details, never a pasted logo (no trademarked logo artwork copied; evoke it through vein pattern, colour, shape):
+1. Gold leaf — whole leaf in layered gold foil, beaten-metal texture, Latin 'Aurum foliatum'.
+2. Lily leaf — long lily leaf with a single pressed lily bloom, cream + soft pink.
+3. Black & gold jewel leaf — jet-black leaf with gold veins and a tiny faceted gem at the stem (jewel orchid, Ludisia-like).
+4. The Mercedes leaf — silver leaf whose three main veins meet at the centre in a three-pointed star inside a thin silver ring.
+5. The BMW leaf — round leaf quartered by veins, two quarters a pale blue, two silver-white, thin dark rim.
+6. Middlesex leaf — a leaf pressed between pages of a lecture notebook (ruled lines behind it), MDX Dubai, his MSc; playful note about lectures.
+7. Spacers leaf — a leaf with clean architectural negative-space cutouts (activation spaces, his business Spacers.ae).
+8. Mallathon leaf — id `mallathon`. Dubai Mallathon '26 is an app/scrapbook Nirsh made for her: the two of them walked six Dubai malls (City Centre Deira, City Centre Mirdif, Dubai Festival City, Mall of the Emirates, Dubai Hills Mall…) with early alarms and silly step counts, collecting a sew-on patch per mall; tagline "move in style. together.", hand-marker scrapbook feel. Draw a leaf with a tiny embroidered round patch stitched on it reading "MALLATHON '26" (stitched border, magenta/violet thread muted to our palette). Description should reference their mall laps / patches / early alarms with love.
+9. Fins and Furs leaf — id `finsandfurs`. Fins and Furs is a pet store in Uptown Mirdif, Dubai, whose site Nirsh redesigned. Draw a broad aquatic leaf (like an Anubias / aquarium plant) whose tip curls into a little fish tail fin, with one tiny paw-print formed by the vein ends near the stem. Teal-water and warm fur-brown muted to our palette. Description playful + loving (pets, fish, Mirdif).
+Placement: assign to days not already special/joke, spread chapters 2–5 by escalating rarity (e.g. lily 18, mallathon 26, spacers 34, middlesex 41, bmw 48, mercedes 57, black-gold jewel 64, gold leaf 72). Same 'waits for you' rule as specials. Each gets a common name, playful Latin, rarity 'Very rare', and a 2–3 line description in Nirsh's voice: playful AND openly loving (e.g. the Mercedes one teasing about the car then 'still the best thing I'll ever drive next to is you'), `draft: true`. Lowercase-warm is fine for these; no 'not X but Y', no kickers, no emoji.
+
+## Lots of love from Nirsh (owner ask: "make sure there's lots of love from me")
+- Every special (days 1,7,15,21,30,38,50,60,66,75) description gets a line of love from him.
+- Add `src/content/loveNotes.ts`: 40+ short notes from Nirsh (≤18 words each, varied, specific to the day's chapter/moment, some funny, some soft, several say 'I love you' plainly, several ask for a bit of her time/attention playfully — e.g. 'Leaf pressed. Now come press your face into my shoulder.'). Show one per pressed day under the day-complete moment on Today and in the specimen sheet as 'From Nirsh'; deterministic by day; never repeat within a chapter. Signed 'Nirsh' where shown as a note.
+- Field Guide footer line: 'Every leaf in here, I'm proud of you for. — Nirsh' (rewrite naturally). Update demo so ?demo=1 (day 38) shows lily, mallathon and spacers collected; &day=75 shows all 9.
+Fins and Furs goes on day 52. Unit tests: placements don't collide with specials/jokes; waiting rule for a reference day. Gate: tsc, vitest, build, e2e, Field Guide count updated. Shots shots/w5b/ of each of the 9 specimen sheets at 390 light + 320 dark; vision-review each: does the reference read at a glance while still looking like a real pressed leaf? Iterate at least twice.

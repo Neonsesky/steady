@@ -106,3 +106,7 @@ Built:
 Tests (real): tsc clean; vitest 15 files / 207 passed; playwright 18 passed; build ok; persona run on 127.0.0.1:4350 has 0 console errors.
 Decisions: demo mode shows only staged moments (sessionStorage once per session); persona "journal save" BUG is the script looking for a button, journal autosaves with Undo; "longname truncation" is the intended 40 cap, now with a counter.
 Gaps: sloplint still reports FAILs I did not own or fix (missing Hallmark stamp on CSS files, no :focus-visible per-file in TSX, width transition on .level__bar). Not changed to avoid wide churn. Shots in shots/w4/ (320 dark, 390 light); reviewed most by vision, not every one.
+
+- [Orchestrator → w5] Owner added 8 'reference' leaves (gold, lily, black-gold jewel, Mercedes, BMW, Middlesex, Spacers, marathon). W5b will add them after you — leave room for a 'reference' tier in the Specimen type and Field Guide groups.
+
+- [Orchestrator → w5] Owner: the inside-joke slots should BE his references (gold, lily, jewel, Mercedes, BMW, Middlesex, Spacers, Dubai Mallathon). Do not invent joke placeholders; W5b replaces them.
